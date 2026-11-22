@@ -68,10 +68,10 @@ class AiProvider extends ChangeNotifier {
     await loadUsageInfo();
   }
 
-  /// Check if the user can generate with the default Gemini 3 Flash model.
-  bool get canGenerate => _freeUsesRemaining > 0 || _creditBalance >= 5;
+  /// Check if the user can generate with the default Flash Lite model.
+  bool get canGenerate => _freeUsesRemaining > 0 || _creditBalance >= 1;
 
-  /// Whether the default Gemini 3 Flash generation will cost credits.
+  /// Whether the default Flash Lite generation will cost credits.
   bool get willCostCredit => _freeUsesRemaining <= 0;
 
   /// Generate flashcards via AI with full options.
@@ -83,7 +83,7 @@ class AiProvider extends ChangeNotifier {
     bool includeExamples = true,
     bool includeNotes = false,
     String? noteInstructions,
-    String model = 'gemini-3-flash',
+    String model = 'gemini-3.1-flash-lite',
     String? deckId,
   }) async {
     _state = AiState.generating;

@@ -33,11 +33,11 @@ class AiRepository {
   /// [count] - desired number of cards (max 100)
   /// [includeExamples] / [includeNotes] - optional fields
   /// [noteInstructions] - optional instructions for what kind of notes to generate
-  /// [model] - backend AI model id, e.g. 'gemini-3-flash'
+  /// [model] - backend AI model id, e.g. 'gemini-3.1-flash-lite' or 'gemini-3.8-flash'
   ///
   /// Returns a map with keys:
   ///   'cards' - List<Flashcard>
-  ///   'freeUsesRemaining' - int, daily free Gemini 3 Flash uses
+  ///   'freeUsesRemaining' - int, daily free Flash Lite uses
   ///   'creditBalance' - int
   Future<Map<String, dynamic>> generateCards({
     required String prompt,
@@ -47,7 +47,7 @@ class AiRepository {
     bool includeExamples = true,
     bool includeNotes = false,
     String? noteInstructions,
-    String model = 'gemini-3-flash',
+    String model = 'gemini-3.1-flash-lite',
   }) async {
     try {
       final timeoutSeconds = ((count * 3) + 30).clamp(90, 300);
@@ -84,10 +84,14 @@ class AiRepository {
               ))
           .toList();
 
+      final rawBalance = data['creditBalance'];
+      final creditBalance = rawBalance is num
+          ? rawBalance.floor()
+          : (double.tryParse(rawBalance?.toString() ?? '0') ?? 0).floor();
       return {
         'cards': cards,
         'freeUsesRemaining': data['freeUsesRemaining'] ?? 0,
-        'creditBalance': data['creditBalance'] ?? 0,
+        'creditBalance': creditBalance,
       };
     } catch (e) {
       throw Exception('Failed to generate cards: $e');
@@ -98,12 +102,16 @@ class AiRepository {
   Future<Map<String, dynamic>> getAiUsageInfo() async {
     try {
       final response = await _apiClient.dio.get('/ai/usage');
+      final rawBalance = response.data['creditBalance'];
+      final creditBalance = rawBalance is num
+          ? rawBalance.floor()
+          : (double.tryParse(rawBalance?.toString() ?? '0') ?? 0).floor();
       return {
         'freeUsesRemaining': response.data['freeUsesRemaining'] ?? 0,
-        'creditBalance': response.data['creditBalance'] ?? 0,
+        'creditBalance': creditBalance,
       };
     } catch (e) {
-      // Default: assume one daily Gemini 3 Flash free use if endpoint is unavailable.
+      // Default: assume one daily Flash Lite free use if endpoint is unavailable.
       return {
         'freeUsesRemaining': 1,
         'creditBalance': 0,

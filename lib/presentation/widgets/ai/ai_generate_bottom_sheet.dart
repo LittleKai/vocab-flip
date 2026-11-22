@@ -26,45 +26,35 @@ class AiGenerateBottomSheet extends StatefulWidget {
 }
 
 class _AiGenerateBottomSheetState extends State<AiGenerateBottomSheet> {
-  static const String _modelFlash = 'gemini-3-flash';
-  static const String _modelPro = 'gemini-3.1-pro';
-  static const String _modelFlash35 = 'gemini-3.5-flash';
+  static const String _modelFlashLite = 'gemini-3.1-flash-lite';
+  static const String _modelBalanced = 'gemini-3.8-flash';
 
   final _promptController = TextEditingController();
   final _noteInstructionController = TextEditingController();
   double _cardCount = 20;
   bool _includeExamples = true;
   bool _includeNotes = false;
-  String _model = _modelFlash;
+  String _model = _modelFlashLite;
 
-  int get _selectedModelCost {
-    return _model == _modelFlash ? 5 : 10;
-  }
+  int get _selectedModelCost => _model == _modelFlashLite ? 1 : 2;
 
-  bool get _selectedModelAllowsFreeUse => _model == _modelFlash;
+  bool get _selectedModelAllowsFreeUse => _model == _modelFlashLite;
 
   List<_AiModelOption> _modelOptions(AppLocalizations l10n) {
     return [
       _AiModelOption(
-        id: _modelFlash,
-        title: 'Gemini 3 Flash',
-        subtitle: '${l10n.dailyFreeFlash} / ${l10n.creditsPerUse(5)}',
+        id: _modelFlashLite,
+        title: 'Gemini 3.1 Flash Lite',
+        subtitle: '${l10n.dailyFreeFlash} · 13/51 Cr/1M token',
         icon: Icons.flash_on,
         color: AppColors.warning,
       ),
       _AiModelOption(
-        id: _modelPro,
-        title: 'Gemini 3.1 Pro',
-        subtitle: l10n.creditsPerUse(10),
-        icon: Icons.stars,
-        color: AppColors.primary,
-      ),
-      _AiModelOption(
-        id: _modelFlash35,
-        title: 'Gemini 3.5 Flash',
-        subtitle: l10n.creditsPerUse(10),
+        id: _modelBalanced,
+        title: 'Gemini 3.8 Flash',
+        subtitle: '38/318 Cr/1M token',
         icon: Icons.bolt,
-        color: AppColors.info,
+        color: AppColors.primary,
       ),
     ];
   }

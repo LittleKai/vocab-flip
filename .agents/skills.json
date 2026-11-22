@@ -1,7 +1,6 @@
 {
   "exclude": [
     "react-native-dev",
-    "android-native-dev",
     "ios-application-dev",
     "vercel-react-best-practices",
     "motion-ui",
