@@ -16,11 +16,11 @@ Luon doc `.claude/PROJECT_SUMMARY.md`.
 | Luat chi tiet cu | `.claude/PROJECT_RULES.md` |
 | Them/sua code, quy uoc | `.claude/CONVENTIONS.md` |
 | Web/SQLite, batch API, anh, GIS, dialog, Windows/TTS | `.claude/IMPORTANT_FIXED_BUGS.md`: doc Bang bay, roi chi muc mang so lien quan |
-| Co che + vi sao cua tinh nang | `.claude/PROJECT_SUMMARY.md`, hoac `.claude/DESIGN_DECISIONS.md` neu file nay duoc tao |
+| Co che + vi sao cua tinh nang (Writing Practice, TTS, AI quota, WebP CDN, B2 update) | `.claude/DESIGN_DECISIONS.md` |
 | Truoc khi giao | `.claude/SMOKE_TEST_CHECKLIST.md` |
-| Backend/SSO contract | Summary backend va frontend lien quan |
+| Backend/SSO contract hoac cham repo ngoai (`alpha-studio`, `alpha-studio-backend`) | Doc `AGENTS.md`, summary/`.claude/` theo bang dinh tuyen va `.agents/skills/` cua repo/host do truoc khi cham |
 
-Khong doc build output, dictionary DB lon, generated web bundle hay `.claude/archive/` chi de hieu project. Archive chi de biet vi sao, khong lam theo. Khong doc `.claude/scratchpad/`, skill `tmp/`, token cache, `__pycache__/`, research hay bao cao audit cu chi de hieu project.
+**KHÔNG đọc:** build output, dictionary DB lon, generated web bundle hay `.claude/archive/` chi de hieu project (`archive/` chi de biet vi sao, khong lam theo); `.claude/scratchpad/`, skill `tmp/`, token cache, `__pycache__/`, `research/` hay bao cao audit cu chi de hieu project.
 
 ## Luat bat bien
 
@@ -48,12 +48,12 @@ Artifact: Windows release/ZIP, Android APK release, web bundle nhung tai `alpha-
 4. Task chi sua docs duoc mien build; van phai kiem path, placeholder, secret va diff.
 5. Ghi lenh/exit code, pham vi da kiem va phan chua kiem, artifact, smoke va ly do skip trong bao cao task; khong dung log cu, khong sua hash de lam xanh verifier.
 
-## Bao mat
+## 🔒 BẢO MẬT
 
 - Khong ghi secret that vao source, test, comment, markdown hay log; chi ghi ten bien va noi luu.
 - Client Flutter khong giu AI key/client secret; `assets/config.env` (copy tu `.env.example`) duoc bundle cung app nen chi chua cau hinh public.
 - Khong `git add`, commit hay push trong task nang cap setup; commit web mirror khi release do chu du an thuc hien.
 
-## Sau moi task
+## ✍️ SAU MỖI TASK
 
-Cap nhat `.claude/PROJECT_SUMMARY.md`; cap nhat project tich hop neu contract/release doi.
+Cap nhat `.claude/PROJECT_SUMMARY.md` (theo luat dau file); co che + vi sao ghi vao `.claude/DESIGN_DECISIONS.md`, bay ghi vao `.claude/IMPORTANT_FIXED_BUGS.md`, quy uoc ghi vao `.claude/CONVENTIONS.md`, smoke ghi vao `.claude/SMOKE_TEST_CHECKLIST.md`; cap nhat project tich hop neu contract/release doi.
