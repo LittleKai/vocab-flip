@@ -3,12 +3,16 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:vocabflip/core/constants/app_constants.dart';
+import 'package:vocabflip/core/utils/spaced_repetition.dart';
 import 'package:vocabflip/data/auth/alpha_auth_session.dart';
 import 'package:vocabflip/data/local/daos/sync_queue_dao.dart';
 import 'package:vocabflip/data/local/database/deck_dao.dart';
 import 'package:vocabflip/data/local/database/flashcard_dao.dart';
+import 'package:vocabflip/data/local/database/study_analytics_dao.dart';
 import 'package:vocabflip/data/models/deck.dart';
 import 'package:vocabflip/data/models/flashcard.dart';
+import 'package:vocabflip/data/models/review_log.dart';
+import 'package:vocabflip/data/models/study_session.dart';
 import 'package:vocabflip/data/models/sync_queue_item.dart';
 import 'package:vocabflip/data/models/imported_deck_link.dart';
 import 'package:vocabflip/data/models/public_deck.dart';
@@ -18,6 +22,7 @@ import 'package:vocabflip/data/remote/mongo/mongo_sync_service.dart';
 import 'package:vocabflip/data/repositories/deck_repository.dart';
 import 'package:vocabflip/data/repositories/flashcard_repository.dart';
 import 'package:vocabflip/data/repositories/public_library_repository.dart';
+import 'package:vocabflip/data/repositories/study_analytics_repository.dart';
 
 void main() {
   late Database db;
@@ -41,6 +46,16 @@ void main() {
               operation: 'CREATE')
           .toMap(),
       AppConstants.tableImportedDeckLinks: {'id': '', 'local_deck_id': ''},
+      AppConstants.tableStudySessions: StudySession(deckId: 'deck').toMap(),
+      AppConstants.tableReviewLogs: ReviewLog(
+        flashcardId: 'card',
+        sessionId: 'session',
+        quality: 4,
+        easinessFactorBefore: 2.5,
+        easinessFactorAfter: 2.5,
+        intervalBefore: 0,
+        intervalAfter: 1,
+      ).toMap(),
     }.entries) {
       // The fixture keeps the actual model columns; production schema is unchanged.
       await db.execute(
@@ -287,6 +302,143 @@ void main() {
     final owner = rows.singleWhere((row) => row['id'] == 'owner:deck:deck');
     expect(
         jsonDecode(owner['payload'] as String)[SyncQueueDao.ownerKey], isNull);
+  });
+
+  test(
+      'native reviewFlashcard atomically writes FSRS card state, sync queue item, and review log',
+      () async {
+    await decks.saveImportedDeck(deck, [card], ownerUserId: 'A');
+    for (final item in await queue.getPendingItems()) {
+      await queue.delete(item.id);
+    }
+    final analytics =
+        StudyAnalyticsRepository(dao: StudyAnalyticsDao(database: db));
+    final session = StudySession(id: 'session-1', deckId: deck.id);
+    await analytics.startSession(session);
+
+    final updated = await cards.reviewFlashcard(
+      card,
+      ReviewRating.good,
+      onBeforeCommit: (txn, reviewed) => analytics.logReview(
+        before: card,
+        after: reviewed,
+        rating: ReviewRating.good,
+        sessionId: session.id,
+        responseTimeMs: 850,
+        reviewedAt: reviewed.lastReviewDate,
+        executor: txn,
+      ),
+    );
+
+    final storedCard = Flashcard.fromMap((await db.query(
+      AppConstants.tableFlashcards,
+      where: 'id = ?',
+      whereArgs: [card.id],
+    ))
+        .single);
+    final pending = await queue.getPendingItems();
+    final logs = await db.query(AppConstants.tableReviewLogs);
+
+    expect(storedCard.repetitions, 1);
+    expect(storedCard.stability, isNotNull);
+    expect(storedCard.difficulty, isNotNull);
+    expect(storedCard.fsrsState, updated.fsrsState);
+    expect(pending.map((item) => '${item.entityType}:${item.operation}'),
+        ['flashcard:UPDATE']);
+    expect(logs, hasLength(1));
+    expect(logs.single['flashcard_id'], card.id);
+    expect(logs.single['session_id'], session.id);
+    expect(logs.single['quality'], SM2Scheduler.buttonToQuality(ReviewRating.good));
+    expect(logs.single['response_time_ms'], 850);
+  });
+
+  test(
+      'failed review_logs insert rolls back native FSRS card state and sync queue atomically',
+      () async {
+    await decks.saveImportedDeck(deck, [card], ownerUserId: 'A');
+    for (final item in await queue.getPendingItems()) {
+      await queue.delete(item.id);
+    }
+    final analytics =
+        StudyAnalyticsRepository(dao: StudyAnalyticsDao(database: db));
+    final session = StudySession(id: 'session-1', deckId: deck.id);
+    await analytics.startSession(session);
+
+    await db.execute(
+        "CREATE TRIGGER fail_review_log BEFORE INSERT ON ${AppConstants.tableReviewLogs} BEGIN SELECT RAISE(ABORT, 'fixture review log failure'); END");
+
+    await expectLater(
+      cards.reviewFlashcard(
+        card,
+        ReviewRating.good,
+        onBeforeCommit: (txn, reviewed) => analytics.logReview(
+          before: card,
+          after: reviewed,
+          rating: ReviewRating.good,
+          sessionId: session.id,
+          responseTimeMs: 500,
+          reviewedAt: reviewed.lastReviewDate,
+          executor: txn,
+        ),
+      ),
+      throwsA(anything),
+    );
+
+    final storedCard = Flashcard.fromMap((await db.query(
+      AppConstants.tableFlashcards,
+      where: 'id = ?',
+      whereArgs: [card.id],
+    ))
+        .single);
+    expect(storedCard.repetitions, 0);
+    expect(storedCard.stability, isNull);
+    expect(storedCard.fsrsState, isNull);
+    expect(await queue.getPendingItems(), isEmpty);
+    expect(await db.query(AppConstants.tableReviewLogs), isEmpty);
+  });
+
+  test(
+      'failed sync_queue insert rolls back both native FSRS card state and review_logs row',
+      () async {
+    await decks.saveImportedDeck(deck, [card], ownerUserId: 'A');
+    for (final item in await queue.getPendingItems()) {
+      await queue.delete(item.id);
+    }
+    final analytics =
+        StudyAnalyticsRepository(dao: StudyAnalyticsDao(database: db));
+    final session = StudySession(id: 'session-1', deckId: deck.id);
+    await analytics.startSession(session);
+
+    await db.execute(
+        "CREATE TRIGGER fail_review_queue BEFORE INSERT ON sync_queue WHEN NEW.entity_type = 'flashcard' AND NEW.operation = 'UPDATE' BEGIN SELECT RAISE(ABORT, 'fixture queue failure'); END");
+
+    await expectLater(
+      cards.reviewFlashcard(
+        card,
+        ReviewRating.good,
+        onBeforeCommit: (txn, reviewed) => analytics.logReview(
+          before: card,
+          after: reviewed,
+          rating: ReviewRating.good,
+          sessionId: session.id,
+          responseTimeMs: 500,
+          reviewedAt: reviewed.lastReviewDate,
+          executor: txn,
+        ),
+      ),
+      throwsA(anything),
+    );
+
+    final storedCard = Flashcard.fromMap((await db.query(
+      AppConstants.tableFlashcards,
+      where: 'id = ?',
+      whereArgs: [card.id],
+    ))
+        .single);
+    expect(storedCard.repetitions, 0);
+    expect(storedCard.stability, isNull);
+    expect(await queue.getPendingItems(), isEmpty);
+    expect(await db.query(AppConstants.tableReviewLogs), isEmpty);
   });
 }
 

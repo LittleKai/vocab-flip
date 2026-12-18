@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:sqflite/sqflite.dart';
 import 'package:uuid/uuid.dart';
 import 'package:flutter/foundation.dart';
 import '../../core/constants/app_constants.dart';
@@ -97,11 +98,14 @@ class FlashcardRepository {
 
   Future<Flashcard> reviewFlashcard(
     Flashcard flashcard,
-    ReviewRating rating,
-  ) async {
+    ReviewRating rating, {
+    Future<void> Function(Transaction txn, Flashcard updatedFlashcard)?
+        onBeforeCommit,
+  }) async {
     // Note: FSRSScheduler implements SchedulerEngine
     final SchedulerEngine scheduler = FSRSScheduler();
-    final result = scheduler.review(flashcard.srsState, rating, DateTime.now());
+    final reviewedAt = DateTime.now();
+    final result = scheduler.review(flashcard.srsState, rating, reviewedAt);
 
     final updatedFlashcard = flashcard.copyWith(
       easinessFactor: result.easinessFactor,
@@ -113,14 +117,28 @@ class FlashcardRepository {
       fsrsState: result.fsrsState,
       fsrsStep: result.fsrsStep,
       nextReviewDate: result.nextReviewDate,
-      lastReviewDate: DateTime.now(),
+      lastReviewDate: reviewedAt,
     );
 
-    await updateFlashcard(updatedFlashcard);
+    if (!kIsWeb) {
+      await _write(
+        updatedFlashcard,
+        'UPDATE',
+        onBeforeCommit: onBeforeCommit == null
+            ? null
+            : (txn) => onBeforeCommit(txn, updatedFlashcard),
+      );
+    } else {
+      await updateFlashcard(updatedFlashcard);
+    }
     return updatedFlashcard;
   }
 
-  Future<void> _write(Flashcard card, String operation) async {
+  Future<void> _write(
+    Flashcard card,
+    String operation, {
+    Future<void> Function(Transaction txn)? onBeforeCommit,
+  }) async {
     await _syncQueueDao.writeEntities([
       SyncQueueItem(
           id: const Uuid().v4(),
@@ -134,6 +152,9 @@ class FlashcardRepository {
       } else {
         await txn.update(AppConstants.tableFlashcards, card.toMap(),
             where: 'id = ?', whereArgs: [card.id]);
+      }
+      if (onBeforeCommit != null) {
+        await onBeforeCommit(txn);
       }
     }, ownerUserId: AlphaAuthSession().userId);
   }

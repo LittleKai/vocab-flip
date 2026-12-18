@@ -341,7 +341,7 @@ class AppDatabase {
       await _safeAddColumn(db, AppConstants.tableFlashcards, 'difficulty REAL');
       await _safeAddColumn(db, AppConstants.tableFlashcards, 'fsrs_state INTEGER');
       await _safeAddColumn(db, AppConstants.tableFlashcards, 'fsrs_step INTEGER');
-      
+
       // Convert SM-2 to FSRS for existing cards
       // S ≈ interval
       // D ≈ 10 - ((EF - 1.3) * (5.0 / 1.2)) clamped to [1, 10]
@@ -350,12 +350,25 @@ class AppDatabase {
         SET 
           stability = interval,
           difficulty = MAX(1.0, MIN(10.0, 10.0 - ((easiness_factor - 1.3) * 4.16))),
-          fsrs_state = 2, /* State.review */
-          fsrs_step = 0
+          fsrs_state = 1, /* State.review.index */
+          fsrs_step = NULL
         WHERE repetitions > 0 AND stability IS NULL
       ''');
     }
+
+    if (oldVersion < 14) {
+      debugPrint('AppDatabase: Applying migration v13 -> v14 (FSRS: repairing migrated SM-2 review state)');
+      await db.execute('''
+        UPDATE ${AppConstants.tableFlashcards}
+        SET fsrs_state = 1, fsrs_step = NULL
+        WHERE fsrs_state = 2 AND fsrs_step = 0 AND stability = CAST(interval AS REAL)
+      ''');
+    }
   }
+
+  @visibleForTesting
+  Future<void> upgradeForTest(Database db, int oldVersion, int newVersion) =>
+      _onUpgrade(db, oldVersion, newVersion);
 
   /// Migrate database from old location (app installation directory) to new location (Documents folder)
   /// This ensures user data is preserved when updating the app

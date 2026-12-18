@@ -198,18 +198,36 @@ class StudyProvider extends ChangeNotifier {
           ? DateTime.now().difference(_cardStartTime!).inMilliseconds
           : 0;
 
+      var loggedInTransaction = false;
       final updatedCard = await _flashcardRepository.reviewFlashcard(
         card,
         rating,
+        onBeforeCommit: kIsWeb
+            ? null
+            : (txn, updated) async {
+                await _studyAnalyticsRepository.logReview(
+                  before: card,
+                  after: updated,
+                  rating: rating,
+                  sessionId: session.id,
+                  responseTimeMs: responseTime,
+                  reviewedAt: updated.lastReviewDate,
+                  executor: txn,
+                );
+                loggedInTransaction = true;
+              },
       );
       if (generation != _generation) return;
-      await _studyAnalyticsRepository.logReview(
-        before: card,
-        after: updatedCard,
-        rating: rating,
-        sessionId: session.id,
-        responseTimeMs: responseTime,
-      );
+      if (!loggedInTransaction) {
+        await _studyAnalyticsRepository.logReview(
+          before: card,
+          after: updatedCard,
+          rating: rating,
+          sessionId: session.id,
+          responseTimeMs: responseTime,
+          reviewedAt: updatedCard.lastReviewDate,
+        );
+      }
       if (generation != _generation) return;
       _studyQueue = _studyQueue
           .map((item) => item.id == card.id ? updatedCard : item)

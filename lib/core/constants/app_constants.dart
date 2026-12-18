@@ -5,7 +5,7 @@ class AppConstants {
 
   // Database
   static const String databaseName = 'vocabflip.db';
-  static const int databaseVersion = 13;
+  static const int databaseVersion = 14;
 
   // Tables
   static const String tableDecks = 'decks';

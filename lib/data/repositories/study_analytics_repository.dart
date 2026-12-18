@@ -1,3 +1,5 @@
+import 'package:sqflite/sqflite.dart';
+
 import '../../core/utils/spaced_repetition.dart';
 import '../local/database/study_analytics_dao.dart';
 import '../models/flashcard.dart';
@@ -46,6 +48,7 @@ class StudyAnalyticsRepository {
     required String sessionId,
     required int responseTimeMs,
     DateTime? reviewedAt,
+    DatabaseExecutor? executor,
   }) {
     return _dao.insertReviewLog(
       ReviewLog(
@@ -59,6 +62,7 @@ class StudyAnalyticsRepository {
         intervalBefore: before.interval,
         intervalAfter: after.interval,
       ),
+      executor: executor,
     );
   }
 

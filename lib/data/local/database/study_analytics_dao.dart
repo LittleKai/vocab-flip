@@ -8,11 +8,13 @@ import 'app_database.dart';
 
 class StudyAnalyticsDao {
   final AppDatabase _appDatabase;
+  final Database? _database;
 
-  StudyAnalyticsDao({AppDatabase? appDatabase})
-      : _appDatabase = appDatabase ?? AppDatabase();
+  StudyAnalyticsDao({AppDatabase? appDatabase, Database? database})
+      : _appDatabase = appDatabase ?? AppDatabase(),
+        _database = database;
 
-  Future<Database> get _db => _appDatabase.database;
+  Future<Database> get _db async => _database ?? await _appDatabase.database;
 
   Future<void> insertSession(StudySession session) async {
     if (kIsWeb) return;
@@ -37,10 +39,13 @@ class StudyAnalyticsDao {
     );
   }
 
-  Future<void> insertReviewLog(ReviewLog log) async {
+  Future<void> insertReviewLog(
+    ReviewLog log, {
+    DatabaseExecutor? executor,
+  }) async {
     if (kIsWeb) return;
 
-    final db = await _db;
+    final db = executor ?? await _db;
     await db.insert(
       AppConstants.tableReviewLogs,
       log.toMap(),

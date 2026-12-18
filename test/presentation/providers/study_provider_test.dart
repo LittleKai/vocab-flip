@@ -2,10 +2,20 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:vocabflip/core/constants/app_constants.dart';
 import 'package:vocabflip/core/utils/spaced_repetition.dart';
+import 'package:vocabflip/data/auth/alpha_auth_session.dart';
+import 'package:vocabflip/data/local/daos/sync_queue_dao.dart';
+import 'package:vocabflip/data/local/database/flashcard_dao.dart';
+import 'package:vocabflip/data/local/database/study_analytics_dao.dart';
 import 'package:vocabflip/data/local/preferences/app_preferences.dart';
+import 'package:vocabflip/data/models/deck.dart';
 import 'package:vocabflip/data/models/flashcard.dart';
+import 'package:vocabflip/data/models/review_log.dart';
 import 'package:vocabflip/data/models/study_session.dart';
+import 'package:vocabflip/data/models/sync_queue_item.dart';
+import 'package:vocabflip/data/repositories/deck_repository.dart';
 import 'package:vocabflip/data/repositories/flashcard_repository.dart';
 import 'package:vocabflip/data/repositories/study_analytics_repository.dart';
 import 'package:vocabflip/presentation/providers/study_provider.dart';
@@ -26,7 +36,12 @@ class MemoryCards extends FlashcardRepository {
       cards.values.toList();
 
   @override
-  Future<Flashcard> reviewFlashcard(Flashcard card, ReviewRating rating) async {
+  Future<Flashcard> reviewFlashcard(
+    Flashcard card,
+    ReviewRating rating, {
+    Future<void> Function(Transaction txn, Flashcard updatedFlashcard)?
+        onBeforeCommit,
+  }) async {
     reviewCount++;
     await reviewGate?.future;
     final updated = card.copyWith(repetitions: card.repetitions + 1);
@@ -59,6 +74,7 @@ class MemoryAnalytics extends StudyAnalyticsRepository {
     required String sessionId,
     required int responseTimeMs,
     DateTime? reviewedAt,
+    DatabaseExecutor? executor,
   }) async =>
       reviews.add((before.id, after.id, sessionId));
 }
@@ -222,4 +238,143 @@ void main() {
     await provider.saveAndCompleteSession();
     expect(provider.state, StudyState.idle);
   });
+
+  group('native SQLite atomic rateCard persistence', () {
+    late Database db;
+    late SyncQueueDao queue;
+    late FlashcardRepository cardRepo;
+    late StudyAnalyticsRepository analyticsRepo;
+    late Deck deck;
+    late Flashcard card;
+
+    setUp(() async {
+      sqfliteFfiInit();
+      deck = Deck(id: 'deck', name: 'Native Deck', sourceLanguage: 'en');
+      card = Flashcard(id: 'card-1', deckId: 'deck', front: 'A', back: 'a');
+      db = await databaseFactoryFfi.openDatabase(inMemoryDatabasePath);
+      for (final entry in {
+        AppConstants.tableDecks: deck.toMap(),
+        AppConstants.tableFlashcards: card.toMap(),
+        'sync_queue': SyncQueueItem(
+          id: 'fixture',
+          entityType: 'deck',
+          entityId: 'deck',
+          operation: 'CREATE',
+        ).toMap(),
+        AppConstants.tableStudySessions: StudySession(deckId: 'deck').toMap(),
+        AppConstants.tableReviewLogs: ReviewLog(
+          flashcardId: 'card-1',
+          sessionId: 'session-1',
+          quality: 4,
+          easinessFactorBefore: 2.5,
+          easinessFactorAfter: 2.5,
+          intervalBefore: 0,
+          intervalAfter: 1,
+        ).toMap(),
+      }.entries) {
+        await db.execute(
+          'CREATE TABLE ${entry.key} (${entry.value.keys.map((key) => '$key ${key == 'id' ? 'TEXT PRIMARY KEY' : ''}').join(',')})',
+        );
+      }
+      queue = SyncQueueDao(database: db);
+      cardRepo = FlashcardRepository(
+        flashcardDao: _SqlFlashcardDao(db),
+        syncQueueDao: queue,
+      );
+      analyticsRepo =
+          StudyAnalyticsRepository(dao: StudyAnalyticsDao(database: db));
+      AlphaAuthSession().setUser(userId: 'user-1');
+      await DeckRepository(syncQueueDao: queue)
+          .saveImportedDeck(deck, [card], ownerUserId: 'user-1');
+      for (final item in await queue.getPendingItems()) {
+        await queue.delete(item.id);
+      }
+    });
+
+    tearDown(() async {
+      AlphaAuthSession().clear();
+      await db.close();
+    });
+
+    test(
+        'rateCard commits FSRS card update, sync queue item, and single review_logs row atomically',
+        () async {
+      final provider = StudyProvider(
+        flashcardRepository: cardRepo,
+        studyAnalyticsRepository: analyticsRepo,
+      )..toggleShuffleMode();
+
+      await provider.startStudySession(deck.id);
+      await provider.rateCard(ReviewRating.good);
+
+      final storedCard = Flashcard.fromMap((await db.query(
+        AppConstants.tableFlashcards,
+        where: 'id = ?',
+        whereArgs: [card.id],
+      ))
+          .single);
+      final pending = await queue.getPendingItems();
+      final logs = await db.query(AppConstants.tableReviewLogs);
+
+      expect(provider.state, StudyState.completed);
+      expect(provider.cardsStudied, 1);
+      expect(provider.cardsCorrect, 1);
+      expect(storedCard.repetitions, 1);
+      expect(storedCard.stability, isNotNull);
+      expect(pending.map((item) => '${item.entityType}:${item.operation}'),
+          ['flashcard:UPDATE']);
+      expect(logs, hasLength(1));
+      expect(logs.single['flashcard_id'], card.id);
+      expect(logs.single['session_id'], provider.currentSession!.id);
+    });
+
+    test(
+        'rateCard rolls back FSRS update and sync queue when review_logs insert fails',
+        () async {
+      final provider = StudyProvider(
+        flashcardRepository: cardRepo,
+        studyAnalyticsRepository: analyticsRepo,
+      )..toggleShuffleMode();
+
+      await provider.startStudySession(deck.id);
+      await db.execute(
+          "CREATE TRIGGER fail_log BEFORE INSERT ON ${AppConstants.tableReviewLogs} BEGIN SELECT RAISE(ABORT, 'fixture log failure'); END");
+
+      await provider.rateCard(ReviewRating.good);
+
+      final storedCard = Flashcard.fromMap((await db.query(
+        AppConstants.tableFlashcards,
+        where: 'id = ?',
+        whereArgs: [card.id],
+      ))
+          .single);
+      expect(provider.state, StudyState.error);
+      expect(provider.isSubmitting, isFalse);
+      expect(provider.cardsStudied, 0);
+      expect(provider.cardsCorrect, 0);
+      expect(storedCard.repetitions, 0);
+      expect(storedCard.stability, isNull);
+      expect(storedCard.fsrsState, isNull);
+      expect(await queue.getPendingItems(), isEmpty);
+      expect(await db.query(AppConstants.tableReviewLogs), isEmpty);
+    });
+  });
+}
+
+class _SqlFlashcardDao extends FlashcardDao {
+  final Database db;
+  _SqlFlashcardDao(this.db);
+
+  @override
+  Future<List<Flashcard>> getDueCards(String deckId, {int? limit}) async =>
+      getByDeckId(deckId);
+
+  @override
+  Future<List<Flashcard>> getByDeckId(String deckId) async => (await db.query(
+        AppConstants.tableFlashcards,
+        where: 'deck_id = ?',
+        whereArgs: [deckId],
+      ))
+          .map(Flashcard.fromMap)
+          .toList();
 }
