@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:path/path.dart' as p;
 import 'package:uuid/uuid.dart';
 import 'package:flutter/foundation.dart';
 import 'package:sqflite/sqflite.dart';
@@ -10,19 +11,23 @@ import '../local/daos/sync_queue_dao.dart';
 import '../models/deck.dart';
 import '../models/flashcard.dart';
 import '../models/sync_queue_item.dart';
+import '../services/image_service.dart';
 
 class DeckRepository {
   final DeckDao _deckDao;
   final FlashcardDao _flashcardDao;
   final SyncQueueDao _syncQueueDao;
+  final ImageService _imageService;
 
   DeckRepository({
     DeckDao? deckDao,
     FlashcardDao? flashcardDao,
     SyncQueueDao? syncQueueDao,
+    ImageService? imageService,
   })  : _deckDao = deckDao ?? DeckDao(),
         _flashcardDao = flashcardDao ?? FlashcardDao(),
-        _syncQueueDao = syncQueueDao ?? SyncQueueDao();
+        _syncQueueDao = syncQueueDao ?? SyncQueueDao(),
+        _imageService = imageService ?? ImageService();
 
   Future<List<Deck>> getAllDecks() async {
     return await _deckDao.getAll();
@@ -69,7 +74,8 @@ class DeckRepository {
 
   Future<void> deleteDeck(String id) async {
     if (!kIsWeb) {
-      return _syncQueueDao.writeEntities([
+      List<String>? referencedPaths;
+      await _syncQueueDao.writeEntities([
         SyncQueueItem(
             id: const Uuid().v4(),
             entityType: 'deck',
@@ -82,7 +88,18 @@ class DeckRepository {
             where: 'local_deck_id = ?', whereArgs: [id]);
         await txn
             .delete(AppConstants.tableDecks, where: 'id = ?', whereArgs: [id]);
+        referencedPaths = await _collectReferencedLocalImagePaths(txn);
       }, ownerUserId: AlphaAuthSession().userId);
+
+      // Best-effort cleanup of orphaned local images strictly AFTER commit.
+      if (referencedPaths != null) {
+        try {
+          await _imageService.cleanupOrphanedImages(referencedPaths!);
+        } catch (e) {
+          debugPrint('DeckRepository: Failed to clean up orphaned images: $e');
+        }
+      }
+      return;
     }
     await _flashcardDao.deleteByDeckId(id);
     await _deckDao.delete(id);
@@ -94,12 +111,89 @@ class DeckRepository {
     ));
   }
 
+  Future<List<String>?> _collectReferencedLocalImagePaths(
+      DatabaseExecutor db) async {
+    try {
+      final referenced = <String>{};
+      void addIfLocal(Object? value) {
+        if (value is! String) return;
+        final trimmed = value.trim();
+        if (trimmed.isEmpty ||
+            trimmed.startsWith('http://') ||
+            trimmed.startsWith('https://')) {
+          return;
+        }
+        referenced.add(p.normalize(trimmed));
+      }
+
+      final deckRows = await db.query(
+        AppConstants.tableDecks,
+        columns: ['image_path'],
+        where: 'image_path IS NOT NULL',
+      );
+      for (final row in deckRows) {
+        addIfLocal(row['image_path']);
+      }
+
+      final cardRows = await db.query(
+        AppConstants.tableFlashcards,
+        columns: ['image_url', 'front_image_url', 'back_image_url'],
+        where:
+            'image_url IS NOT NULL OR front_image_url IS NOT NULL OR back_image_url IS NOT NULL',
+      );
+      for (final row in cardRows) {
+        addIfLocal(row['image_url']);
+        addIfLocal(row['front_image_url']);
+        addIfLocal(row['back_image_url']);
+      }
+
+      return referenced.toList();
+    } catch (e) {
+      debugPrint('DeckRepository: Failed to collect referenced images: $e');
+      return null;
+    }
+  }
+
   Future<int> getDeckCount() async {
     return await _deckDao.getCount();
   }
 
   Future<bool> deckExists(String id) async {
     return await _deckDao.exists(id);
+  }
+
+  Future<List<Flashcard>> getDeckCards(String deckId) async {
+    return await _flashcardDao.getByDeckId(deckId);
+  }
+
+  Future<void> insertMissingCards(
+    String deckId,
+    List<Flashcard> cards, {
+    required String? ownerUserId,
+  }) async {
+    if (cards.isEmpty) return;
+    if (kIsWeb) {
+      await _flashcardDao.insertBatch(cards);
+      return;
+    }
+    await _syncQueueDao.writeEntities([
+      for (final card in cards)
+        SyncQueueItem(
+          id: const Uuid().v4(),
+          entityType: 'flashcard',
+          entityId: card.id,
+          operation: 'CREATE',
+          payload: jsonEncode(card.toMap()),
+        ),
+    ], (txn) async {
+      for (final card in cards) {
+        await txn.insert(
+          AppConstants.tableFlashcards,
+          card.toMap(),
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+      }
+    }, ownerUserId: ownerUserId);
   }
 
   Future<Map<String, dynamic>> exportDeck(String id) async {

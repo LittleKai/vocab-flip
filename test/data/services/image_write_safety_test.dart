@@ -5,12 +5,64 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:path/path.dart' as p;
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:vocabflip/core/constants/app_constants.dart';
+import 'package:vocabflip/data/auth/alpha_auth_session.dart';
+import 'package:vocabflip/data/local/daos/sync_queue_dao.dart';
 import 'package:vocabflip/data/models/deck.dart';
 import 'package:vocabflip/data/models/flashcard.dart';
+import 'package:vocabflip/data/models/sync_queue_item.dart';
+import 'package:vocabflip/data/repositories/deck_repository.dart';
 import 'package:vocabflip/data/repositories/flashcard_repository.dart';
 import 'package:vocabflip/data/services/excel_service.dart';
 import 'package:vocabflip/data/services/image_service.dart';
 import 'package:vocabflip/presentation/providers/flashcard_provider.dart';
+
+class _TrackingImageService implements ImageService {
+  final ImageService _delegate;
+  final List<List<String>> cleanupCalls = [];
+  final bool throwOnCleanup;
+
+  _TrackingImageService({this.throwOnCleanup = false})
+      : _delegate = ImageService();
+
+  @override
+  Future<int> cleanupOrphanedImages(List<String> usedImagePaths) async {
+    cleanupCalls.add(List<String>.from(usedImagePaths));
+    if (throwOnCleanup) {
+      throw StateError('cleanup boom');
+    }
+    return _delegate.cleanupOrphanedImages(usedImagePaths);
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+Future<Database> _openInMemoryDeckDb() async {
+  sqfliteFfiInit();
+  final db = await databaseFactoryFfi.openDatabase(inMemoryDatabasePath);
+  final sampleDeck = Deck(id: 'd', name: 'Sample', sourceLanguage: 'en');
+  final sampleCard =
+      Flashcard(id: 'c', deckId: 'd', front: 'front', back: 'back');
+  final sampleQueue = SyncQueueItem(
+    id: 'q',
+    entityType: 'deck',
+    entityId: 'd',
+    operation: 'CREATE',
+  );
+  for (final entry in {
+    AppConstants.tableDecks: sampleDeck.toMap(),
+    AppConstants.tableFlashcards: sampleCard.toMap(),
+    'sync_queue': sampleQueue.toMap(),
+    AppConstants.tableImportedDeckLinks: {'id': '', 'local_deck_id': ''},
+  }.entries) {
+    await db.execute(
+      'CREATE TABLE ${entry.key} (${entry.value.keys.map((key) => '$key ${key == 'id' ? 'TEXT PRIMARY KEY' : ''}').join(',')})',
+    );
+  }
+  return db;
+}
 
 class FailingCardRepository extends FlashcardRepository {
   @override
@@ -132,5 +184,166 @@ void main() {
     expect(result!.newCards.map((c) => c.front), ['remote']);
     expect(result.updatedCards, isEmpty);
     expect(result.errors.length, 2);
+  });
+
+  test('deleteDeck cleans up orphaned app-owned images after commit and preserves referenced ones',
+      () async {
+    final db = await _openInMemoryDeckDb();
+    addTearDown(() async {
+      AlphaAuthSession().clear();
+      await db.close();
+    });
+    AlphaAuthSession().setUser(userId: 'user-img');
+
+    final ownedDir =
+        await Directory(p.join(sandbox.path, 'flashcard_images')).create();
+    final orphanDeckImg = await File(p.join(ownedDir.path, 'orphan_deck.jpg'))
+        .writeAsString('orphan-deck');
+    final orphanCardImg = await File(p.join(ownedDir.path, 'orphan_card.jpg'))
+        .writeAsString('orphan-card');
+    final sharedCardImg = await File(p.join(ownedDir.path, 'shared_card.jpg'))
+        .writeAsString('shared');
+    final keepDeckImg = await File(p.join(ownedDir.path, 'keep_deck.jpg'))
+        .writeAsString('keep-deck');
+    final keepBackImg = await File(p.join(ownedDir.path, 'keep_back.jpg'))
+        .writeAsString('keep-back');
+
+    final tracker = _TrackingImageService();
+    final repo = DeckRepository(
+      syncQueueDao: SyncQueueDao(database: db),
+      imageService: tracker,
+    );
+
+    final deletedDeck = Deck(
+      id: 'deck-del',
+      name: 'To Delete',
+      sourceLanguage: 'en',
+      imagePath: orphanDeckImg.path,
+    );
+    final keptDeck = Deck(
+      id: 'deck-keep',
+      name: 'To Keep',
+      sourceLanguage: 'en',
+      imagePath: keepDeckImg.path,
+    );
+    await repo.saveImportedDeck(
+      deletedDeck,
+      [
+        Flashcard(
+          id: 'c-del-1',
+          deckId: 'deck-del',
+          front: 'bye',
+          back: 'tam biet',
+          frontImageUrl: orphanCardImg.path,
+          backImageUrl: sharedCardImg.path,
+        ),
+      ],
+      ownerUserId: 'user-img',
+    );
+    await repo.saveImportedDeck(
+      keptDeck,
+      [
+        Flashcard(
+          id: 'c-keep-1',
+          deckId: 'deck-keep',
+          front: 'stay',
+          back: 'o lai',
+          frontImageUrl: sharedCardImg.path,
+          backImageUrl: keepBackImg.path,
+        ),
+      ],
+      ownerUserId: 'user-img',
+    );
+
+    await repo.deleteDeck('deck-del');
+
+    expect(tracker.cleanupCalls.length, 1);
+    expect(await orphanDeckImg.exists(), isFalse);
+    expect(await orphanCardImg.exists(), isFalse);
+    expect(await sharedCardImg.exists(), isTrue);
+    expect(await keepDeckImg.exists(), isTrue);
+    expect(await keepBackImg.exists(), isTrue);
+  });
+
+  test('deleteDeck does not clean up images if the SQLite transaction fails',
+      () async {
+    final db = await _openInMemoryDeckDb();
+    addTearDown(() async {
+      AlphaAuthSession().clear();
+      await db.close();
+    });
+    AlphaAuthSession().setUser(userId: 'user-fail');
+
+    final ownedDir =
+        await Directory(p.join(sandbox.path, 'flashcard_images')).create();
+    final deckImg = await File(p.join(ownedDir.path, 'still_needed.jpg'))
+        .writeAsString('must-survive');
+
+    final tracker = _TrackingImageService();
+    final repo = DeckRepository(
+      syncQueueDao: SyncQueueDao(database: db),
+      imageService: tracker,
+    );
+
+    await repo.saveImportedDeck(
+      Deck(
+        id: 'deck-fail',
+        name: 'Protected',
+        sourceLanguage: 'en',
+        imagePath: deckImg.path,
+      ),
+      [
+        Flashcard(
+          id: 'c-fail',
+          deckId: 'deck-fail',
+          front: 'stay',
+          back: 'giu',
+        ),
+      ],
+      ownerUserId: 'user-fail',
+    );
+
+    await db.execute(
+      "CREATE TRIGGER fail_delete_queue BEFORE INSERT ON sync_queue WHEN NEW.operation = 'DELETE' BEGIN SELECT RAISE(ABORT, 'delete queue aborted'); END",
+    );
+
+    await expectLater(repo.deleteDeck('deck-fail'), throwsA(anything));
+    expect(tracker.cleanupCalls, isEmpty);
+    expect(await deckImg.exists(), isTrue);
+    expect(
+      (await db.query(AppConstants.tableDecks,
+              where: 'id = ?', whereArgs: ['deck-fail']))
+          .length,
+      1,
+    );
+  });
+
+  test('deleteDeck succeeds even if post-commit image cleanup throws', () async {
+    final db = await _openInMemoryDeckDb();
+    addTearDown(() async {
+      AlphaAuthSession().clear();
+      await db.close();
+    });
+    AlphaAuthSession().setUser(userId: 'user-best-effort');
+
+    final tracker = _TrackingImageService(throwOnCleanup: true);
+    final repo = DeckRepository(
+      syncQueueDao: SyncQueueDao(database: db),
+      imageService: tracker,
+    );
+
+    await repo.saveImportedDeck(
+      Deck(id: 'deck-ok', name: 'OK', sourceLanguage: 'en'),
+      const [],
+      ownerUserId: 'user-best-effort',
+    );
+
+    await repo.deleteDeck('deck-ok');
+    expect(tracker.cleanupCalls.length, 1);
+    expect(
+      await db.query(AppConstants.tableDecks,
+          where: 'id = ?', whereArgs: ['deck-ok']),
+      isEmpty,
+    );
   });
 }
