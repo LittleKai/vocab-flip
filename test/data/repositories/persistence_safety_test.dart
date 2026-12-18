@@ -2,6 +2,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite/sqflite.dart';
 import 'package:vocabflip/data/auth/alpha_auth_session.dart';
 import 'package:vocabflip/data/local/database/deck_dao.dart';
 import 'package:vocabflip/data/local/database/flashcard_dao.dart';
@@ -643,7 +644,10 @@ class _FakeStudyAnalyticsDao extends StudyAnalyticsDao {
   }
 
   @override
-  Future<void> insertReviewLog(ReviewLog log) async {
+  Future<void> insertReviewLog(
+    ReviewLog log, {
+    DatabaseExecutor? executor,
+  }) async {
     insertedLogs.add(log);
   }
 }
