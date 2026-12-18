@@ -1073,5 +1073,51 @@
         "type": "String"
       }
     }
-  }
+  },
+  "practiceMode": "Practice Mode",
+  "practiceModeNotice": "Practice only — does not affect your FSRS schedule",
+  "practiceAnyway": "Practice anyway",
+  "allCaughtUpTitle": "All caught up for today!",
+  "allCaughtUpSubtitle": "No cards are due right now. You can rest or practice without changing your schedule.",
+  "notEnoughChoicesHint": "Not enough distinct cards for multiple choice — tap to reveal answer",
+  "keyboardShortcutsHint": "Shortcuts: Space flip · 1-4 rate · R speak",
+  "practiceMissedCharacters": "Practice missed characters ({count})",
+  "@practiceMissedCharacters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "writingDrillComplete": "Drill complete!",
+  "reviewForecastTitle": "7-Day Review Forecast",
+  "overdueCountLabel": "{count} overdue",
+  "@overdueCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unscheduledCountLabel": "{count} new",
+  "@unscheduledCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "webStatsUnavailableNotice": "Study session history and weekly charts are currently stored locally on Android/Windows and are not yet synced on Web.",
+  "saveToDeck": "Save to Deck",
+  "chooseDeckToSave": "Choose a deck",
+  "noDecksAvailable": "Create a deck first to save flashcards",
+  "leechesFilter": "Difficult ({count})",
+  "@leechesFilter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leechBadge": "Difficult"
 }

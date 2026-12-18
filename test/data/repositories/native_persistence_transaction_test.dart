@@ -260,15 +260,25 @@ void main() {
     expect(await db.query('sync_queue'), before);
   });
 
-  test('foreign edits cannot be delivered under original owner or new account',
+  test('foreign edits are rejected before local mutation and cannot be delivered',
       () async {
     await decks.saveImportedDeck(deck, [card], ownerUserId: 'A');
     for (final item in await queue.getPendingItems()) {
       await queue.delete(item.id);
     }
     AlphaAuthSession().setUser(userId: 'B');
-    await decks.updateDeck(deck.copyWith(name: 'B edit'));
-    await cards.updateFlashcard(card.copyWith(front: 'B edit'));
+    await expectLater(
+      decks.updateDeck(deck.copyWith(name: 'B edit')),
+      throwsA(isA<CrossAccountMutationException>()),
+    );
+    await expectLater(
+      cards.updateFlashcard(card.copyWith(front: 'B edit')),
+      throwsA(isA<CrossAccountMutationException>()),
+    );
+    expect(
+        (await db.query(AppConstants.tableDecks)).single['name'], 'Original');
+    expect(
+        (await db.query(AppConstants.tableFlashcards)).single['front'], 'one');
     expect(await queue.getPendingItems(), isEmpty);
     AlphaAuthSession().setUser(userId: 'A');
     expect(await queue.getPendingItems(), isEmpty);

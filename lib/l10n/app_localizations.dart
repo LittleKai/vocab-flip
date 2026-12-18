@@ -63,7 +63,7 @@ import 'app_localizations_vi.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -85,14 +85,14 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-        delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ];
+    delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('vi'),
+    Locale('vi')
   ];
 
   /// No description provided for @appTitle.
@@ -4156,6 +4156,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last sync error: {error}'**
   String syncLastErrorLabel(String error);
+
+  /// No description provided for @practiceMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice Mode'**
+  String get practiceMode;
+
+  /// No description provided for @practiceModeNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice only — does not affect your FSRS schedule'**
+  String get practiceModeNotice;
+
+  /// No description provided for @practiceAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice anyway'**
+  String get practiceAnyway;
+
+  /// No description provided for @allCaughtUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up for today!'**
+  String get allCaughtUpTitle;
+
+  /// No description provided for @allCaughtUpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards are due right now. You can rest or practice without changing your schedule.'**
+  String get allCaughtUpSubtitle;
+
+  /// No description provided for @notEnoughChoicesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough distinct cards for multiple choice — tap to reveal answer'**
+  String get notEnoughChoicesHint;
+
+  /// No description provided for @keyboardShortcutsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts: Space flip · 1-4 rate · R speak'**
+  String get keyboardShortcutsHint;
+
+  /// No description provided for @practiceMissedCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice missed characters ({count})'**
+  String practiceMissedCharacters(int count);
+
+  /// No description provided for @writingDrillComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Drill complete!'**
+  String get writingDrillComplete;
+
+  /// No description provided for @reviewForecastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'7-Day Review Forecast'**
+  String get reviewForecastTitle;
+
+  /// No description provided for @overdueCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} overdue'**
+  String overdueCountLabel(int count);
+
+  /// No description provided for @unscheduledCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String unscheduledCountLabel(int count);
+
+  /// No description provided for @webStatsUnavailableNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Study session history and weekly charts are currently stored locally on Android/Windows and are not yet synced on Web.'**
+  String get webStatsUnavailableNotice;
+
+  /// No description provided for @saveToDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to Deck'**
+  String get saveToDeck;
+
+  /// No description provided for @chooseDeckToSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a deck'**
+  String get chooseDeckToSave;
+
+  /// No description provided for @noDecksAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a deck first to save flashcards'**
+  String get noDecksAvailable;
+
+  /// No description provided for @leechesFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficult ({count})'**
+  String leechesFilter(int count);
+
+  /// No description provided for @leechBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficult'**
+  String get leechBadge;
 }
 
 class _AppLocalizationsDelegate
@@ -4185,9 +4293,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
-  );
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

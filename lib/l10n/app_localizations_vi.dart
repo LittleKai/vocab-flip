@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2177,4 +2176,71 @@ class AppLocalizationsVi extends AppLocalizations {
   String syncLastErrorLabel(String error) {
     return 'Lỗi đồng bộ gần nhất: $error';
   }
+
+  @override
+  String get practiceMode => 'Chế độ luyện tập';
+
+  @override
+  String get practiceModeNotice =>
+      'Chỉ luyện tập — không ảnh hưởng lịch ôn FSRS';
+
+  @override
+  String get practiceAnyway => 'Vẫn luyện tập thêm';
+
+  @override
+  String get allCaughtUpTitle => 'Bạn đã ôn hết thẻ hôm nay!';
+
+  @override
+  String get allCaughtUpSubtitle =>
+      'Hiện không có thẻ nào đến hạn. Bạn có thể nghỉ ngơi hoặc luyện tập tự do mà không ảnh hưởng lịch ôn.';
+
+  @override
+  String get notEnoughChoicesHint =>
+      'Chưa đủ thẻ khác biệt để tạo trắc nghiệm — chạm để xem đáp án';
+
+  @override
+  String get keyboardShortcutsHint =>
+      'Phím tắt: Space lật thẻ · 1-4 chấm điểm · R đọc';
+
+  @override
+  String practiceMissedCharacters(int count) {
+    return 'Luyện lại chữ viết sai ($count)';
+  }
+
+  @override
+  String get writingDrillComplete => 'Hoàn thành luyện lại!';
+
+  @override
+  String get reviewForecastTitle => 'Dự báo ôn tập 7 ngày tới';
+
+  @override
+  String overdueCountLabel(int count) {
+    return '$count quá hạn';
+  }
+
+  @override
+  String unscheduledCountLabel(int count) {
+    return '$count thẻ mới';
+  }
+
+  @override
+  String get webStatsUnavailableNotice =>
+      'Lịch sử phiên học và biểu đồ tuần hiện được lưu cục bộ trên Android/Windows và chưa đồng bộ trên bản Web.';
+
+  @override
+  String get saveToDeck => 'Lưu vào bộ thẻ';
+
+  @override
+  String get chooseDeckToSave => 'Chọn bộ thẻ để lưu';
+
+  @override
+  String get noDecksAvailable => 'Hãy tạo bộ thẻ trước để lưu từ vựng';
+
+  @override
+  String leechesFilter(int count) {
+    return 'Thẻ hay quên ($count)';
+  }
+
+  @override
+  String get leechBadge => 'Hay quên';
 }

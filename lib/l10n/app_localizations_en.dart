@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2185,4 +2184,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String syncLastErrorLabel(String error) {
     return 'Last sync error: $error';
   }
+
+  @override
+  String get practiceMode => 'Practice Mode';
+
+  @override
+  String get practiceModeNotice =>
+      'Practice only — does not affect your FSRS schedule';
+
+  @override
+  String get practiceAnyway => 'Practice anyway';
+
+  @override
+  String get allCaughtUpTitle => 'All caught up for today!';
+
+  @override
+  String get allCaughtUpSubtitle =>
+      'No cards are due right now. You can rest or practice without changing your schedule.';
+
+  @override
+  String get notEnoughChoicesHint =>
+      'Not enough distinct cards for multiple choice — tap to reveal answer';
+
+  @override
+  String get keyboardShortcutsHint =>
+      'Shortcuts: Space flip · 1-4 rate · R speak';
+
+  @override
+  String practiceMissedCharacters(int count) {
+    return 'Practice missed characters ($count)';
+  }
+
+  @override
+  String get writingDrillComplete => 'Drill complete!';
+
+  @override
+  String get reviewForecastTitle => '7-Day Review Forecast';
+
+  @override
+  String overdueCountLabel(int count) {
+    return '$count overdue';
+  }
+
+  @override
+  String unscheduledCountLabel(int count) {
+    return '$count new';
+  }
+
+  @override
+  String get webStatsUnavailableNotice =>
+      'Study session history and weekly charts are currently stored locally on Android/Windows and are not yet synced on Web.';
+
+  @override
+  String get saveToDeck => 'Save to Deck';
+
+  @override
+  String get chooseDeckToSave => 'Choose a deck';
+
+  @override
+  String get noDecksAvailable => 'Create a deck first to save flashcards';
+
+  @override
+  String leechesFilter(int count) {
+    return 'Difficult ($count)';
+  }
+
+  @override
+  String get leechBadge => 'Difficult';
 }
