@@ -7,6 +7,7 @@ import 'package:vocabflip/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/deck.dart';
 import '../../../data/repositories/study_analytics_repository.dart';
+import '../../providers/auth_provider.dart';
 import '../../providers/deck_provider.dart';
 import '../../providers/settings_provider.dart';
 import '../../widgets/stats/deck_pie_chart.dart';
@@ -27,6 +28,11 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final authProvider = kIsWeb ? context.watch<AuthProvider>() : null;
+    final showWebGuestNotice =
+        kIsWeb && !(authProvider?.isAuthenticated ?? false);
+    final authKey = authProvider?.user?.id ?? 'local';
+
     return Scaffold(
       body: SafeArea(
         child: Consumer2<DeckProvider, SettingsProvider>(
@@ -60,12 +66,17 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                       repository: _analyticsRepository,
                     ),
                     const SizedBox(height: 24),
-                    if (kIsWeb) ...[
+                    if (showWebGuestNotice) ...[
                       const _WebStatsNoticeBanner(),
                     ] else ...[
-                      StudyHeatmap(key: ValueKey('heatmap_$_refreshTick')),
+                      StudyHeatmap(
+                        key: ValueKey('heatmap_${authKey}_$_refreshTick'),
+                      ),
                       const SizedBox(height: 24),
-                      _ProgressChart(repository: _analyticsRepository),
+                      _ProgressChart(
+                        key: ValueKey('progress_${authKey}_$_refreshTick'),
+                        repository: _analyticsRepository,
+                      ),
                     ],
                     const SizedBox(height: 24),
                     DeckPieChart(),
@@ -110,7 +121,7 @@ class _WebStatsNoticeBanner extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              l10n.webStatsUnavailableNotice,
+              l10n.webStatsSyncFallbackNotice,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: AppColors.textPrimary(context),
                 height: 1.4,
@@ -399,7 +410,7 @@ class _StatCard extends StatelessWidget {
 class _ProgressChart extends StatelessWidget {
   final StudyAnalyticsRepository repository;
 
-  const _ProgressChart({required this.repository});
+  const _ProgressChart({super.key, required this.repository});
 
   @override
   Widget build(BuildContext context) {
