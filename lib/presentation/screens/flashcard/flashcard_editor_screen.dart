@@ -18,11 +18,19 @@ import '../../widgets/common/safe_network_image.dart';
 class FlashcardEditorScreen extends StatefulWidget {
   final String deckId;
   final Flashcard? flashcard;
+  final String? initialFront;
+  final String? initialFrontPhonetic;
+  final String? initialBack;
+  final String? initialExample;
 
   const FlashcardEditorScreen({
     super.key,
     required this.deckId,
     this.flashcard,
+    this.initialFront,
+    this.initialFrontPhonetic,
+    this.initialBack,
+    this.initialExample,
   });
 
   @override
@@ -72,7 +80,33 @@ class _FlashcardEditorScreenState extends State<FlashcardEditorScreen> {
           _localImagePath = imageUrl;
         }
       }
+    } else {
+      if (widget.initialFront != null) {
+        _frontController.text = widget.initialFront!;
+      }
+      if (widget.initialFrontPhonetic != null) {
+        _phoneticController.text = widget.initialFrontPhonetic!;
+      }
+      if (widget.initialBack != null) {
+        _backController.text = widget.initialBack!;
+      }
+      if (widget.initialExample != null) {
+        _exampleController.text = widget.initialExample!;
+      }
     }
+  }
+
+  Deck? _resolveDeck(DeckProvider deckProvider) {
+    final selected = deckProvider.selectedDeck;
+    if (selected != null && selected.id == widget.deckId) {
+      return selected;
+    }
+    for (final candidate in deckProvider.decks) {
+      if (candidate.id == widget.deckId) {
+        return candidate;
+      }
+    }
+    return selected;
   }
 
   @override
@@ -93,7 +127,7 @@ class _FlashcardEditorScreenState extends State<FlashcardEditorScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final deck = context.watch<DeckProvider>().selectedDeck;
+    final deck = _resolveDeck(context.watch<DeckProvider>());
 
     return PopScope(
       canPop: !_isLoading,
@@ -663,7 +697,7 @@ class _FlashcardEditorScreenState extends State<FlashcardEditorScreen> {
       );
       return;
     }
-    final deck = context.read<DeckProvider>().selectedDeck;
+    final deck = _resolveDeck(context.read<DeckProvider>());
     final lang = deck?.sourceLanguage ?? 'en';
     
     final result = await provider.generateMnemonic(word, lang);

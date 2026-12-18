@@ -30,6 +30,11 @@ import '../study/study_screen.dart';
 import '../ai/ai_draft_review_screen.dart';
 import '../../widgets/dialogs/standard_dialog.dart';
 
+bool isLeechFlashcard(Flashcard card) {
+  return card.lapses >= 8 ||
+      card.tags.any((tag) => tag.toLowerCase() == 'leech');
+}
+
 class DeckDetailScreen extends StatefulWidget {
   final String deckId;
 
@@ -42,6 +47,7 @@ class DeckDetailScreen extends StatefulWidget {
 class _DeckDetailScreenState extends State<DeckDetailScreen> {
   final FocusNode _focusNode = FocusNode();
   final TtsService _ttsService = TtsService();
+  bool _showLeechesOnly = false;
 
   @override
   void initState() {
@@ -107,6 +113,14 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
             body: const LoadingWidget(),
           );
         }
+
+        final allCards = flashcardProvider.flashcards;
+        final leechCount = allCards.where(isLeechFlashcard).length;
+        final showLeechFilter = leechCount > 0;
+        final effectiveLeechesOnly = _showLeechesOnly && showLeechFilter;
+        final displayedCards = effectiveLeechesOnly
+            ? allCards.where(isLeechFlashcard).toList()
+            : allCards;
 
         return KeyboardListener(
           focusNode: _focusNode,
@@ -267,8 +281,31 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
                     ),
                   ),
 
+                  // Leech ("Difficult") filter chip bar
+                  if (showLeechFilter)
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                        child: Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            _buildLeechFilterChip(
+                              context,
+                              l10n: l10n,
+                              leechCount: leechCount,
+                              selected: effectiveLeechesOnly,
+                              onSelected: (selected) {
+                                setState(() => _showLeechesOnly = selected);
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+
                   // Flashcard list
-                  if (flashcardProvider.flashcards.isEmpty)
+                  if (allCards.isEmpty)
                     SliverFillRemaining(
                       hasScrollBody: false,
                       child: EmptyStateWidget(
@@ -284,16 +321,23 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
                     )
                   else
                     SliverList.builder(
-                      itemCount: flashcardProvider.flashcards.length,
+                      itemCount: displayedCards.length,
                       itemBuilder: (context, index) {
-                        final card = flashcardProvider.flashcards[index];
+                        final card = displayedCards[index];
+                        final realIndex = effectiveLeechesOnly
+                            ? allCards.indexOf(card)
+                            : index;
                         return Padding(
                           key: ValueKey(card.id),
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: _FlashcardListItem(
                             flashcard: card,
                             index: index,
-                            onDoubleTap: () => _navigateToBrowseAt(context, index),
+                            isLeech: isLeechFlashcard(card),
+                            onDoubleTap: () => _navigateToBrowseAt(
+                              context,
+                              realIndex >= 0 ? realIndex : index,
+                            ),
                             onEdit: () => _navigateToEditCard(context, card),
                             onDelete: () => _confirmDeleteCard(context, card),
                           ),
@@ -310,6 +354,41 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
           ),
         );
       },
+    );
+  }
+
+  Widget _buildLeechFilterChip(
+    BuildContext context, {
+    required AppLocalizations l10n,
+    required int leechCount,
+    required bool selected,
+    required ValueChanged<bool> onSelected,
+  }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final fgColor = isDark ? AppColors.accentLight : const Color(0xFF92400E);
+    final selectedBg = AppColors.warning.withValues(alpha: isDark ? 0.24 : 0.18);
+    final borderColor = AppColors.warning.withValues(
+      alpha: selected ? (isDark ? 0.65 : 0.55) : (isDark ? 0.35 : 0.30),
+    );
+
+    return FilterChip(
+      avatar: selected
+          ? null
+          : Icon(Icons.warning_amber_rounded, size: 16, color: fgColor),
+      label: Text(
+        l10n.leechesFilter(leechCount),
+        style: TextStyle(
+          color: fgColor,
+          fontWeight: FontWeight.w700,
+          fontSize: 13,
+        ),
+      ),
+      selected: selected,
+      onSelected: onSelected,
+      selectedColor: selectedBg,
+      checkmarkColor: fgColor,
+      side: BorderSide(color: borderColor),
+      materialTapTargetSize: MaterialTapTargetSize.padded,
     );
   }
 
@@ -1241,6 +1320,7 @@ class _StatChip extends StatelessWidget {
 class _FlashcardListItem extends StatelessWidget {
   final Flashcard flashcard;
   final int index;
+  final bool isLeech;
   final VoidCallback? onDoubleTap;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
@@ -1248,6 +1328,7 @@ class _FlashcardListItem extends StatelessWidget {
   const _FlashcardListItem({
     required this.flashcard,
     required this.index,
+    this.isLeech = false,
     this.onDoubleTap,
     required this.onEdit,
     required this.onDelete,
@@ -1298,7 +1379,17 @@ class _FlashcardListItem extends StatelessWidget {
                   ],
                 ),
               ),
-              _buildStatusIndicator(context),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  _buildStatusIndicator(context),
+                  if (isLeech) ...[
+                    const SizedBox(height: 4),
+                    _buildLeechBadge(context),
+                  ],
+                ],
+              ),
               PopupMenuButton<String>(
                 onSelected: (value) {
                   if (value == 'edit') onEdit();
@@ -1367,6 +1458,38 @@ class _FlashcardListItem extends StatelessWidget {
           fontSize: 12,
           fontWeight: FontWeight.w500,
         ),
+      ),
+    );
+  }
+
+  Widget _buildLeechBadge(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final fgColor = isDark ? AppColors.accentLight : const Color(0xFF92400E);
+    final bgColor = AppColors.warning.withValues(alpha: isDark ? 0.22 : 0.16);
+    final borderColor = AppColors.warning.withValues(alpha: isDark ? 0.50 : 0.40);
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      decoration: BoxDecoration(
+        color: bgColor,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: borderColor),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.warning_amber_rounded, size: 12, color: fgColor),
+          const SizedBox(width: 3),
+          Text(
+            l10n.leechBadge,
+            style: TextStyle(
+              color: fgColor,
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
       ),
     );
   }

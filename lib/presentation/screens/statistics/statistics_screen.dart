@@ -1,4 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vocabflip/l10n/app_localizations.dart';
@@ -8,11 +9,21 @@ import '../../../data/models/deck.dart';
 import '../../../data/repositories/study_analytics_repository.dart';
 import '../../providers/deck_provider.dart';
 import '../../providers/settings_provider.dart';
-import '../../widgets/stats/study_heatmap.dart';
 import '../../widgets/stats/deck_pie_chart.dart';
+import '../../widgets/stats/review_forecast_chart.dart';
+import '../../widgets/stats/study_heatmap.dart';
 
-class StatisticsScreen extends StatelessWidget {
+class StatisticsScreen extends StatefulWidget {
   const StatisticsScreen({super.key});
+
+  @override
+  State<StatisticsScreen> createState() => _StatisticsScreenState();
+}
+
+class _StatisticsScreenState extends State<StatisticsScreen> {
+  final StudyAnalyticsRepository _analyticsRepository =
+      StudyAnalyticsRepository();
+  int _refreshTick = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +35,9 @@ class StatisticsScreen extends StatelessWidget {
               onRefresh: () async {
                 await deckProvider.loadDecks();
                 settingsProvider.refreshStats();
+                if (mounted) {
+                  setState(() => _refreshTick++);
+                }
               },
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -35,26 +49,77 @@ class StatisticsScreen extends StatelessWidget {
                       deckProvider: deckProvider,
                       settingsProvider: settingsProvider,
                     ),
-                  const SizedBox(height: 18),
-                  _SummarySection(
-                    deckProvider: deckProvider,
-                    settingsProvider: settingsProvider,
-                  ),
-                  const SizedBox(height: 24),
-                  StudyHeatmap(),
-                  const SizedBox(height: 24),
-                  _ProgressChart(repository: StudyAnalyticsRepository()),
-                  const SizedBox(height: 24),
-                  DeckPieChart(),
-                  const SizedBox(height: 24),
-                  _DeckBreakdown(decks: deckProvider.decks),
-                ],
+                    const SizedBox(height: 18),
+                    _SummarySection(
+                      deckProvider: deckProvider,
+                      settingsProvider: settingsProvider,
+                    ),
+                    const SizedBox(height: 24),
+                    ReviewForecastChart(
+                      key: ValueKey('forecast_$_refreshTick'),
+                      repository: _analyticsRepository,
+                    ),
+                    const SizedBox(height: 24),
+                    if (kIsWeb) ...[
+                      const _WebStatsNoticeBanner(),
+                    ] else ...[
+                      StudyHeatmap(key: ValueKey('heatmap_$_refreshTick')),
+                      const SizedBox(height: 24),
+                      _ProgressChart(repository: _analyticsRepository),
+                    ],
+                    const SizedBox(height: 24),
+                    DeckPieChart(),
+                    const SizedBox(height: 24),
+                    _DeckBreakdown(decks: deckProvider.decks),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _WebStatsNoticeBanner extends StatelessWidget {
+  const _WebStatsNoticeBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final accentColor =
+        isDark ? const Color(0xFF93C5FD) : const Color(0xFF1D4ED8);
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.info.withValues(alpha: isDark ? 0.16 : 0.08),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: AppColors.info.withValues(alpha: isDark ? 0.40 : 0.25),
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.info_outline_rounded, color: accentColor, size: 22),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              l10n.webStatsUnavailableNotice,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: AppColors.textPrimary(context),
+                height: 1.4,
               ),
             ),
-          );
-        },
+          ),
+        ],
       ),
-    ));
+    );
   }
 }
 

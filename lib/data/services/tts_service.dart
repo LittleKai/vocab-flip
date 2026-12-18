@@ -31,7 +31,7 @@ class TtsService {
           );
         }
       } catch (e) {
-        debugPrint('[TTS] getLanguages failed: $e');
+        debugPrint('[TTS] getLanguages failed: ${e.runtimeType}');
       }
 
       // Get available voices (important for Windows)
@@ -51,7 +51,7 @@ class TtsService {
           _buildVoiceCache();
         }
       } catch (e) {
-        debugPrint('[TTS] getVoices failed: $e');
+        debugPrint('[TTS] getVoices failed: ${e.runtimeType}');
       }
 
       final prefs = await SharedPreferences.getInstance();
@@ -63,7 +63,7 @@ class TtsService {
       _isInitialized = true;
     } catch (e) {
       _isAvailable = false;
-      debugPrint('[TTS] Initialization failed: $e');
+      debugPrint('[TTS] init failed: ${e.runtimeType}');
     }
   }
 
@@ -133,7 +133,7 @@ class TtsService {
         }
       }
     } catch (e) {
-      debugPrint('[TTS] applyVoiceOverridesFromPrefs failed: $e');
+      debugPrint('[TTS] applyVoiceOverridesFromPrefs failed: ${e.runtimeType}');
     }
   }
 
@@ -171,49 +171,44 @@ class TtsService {
     final langCode = language.code;
     final languageCode = _getLanguageCode(language);
 
-    print('[TTS] _setVoiceForLanguage: $langCode -> $languageCode');
+    debugPrint('[TTS] setVoiceForLanguage ($langCode -> $languageCode)');
 
     // Try setLanguage first (more reliable on Windows)
     try {
-      print('[TTS] Trying setLanguage($languageCode)...');
       final result = await _flutterTts.setLanguage(languageCode);
-      print('[TTS] setLanguage result: $result');
       if (result == 1) {
         // Also try to set voice for better quality
         final cachedVoice = _voiceCache[langCode];
         if (cachedVoice != null) {
           try {
-            print('[TTS] Setting voice: ${cachedVoice['name']}');
             await _flutterTts.setVoice(cachedVoice);
-            print('[TTS] Voice set successfully');
           } catch (e) {
-            print('[TTS] setVoice failed (continuing with setLanguage): $e');
+            debugPrint('[TTS] setVoice ($langCode) failed: ${e.runtimeType}');
           }
         }
         return true;
       }
     } catch (e) {
-      print('[TTS] setLanguage failed: $e');
+      debugPrint('[TTS] setLanguage ($languageCode) failed: ${e.runtimeType}');
     }
 
     // Fallback: try setVoice directly
     final voice = _voiceCache[langCode] ??
-                  _findVoiceByLocale(languageCode) ??
-                  _findVoiceByLocale(langCode);
+        _findVoiceByLocale(languageCode) ??
+        _findVoiceByLocale(langCode);
 
     if (voice != null) {
       try {
-        print('[TTS] Fallback: trying setVoice directly: ${voice['name']}');
         await _flutterTts.setVoice(voice);
         _voiceCache[langCode] = voice;
-        print('[TTS] setVoice succeeded');
         return true;
       } catch (e) {
-        print('[TTS] setVoice fallback failed: $e');
+        debugPrint(
+            '[TTS] setVoice fallback ($langCode) failed: ${e.runtimeType}');
       }
     }
 
-    print('[TTS] WARNING: Could not set language/voice for $langCode');
+    debugPrint('[TTS] setVoiceForLanguage ($langCode) unavailable');
     return false;
   }
 
@@ -269,20 +264,19 @@ class TtsService {
   bool get isInitialized => _isInitialized;
 
   Future<void> speak(String text, {SupportedLanguage? language}) async {
-    print('[TTS] speak() called: "$text" (${language?.name ?? 'default'})');
+    final langLabel = language?.code ?? 'default';
+    debugPrint('[TTS] speak ($langLabel)');
 
     if (!_isInitialized) {
-      print('[TTS] Not initialized, calling init()...');
       await init();
     }
 
     if (!_isAvailable) {
-      print('[TTS] TTS not available');
+      debugPrint('[TTS] speak ($langLabel): unavailable');
       return;
     }
 
     if (text.isEmpty) {
-      print('[TTS] Text is empty');
       return;
     }
 
@@ -293,24 +287,20 @@ class TtsService {
       await _flutterTts.setSpeechRate(speechRate);
 
       if (language != null) {
-        final success = await _setVoiceForLanguage(language);
-        print('[TTS] _setVoiceForLanguage result: $success');
+        await _setVoiceForLanguage(language);
       }
 
       if (_isSpeaking) {
-        print('[TTS] Stopping previous speech...');
         await _flutterTts.stop();
         _isSpeaking = false;
         await Future.delayed(const Duration(milliseconds: 100));
       }
 
-      print('[TTS] Calling FlutterTts.speak()...');
       _isSpeaking = true;
       await _flutterTts.speak(text);
-      print('[TTS] speak() completed');
     } catch (e) {
       _isSpeaking = false;
-      print('[TTS] ERROR speak failed: $e');
+      debugPrint('[TTS] speak ($langLabel) failed: ${e.runtimeType}');
     }
   }
 
@@ -320,7 +310,7 @@ class TtsService {
       await _flutterTts.stop();
       _isSpeaking = false;
     } catch (e) {
-      debugPrint('[TTS] stop failed: $e');
+      debugPrint('[TTS] stop failed: ${e.runtimeType}');
     }
   }
 
@@ -329,7 +319,7 @@ class TtsService {
     try {
       await _flutterTts.pause();
     } catch (e) {
-      debugPrint('[TTS] pause failed: $e');
+      debugPrint('[TTS] pause failed: ${e.runtimeType}');
     }
   }
 
@@ -356,7 +346,7 @@ class TtsService {
     try {
       await _flutterTts.setSpeechRate(rate.clamp(0.0, 1.0));
     } catch (e) {
-      debugPrint('[TTS] setSpeechRate failed: $e');
+      debugPrint('[TTS] setSpeechRate failed: ${e.runtimeType}');
     }
   }
 
@@ -365,7 +355,7 @@ class TtsService {
     try {
       await _flutterTts.setVolume(volume.clamp(0.0, 1.0));
     } catch (e) {
-      debugPrint('[TTS] setVolume failed: $e');
+      debugPrint('[TTS] setVolume failed: ${e.runtimeType}');
     }
   }
 
@@ -374,7 +364,7 @@ class TtsService {
     try {
       await _flutterTts.setPitch(pitch.clamp(0.5, 2.0));
     } catch (e) {
-      debugPrint('[TTS] setPitch failed: $e');
+      debugPrint('[TTS] setPitch failed: ${e.runtimeType}');
     }
   }
 

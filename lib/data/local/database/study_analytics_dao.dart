@@ -104,4 +104,18 @@ class StudyAnalyticsDao {
     }
     return heatmap;
   }
+
+  Future<List<Map<String, dynamic>>> getFlashcardReviewSchedules({
+    String? deckId,
+  }) async {
+    if (kIsWeb) return const [];
+
+    final db = await _db;
+    return db.query(
+      AppConstants.tableFlashcards,
+      columns: ['next_review_date', 'repetitions'],
+      where: deckId != null ? 'deck_id = ?' : null,
+      whereArgs: deckId != null ? [deckId] : null,
+    );
+  }
 }

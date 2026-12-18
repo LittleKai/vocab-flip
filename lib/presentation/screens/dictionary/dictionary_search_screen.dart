@@ -8,6 +8,7 @@ import 'package:vocabflip/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/constants/supported_languages.dart';
 import '../../../core/utils/romaji_converter.dart';
+import '../../../data/models/deck.dart';
 import '../../../data/models/dictionary_result.dart';
 import '../../../data/models/stroke_character.dart';
 import '../../../data/local/database/stroke_data_dao.dart';
@@ -18,6 +19,7 @@ import '../../providers/deck_provider.dart';
 import '../../providers/flashcard_provider.dart';
 import '../../widgets/common/loading_widget.dart';
 import '../../widgets/stroke/stroke_order_animation.dart';
+import '../flashcard/flashcard_editor_screen.dart';
 
 class DictionarySearchScreen extends StatefulWidget {
   const DictionarySearchScreen({super.key});
@@ -627,457 +629,190 @@ class _DictionarySearchScreenState extends State<DictionarySearchScreen> {
             resultIndex: resultIndex + 1,
             totalResults: provider.results.length,
             selectedLanguage: provider.selectedLanguage,
-            onAddToDeck: () => _showAddToDeckDialog(context, result),
+            onSaveToDeck: () => _saveToDeckFromDictionary(context, result),
+            onSaveSenseToDeck: (sense) => _saveToDeckFromDictionary(
+              context,
+              result,
+              selectedSense: sense,
+            ),
           ),
         );
       },
     );
   }
 
-  void _showAddToDeckDialog(BuildContext context, DictionaryResult result) {
-    final l10n = AppLocalizations.of(context)!;
-    final deckProvider = context.read<DeckProvider>();
-    final dictProvider = context.read<DictionaryProvider>();
-
-    // Filter decks by source language
-    final selectedLangCode = dictProvider.selectedLanguage.code;
-    final filteredDecks = deckProvider.decks
-        .where((deck) => deck.sourceLanguage == selectedLangCode)
-        .toList();
-
-    // Get first definition as back content
-    String backContent = '';
-    if (result.meanings.isNotEmpty) {
-      final definitions = result.meanings
-          .expand((m) => m.definitions)
-          .map((d) => d.definition)
-          .take(3)
-          .toList();
-      backContent = definitions.join('\n');
-    }
-
-    // Controllers for editable fields
-    final phoneticController =
-        TextEditingController(text: result.phonetic ?? '');
-    final backController = TextEditingController(text: backContent);
-    final exampleController = TextEditingController();
-    final notesController = TextEditingController();
-
-    // Get first example if available
-    for (final meaning in result.meanings) {
-      for (final def in meaning.definitions) {
-        if (def.example != null && def.example!.isNotEmpty) {
-          exampleController.text = def.example!;
-          break;
-        }
-      }
-      if (exampleController.text.isNotEmpty) break;
-    }
-
-    String? selectedDeckId =
-        filteredDecks.isNotEmpty ? filteredDecks.first.id : null;
-
-    showDialog(
-      context: context,
-      builder: (dialogContext) {
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
-            return AlertDialog(
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(24)),
-              titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 24),
-              actionsPadding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-              backgroundColor: Theme.of(context).colorScheme.surface,
-              title: Row(
-                children: [
-                  const Icon(Icons.add_card, color: AppColors.primary),
-                  const SizedBox(width: 8),
-                  Text(l10n.addToDeck),
-                ],
-              ),
-              content: SizedBox(
-                width: MediaQuery.of(context).size.width * 0.9,
-                child: SingleChildScrollView(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Word (read-only) - Card style
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              AppColors.primary.withValues(alpha: 0.1),
-                              AppColors.primary.withValues(alpha: 0.05),
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: AppColors.primary.withValues(alpha: 0.3),
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.front,
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.primary.withValues(alpha: 0.7),
-                                letterSpacing: 0.5,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              result.word,
-                              style: const TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-
-                      // Phonetic (editable)
-                      TextField(
-                        controller: phoneticController,
-                        decoration: InputDecoration(
-                          labelText: l10n.phonetic,
-                          hintText: l10n.phoneticHint,
-                          prefixIcon:
-                              const Icon(Icons.record_voice_over, size: 20),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          isDense: true,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-
-                      // Back/Meaning (editable)
-                      TextField(
-                        controller: backController,
-                        decoration: InputDecoration(
-                          labelText: l10n.back,
-                          hintText: l10n.enterMeaning,
-                          prefixIcon: const Icon(Icons.translate, size: 20),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          isDense: true,
-                          alignLabelWithHint: true,
-                        ),
-                        maxLines: 3,
-                      ),
-                      const SizedBox(height: 12),
-
-                      // Example (editable)
-                      TextField(
-                        controller: exampleController,
-                        decoration: InputDecoration(
-                          labelText: l10n.example,
-                          hintText: l10n.addExample,
-                          prefixIcon: const Icon(Icons.format_quote, size: 20),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          isDense: true,
-                          alignLabelWithHint: true,
-                        ),
-                        maxLines: 2,
-                      ),
-                      const SizedBox(height: 12),
-
-                      // Notes (editable)
-                      TextField(
-                        controller: notesController,
-                        decoration: InputDecoration(
-                          labelText: l10n.notes,
-                          hintText: l10n.addNotes,
-                          prefixIcon: const Icon(Icons.note, size: 20),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          isDense: true,
-                          alignLabelWithHint: true,
-                        ),
-                        maxLines: 2,
-                      ),
-                      const SizedBox(height: 20),
-
-                      // Deck selection header
-                      Row(
-                        children: [
-                          const Icon(Icons.folder,
-                              size: 18, color: AppColors.primary),
-                          const SizedBox(width: 8),
-                          Text(
-                            l10n.selectDeck,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-
-                      // Deck list
-                      if (filteredDecks.isEmpty)
-                        Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: Colors.grey.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: Colors.grey.withValues(alpha: 0.3),
-                              style: BorderStyle.solid,
-                            ),
-                          ),
-                          child: Column(
-                            children: [
-                              Icon(
-                                Icons.folder_off,
-                                size: 40,
-                                color: Colors.grey.withValues(alpha: 0.5),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                deckProvider.decks.isNotEmpty
-                                    ? 'No ${dictProvider.selectedLanguage.nameEn} decks found'
-                                    : l10n.noDecksYet,
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  color: AppColors.textSecondaryLight,
-                                ),
-                                textAlign: TextAlign.center,
-                              ),
-                              const SizedBox(height: 12),
-                              OutlinedButton.icon(
-                                onPressed: () {
-                                  phoneticController.dispose();
-                                  backController.dispose();
-                                  exampleController.dispose();
-                                  notesController.dispose();
-                                  Navigator.pop(dialogContext);
-                                  Navigator.pushNamed(context, '/create-deck');
-                                },
-                                icon: const Icon(Icons.add, size: 18),
-                                label: Text(l10n.createDeck),
-                              ),
-                            ],
-                          ),
-                        )
-                      else
-                        Container(
-                          constraints: const BoxConstraints(maxHeight: 180),
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: AppColors.primary.withValues(alpha: 0.2),
-                            ),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: ListView.separated(
-                              shrinkWrap: true,
-                              itemCount: filteredDecks.length,
-                              separatorBuilder: (_, __) => Divider(
-                                height: 1,
-                                color: AppColors.primary.withValues(alpha: 0.1),
-                              ),
-                              itemBuilder: (context, index) {
-                                final deck = filteredDecks[index];
-                                final isSelected = deck.id == selectedDeckId;
-                                return Material(
-                                  color: isSelected
-                                      ? AppColors.primary
-                                          .withValues(alpha: 0.15)
-                                      : Colors.transparent,
-                                  child: InkWell(
-                                    onTap: () {
-                                      setDialogState(() {
-                                        selectedDeckId = deck.id;
-                                      });
-                                    },
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 16,
-                                        vertical: 12,
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          Container(
-                                            width: 40,
-                                            height: 40,
-                                            decoration: BoxDecoration(
-                                              color: isSelected
-                                                  ? AppColors.primary
-                                                  : AppColors.primary
-                                                      .withValues(alpha: 0.1),
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                            ),
-                                            child: Icon(
-                                              Icons.style,
-                                              color: isSelected
-                                                  ? Colors.white
-                                                  : AppColors.primary,
-                                              size: 20,
-                                            ),
-                                          ),
-                                          const SizedBox(width: 12),
-                                          Expanded(
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Text(
-                                                  deck.name,
-                                                  style: TextStyle(
-                                                    fontWeight: isSelected
-                                                        ? FontWeight.bold
-                                                        : FontWeight.w500,
-                                                    fontSize: 14,
-                                                  ),
-                                                  maxLines: 1,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                ),
-                                                Text(
-                                                  '${deck.cardCount} ${l10n.cards.toLowerCase()}',
-                                                  style: const TextStyle(
-                                                    fontSize: 12,
-                                                    color: AppColors
-                                                        .textSecondaryLight,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          if (isSelected)
-                                            const Icon(
-                                              Icons.check_circle,
-                                              color: AppColors.primary,
-                                              size: 24,
-                                            ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-              actions: [
-                TextButton(
-                  style: TextButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12))),
-                  onPressed: () {
-                    phoneticController.dispose();
-                    backController.dispose();
-                    exampleController.dispose();
-                    notesController.dispose();
-                    Navigator.pop(dialogContext);
-                  },
-                  child: Text(l10n.cancel),
-                ),
-                if (filteredDecks.isNotEmpty)
-                  FilledButton.icon(
-                    onPressed: selectedDeckId == null
-                        ? null
-                        : () async {
-                            final phonetic = phoneticController.text.trim();
-                            final back = backController.text.trim();
-                            final example = exampleController.text.trim();
-                            final notes = notesController.text.trim();
-
-                            phoneticController.dispose();
-                            backController.dispose();
-                            exampleController.dispose();
-                            notesController.dispose();
-
-                            Navigator.pop(dialogContext);
-                            await _addFlashcardToDeckWithDetails(
-                              context,
-                              selectedDeckId!,
-                              result.word,
-                              phonetic.isEmpty ? null : phonetic,
-                              back,
-                              example.isEmpty ? null : example,
-                              notes.isEmpty ? null : notes,
-                            );
-                          },
-                    icon: const Icon(Icons.add, size: 18),
-                    label: Text(l10n.addFlashcard),
-                  ),
-              ],
-            );
-          },
-        );
-      },
-    );
+  String _defaultBackContent(DictionaryResult result) {
+    if (result.meanings.isEmpty) return '';
+    return result.meanings
+        .expand((m) => m.definitions)
+        .map((d) => d.definition)
+        .take(3)
+        .join('\n');
   }
 
-  Future<void> _addFlashcardToDeckWithDetails(
+  Future<void> _saveToDeckFromDictionary(
     BuildContext context,
-    String deckId,
-    String word,
-    String? phonetic,
-    String back,
-    String? example,
-    String? notes,
-  ) async {
+    DictionaryResult result, {
+    DictionaryDefinition? selectedSense,
+  }) async {
     final l10n = AppLocalizations.of(context)!;
     final deckProvider = context.read<DeckProvider>();
     final flashcardProvider = context.read<FlashcardProvider>();
+    final dictProvider = context.read<DictionaryProvider>();
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
 
-    try {
-      await deckProvider.addFlashcard(
-        deckId: deckId,
-        front: word,
-        back: back,
-        phonetic: phonetic,
-        example: example,
-        notes: notes,
+    if (deckProvider.decks.isEmpty && !deckProvider.isLoading) {
+      await deckProvider.loadDecks();
+      if (!context.mounted) return;
+    }
+
+    final decks = deckProvider.decks;
+    if (decks.isEmpty) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.noDecksAvailable)),
       );
-      if (flashcardProvider.currentDeckId == deckId) {
-        await flashcardProvider.loadFlashcards(deckId);
-      }
+      return;
+    }
 
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('${l10n.addedToDeck}: $word'),
-            backgroundColor: Colors.green,
-          ),
-        );
+    final selectedLangCode = dictProvider.selectedLanguage.code;
+    final orderedDecks = <Deck>[
+      ...decks.where((d) => d.sourceLanguage == selectedLangCode),
+      ...decks.where((d) => d.sourceLanguage != selectedLangCode),
+    ];
+
+    final chosenDeck = await showModalBottomSheet<Deck>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _ChooseDeckBottomSheet(
+        decks: orderedDecks,
+        preferredLanguageCode: selectedLangCode,
+      ),
+    );
+
+    if (chosenDeck == null || !context.mounted) return;
+
+    await deckProvider.selectDeck(chosenDeck.id);
+    if (!context.mounted) return;
+
+    final backText = selectedSense?.definition ?? _defaultBackContent(result);
+    final exampleText = selectedSense?.example ?? result.firstExample;
+
+    final saved = await navigator.push<bool>(
+      MaterialPageRoute(
+        builder: (_) => FlashcardEditorScreen(
+          deckId: chosenDeck.id,
+          initialFront: result.word,
+          initialFrontPhonetic: result.phonetic,
+          initialBack: backText.isNotEmpty ? backText : null,
+          initialExample: exampleText,
+        ),
+      ),
+    );
+
+    if (saved == true && mounted) {
+      await deckProvider.loadDecks();
+      if (deckProvider.selectedDeck?.id == chosenDeck.id) {
+        await deckProvider.selectDeck(chosenDeck.id);
       }
-    } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
+      if (flashcardProvider.currentDeckId == chosenDeck.id) {
+        await flashcardProvider.loadFlashcards(chosenDeck.id);
+      }
+      if (mounted) {
+        messenger.showSnackBar(
           SnackBar(
-            content: Text('Error: $e'),
-            backgroundColor: Colors.red,
+            content: Text('${l10n.addedToDeck}: ${result.word}'),
+            backgroundColor: AppColors.success,
           ),
         );
       }
     }
+  }
+}
+
+class _ChooseDeckBottomSheet extends StatelessWidget {
+  final List<Deck> decks;
+  final String preferredLanguageCode;
+
+  const _ChooseDeckBottomSheet({
+    required this.decks,
+    required this.preferredLanguageCode,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final maxHeight = MediaQuery.of(context).size.height * 0.65;
+
+    return SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: maxHeight),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+              child: Text(
+                l10n.chooseDeckToSave,
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            const Divider(height: 1),
+            Flexible(
+              child: ListView.separated(
+                shrinkWrap: true,
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                itemCount: decks.length,
+                separatorBuilder: (_, __) => const Divider(height: 1, indent: 72),
+                itemBuilder: (context, index) {
+                  final deck = decks[index];
+                  final isMatchingLang =
+                      deck.sourceLanguage == preferredLanguageCode;
+                  final accent =
+                      isMatchingLang ? AppColors.primary : AppColors.secondary;
+
+                  return ListTile(
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 4,
+                    ),
+                    leading: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: accent.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(Icons.style, color: accent, size: 20),
+                    ),
+                    title: Text(
+                      deck.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    subtitle: Text(
+                      '${deck.sourceLanguage.toUpperCase()} → ${deck.targetLanguage.toUpperCase()} · ${deck.cardCount} ${l10n.cards.toLowerCase()}',
+                      style: TextStyle(
+                        color: AppColors.textSecondary(context),
+                        fontSize: 12,
+                      ),
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.pop(context, deck),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
@@ -1087,14 +822,16 @@ class _DictionaryResultCard extends StatelessWidget {
   final int resultIndex;
   final int totalResults;
   final SupportedLanguage selectedLanguage;
-  final VoidCallback? onAddToDeck;
+  final VoidCallback? onSaveToDeck;
+  final ValueChanged<DictionaryDefinition>? onSaveSenseToDeck;
 
   const _DictionaryResultCard({
     required this.result,
     required this.resultIndex,
     required this.totalResults,
     required this.selectedLanguage,
-    this.onAddToDeck,
+    this.onSaveToDeck,
+    this.onSaveSenseToDeck,
   });
 
   void _showStrokeOrderDialog(
@@ -1258,14 +995,23 @@ class _DictionaryResultCard extends StatelessWidget {
                         icon: const Icon(Icons.brush),
                         color: Colors.orange,
                         tooltip: l10n.playStrokeOrder,
-                        iconSize: 28,
+                        iconSize: 26,
                       ),
-                    IconButton(
-                      onPressed: onAddToDeck,
-                      icon: const Icon(Icons.add_circle),
-                      color: Colors.green,
-                      tooltip: l10n.addToDeck,
-                      iconSize: 32,
+                    FilledButton.tonalIcon(
+                      onPressed: onSaveToDeck,
+                      icon: const Icon(Icons.bookmark_add_outlined, size: 18),
+                      label: Text(l10n.saveToDeck),
+                      style: FilledButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 10,
+                        ),
+                        minimumSize: const Size(44, 40),
+                        textStyle: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -1281,6 +1027,7 @@ class _DictionaryResultCard extends StatelessWidget {
               return _MeaningSection(
                 meaning: meaning,
                 isLast: meaningIndex == result.meanings.length - 1,
+                onSaveSense: onSaveSenseToDeck,
               );
             }),
 
@@ -1398,10 +1145,12 @@ class _DictionaryResultCard extends StatelessWidget {
 class _MeaningSection extends StatelessWidget {
   final DictionaryMeaning meaning;
   final bool isLast;
+  final ValueChanged<DictionaryDefinition>? onSaveSense;
 
   const _MeaningSection({
     required this.meaning,
     this.isLast = false,
+    this.onSaveSense,
   });
 
   @override
@@ -1442,14 +1191,28 @@ class _MeaningSection extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      '${index + 1}.',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(
+                        '${index + 1}.',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: SelectableText(definition.definition),
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: SelectableText(definition.definition),
+                      ),
                     ),
+                    if (onSaveSense != null)
+                      IconButton(
+                        icon: const Icon(Icons.add_card_outlined, size: 19),
+                        color: AppColors.primary,
+                        tooltip: l10n.saveToDeck,
+                        visualDensity: VisualDensity.compact,
+                        onPressed: () => onSaveSense!(definition),
+                      ),
                   ],
                 ),
                 if (definition.example != null) ...[
