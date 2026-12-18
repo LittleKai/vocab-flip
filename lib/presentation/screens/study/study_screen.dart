@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:vocabflip/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
@@ -13,11 +14,7 @@ import '../../widgets/flashcard/writing_practice_card.dart';
 import '../../widgets/dialogs/standard_dialog.dart';
 import '../../providers/stroke_practice_provider.dart';
 
-enum StudyMode {
-  classic,
-  multipleChoice,
-  writingPractice,
-}
+export '../../providers/study_provider.dart' show StudyMode;
 
 class StudyScreen extends StatefulWidget {
   final String deckId;
@@ -31,6 +28,7 @@ class StudyScreen extends StatefulWidget {
 class _StudyScreenState extends State<StudyScreen> {
   final FlipCardController _flipController = FlipCardController();
   final TtsService _ttsService = TtsService();
+  final FocusNode _studyFocusNode = FocusNode(debugLabel: 'study_shortcuts');
   StudyMode _currentMode = StudyMode.classic;
 
   @override
@@ -46,6 +44,7 @@ class _StudyScreenState extends State<StudyScreen> {
 
   @override
   void dispose() {
+    _studyFocusNode.dispose();
     _ttsService.dispose();
     super.dispose();
   }
@@ -213,85 +212,218 @@ class _StudyScreenState extends State<StudyScreen> {
     final l10n = AppLocalizations.of(context)!;
     final card = provider.currentCard;
     if (card == null) return const SizedBox.shrink();
+    final isWideScreen = MediaQuery.sizeOf(context).width >= 600;
 
-    return Column(
-      children: [
-        // Progress bar
-        LinearProgressIndicator(
-          value: provider.progress,
-          backgroundColor: Colors.grey.shade200,
-          valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
-        ),
+    return CallbackShortcuts(
+      bindings: <ShortcutActivator, VoidCallback>{
+        const SingleActivator(LogicalKeyboardKey.space): () =>
+            _handleFlipShortcut(provider, deck),
+        const SingleActivator(LogicalKeyboardKey.digit1): () =>
+            _handleRateShortcut(provider, ReviewRating.again),
+        const SingleActivator(LogicalKeyboardKey.digit2): () =>
+            _handleRateShortcut(provider, ReviewRating.hard),
+        const SingleActivator(LogicalKeyboardKey.digit3): () =>
+            _handleRateShortcut(provider, ReviewRating.good),
+        const SingleActivator(LogicalKeyboardKey.digit4): () =>
+            _handleRateShortcut(provider, ReviewRating.easy),
+        const SingleActivator(LogicalKeyboardKey.keyR): () =>
+            _handleSpeakShortcut(provider, deck),
+      },
+      child: Focus(
+        focusNode: _studyFocusNode,
+        autofocus: true,
+        child: Column(
+          children: [
+            // Progress bar
+            LinearProgressIndicator(
+              value: provider.progress,
+              backgroundColor: Colors.grey.shade200,
+              valueColor:
+                  const AlwaysStoppedAnimation<Color>(AppColors.primary),
+            ),
 
-        // Stats bar with pronunciation button
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Row(
-            children: [
-              // Pronunciation button
-              IconButton(
-                onPressed: () => _speakWord(
-                  card.front,
-                  deck?.sourceLanguage ?? 'en',
+            if (provider.isPracticeMode)
+              Container(
+                width: double.infinity,
+                margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: AppColors.warning.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: AppColors.warning.withValues(alpha: 0.4),
+                  ),
                 ),
-                icon: const Icon(Icons.volume_up),
-                iconSize: 28,
-                color: AppColors.primary,
-              ),
-              const Spacer(),
-              _StatChip(
-                icon: Icons.check_circle,
-                label: '${provider.cardsCorrect}',
-                color: AppColors.success,
-              ),
-              const SizedBox(width: 16),
-              _StatChip(
-                icon: Icons.cancel,
-                label: '${provider.cardsIncorrect}',
-                color: AppColors.error,
-              ),
-              const SizedBox(width: 16),
-              _StatChip(
-                icon: Icons.pending,
-                label: '${provider.cardsRemaining}',
-                color: AppColors.warning,
-              ),
-            ],
-          ),
-        ),
-
-        // Flashcard
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: _buildCardWidget(context, provider, deck),
-          ),
-        ),
-
-        // Action buttons
-        SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: _currentMode == StudyMode.classic
-                ? (provider.state == StudyState.studying
-                    ? SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          onPressed: () => provider.showAnswer(),
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Text(l10n.showAnswer),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.school_outlined,
+                      size: 18,
+                      color: AppColors.warning,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 2,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            l10n.practiceMode,
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelLarge
+                                ?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.warning,
+                                ),
                           ),
-                        ),
-                      )
-                    : _buildRatingButtons(context, provider))
-                : const SizedBox
-                    .shrink(), // Multiple choice and Type Answer have their own logic
-          ),
+                          Text(
+                            l10n.practiceModeNotice,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+            // Stats bar with pronunciation button
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Row(
+                children: [
+                  // Pronunciation button
+                  IconButton(
+                    onPressed: () => _speakWord(
+                      card.front,
+                      deck?.sourceLanguage ?? 'en',
+                    ),
+                    icon: const Icon(Icons.volume_up),
+                    iconSize: 28,
+                    color: AppColors.primary,
+                  ),
+                  const Spacer(),
+                  _StatChip(
+                    icon: Icons.check_circle,
+                    label: '${provider.cardsCorrect}',
+                    color: AppColors.success,
+                  ),
+                  const SizedBox(width: 16),
+                  _StatChip(
+                    icon: Icons.cancel,
+                    label: '${provider.cardsIncorrect}',
+                    color: AppColors.error,
+                  ),
+                  const SizedBox(width: 16),
+                  _StatChip(
+                    icon: Icons.pending,
+                    label: '${provider.cardsRemaining}',
+                    color: AppColors.warning,
+                  ),
+                ],
+              ),
+            ),
+
+            // Flashcard
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: _buildCardWidget(context, provider, deck),
+              ),
+            ),
+
+            // Action buttons
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (_currentMode == StudyMode.classic)
+                      provider.state == StudyState.studying
+                          ? SizedBox(
+                              width: double.infinity,
+                              child: ElevatedButton(
+                                onPressed: provider.isSubmitting
+                                    ? null
+                                    : () =>
+                                        _revealClassicAnswer(provider, deck),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(16),
+                                  child: Text(l10n.showAnswer),
+                                ),
+                              ),
+                            )
+                          : _buildRatingButtons(context, provider),
+                    if (isWideScreen) ...[
+                      const SizedBox(height: 10),
+                      Text(
+                        l10n.keyboardShortcutsHint,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
+                            ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
+  }
+
+  bool _isTextInputFocused() {
+    final focusWidget = FocusManager.instance.primaryFocus?.context?.widget;
+    return focusWidget is EditableText;
+  }
+
+  void _revealClassicAnswer(StudyProvider provider, dynamic deck) {
+    if (provider.isSubmitting || provider.state != StudyState.studying) return;
+    final card = provider.currentCard;
+    provider.showAnswer();
+    if (card != null && deck?.autoPlayTtsOnFlip == true) {
+      _speakWord(card.front, deck?.sourceLanguage ?? 'en');
+    }
+  }
+
+  void _handleFlipShortcut(StudyProvider provider, dynamic deck) {
+    if (_isTextInputFocused() ||
+        ModalRoute.of(context)?.isCurrent == false ||
+        provider.isSubmitting ||
+        _currentMode != StudyMode.classic ||
+        provider.state != StudyState.studying) {
+      return;
+    }
+    _revealClassicAnswer(provider, deck);
+  }
+
+  void _handleRateShortcut(StudyProvider provider, ReviewRating rating) {
+    if (_isTextInputFocused() ||
+        ModalRoute.of(context)?.isCurrent == false ||
+        provider.isSubmitting ||
+        _currentMode != StudyMode.classic ||
+        provider.state != StudyState.showingAnswer) {
+      return;
+    }
+    _rateCard(provider, rating);
+  }
+
+  void _handleSpeakShortcut(StudyProvider provider, dynamic deck) {
+    if (_isTextInputFocused() || ModalRoute.of(context)?.isCurrent == false) {
+      return;
+    }
+    final card = provider.currentCard;
+    if (card == null) return;
+    _speakWord(card.front, deck?.sourceLanguage ?? 'en');
   }
 
   Widget _buildCardWidget(
@@ -324,39 +456,42 @@ class _StudyScreenState extends State<StudyScreen> {
           },
         );
       case StudyMode.classic:
-        return FlipCard(
-          key: ValueKey(provider.attempt),
-          controller: _flipController,
-          isFlipped: provider.state == StudyState.showingAnswer,
-          onFlip: () {
-            // Only trigger on first flip (front to back)
-            if (provider.state == StudyState.studying) {
-              provider.showAnswer();
-              // Auto-play TTS only on first flip
-              if (deck?.autoPlayTtsOnFlip == true) {
-                _speakWord(card.front, deck?.sourceLanguage ?? 'en');
-              }
-            }
-          },
-          front: FlashcardFace(
-            text: card.front,
-            phonetic: card.frontPhonetic,
-            imageUrl: card.effectiveFrontImageUrl,
-            isFront: true,
-            onAudioPlay: () => _speakWord(
-              card.front,
-              deck?.sourceLanguage ?? 'en',
+        final l10n = AppLocalizations.of(context)!;
+        final isShowingAnswer = provider.state == StudyState.showingAnswer;
+        return Semantics(
+          button: true,
+          label: isShowingAnswer
+              ? '${l10n.back}: ${card.back}'
+              : '${l10n.front}: ${card.front}',
+          hint: isShowingAnswer ? null : l10n.flipCard,
+          child: FlipCard(
+            key: ValueKey(provider.attempt),
+            controller: _flipController,
+            isFlipped: isShowingAnswer,
+            onFlip: () {
+              // Only trigger on first flip (front to back)
+              _revealClassicAnswer(provider, deck);
+            },
+            front: FlashcardFace(
+              text: card.front,
+              phonetic: card.frontPhonetic,
+              imageUrl: card.effectiveFrontImageUrl,
+              isFront: true,
+              onAudioPlay: () => _speakWord(
+                card.front,
+                deck?.sourceLanguage ?? 'en',
+              ),
             ),
-          ),
-          back: FlashcardFace(
-            text: card.back,
-            subtitle: card.example,
-            imageUrl: card.effectiveBackImageUrl,
-            isFront: false,
-            // Only speak word, not meaning
-            onAudioPlay: () => _speakWord(
-              card.front,
-              deck?.sourceLanguage ?? 'en',
+            back: FlashcardFace(
+              text: card.back,
+              subtitle: card.example,
+              imageUrl: card.effectiveBackImageUrl,
+              isFront: false,
+              // Only speak word, not meaning
+              onAudioPlay: () => _speakWord(
+                card.front,
+                deck?.sourceLanguage ?? 'en',
+              ),
             ),
           ),
         );
@@ -365,14 +500,17 @@ class _StudyScreenState extends State<StudyScreen> {
 
   Widget _buildRatingButtons(BuildContext context, StudyProvider provider) {
     final l10n = AppLocalizations.of(context)!;
-    final intervals = provider.getIntervalPreviews();
+    final intervals =
+        provider.isPracticeMode ? const <ReviewRating, int>{} : provider.getIntervalPreviews();
 
     return Row(
       children: [
         Expanded(
           child: _RatingButton(
             label: l10n.again,
-            interval: intervals[ReviewRating.again] ?? 1,
+            interval: provider.isPracticeMode
+                ? null
+                : (intervals[ReviewRating.again] ?? 1),
             color: AppColors.ratingAgain,
             onPressed: provider.isSubmitting
                 ? null
@@ -383,7 +521,9 @@ class _StudyScreenState extends State<StudyScreen> {
         Expanded(
           child: _RatingButton(
             label: l10n.hard,
-            interval: intervals[ReviewRating.hard] ?? 1,
+            interval: provider.isPracticeMode
+                ? null
+                : (intervals[ReviewRating.hard] ?? 1),
             color: AppColors.ratingHard,
             onPressed: provider.isSubmitting
                 ? null
@@ -394,7 +534,9 @@ class _StudyScreenState extends State<StudyScreen> {
         Expanded(
           child: _RatingButton(
             label: l10n.good,
-            interval: intervals[ReviewRating.good] ?? 1,
+            interval: provider.isPracticeMode
+                ? null
+                : (intervals[ReviewRating.good] ?? 1),
             color: AppColors.ratingGood,
             onPressed: provider.isSubmitting
                 ? null
@@ -405,7 +547,9 @@ class _StudyScreenState extends State<StudyScreen> {
         Expanded(
           child: _RatingButton(
             label: l10n.easy,
-            interval: intervals[ReviewRating.easy] ?? 1,
+            interval: provider.isPracticeMode
+                ? null
+                : (intervals[ReviewRating.easy] ?? 1),
             color: AppColors.ratingEasy,
             onPressed: provider.isSubmitting
                 ? null
@@ -454,6 +598,15 @@ class _StudyScreenState extends State<StudyScreen> {
     _loadWritingCard(provider);
   }
 
+  Future<void> _startPracticeSession() async {
+    final provider = context.read<StudyProvider>();
+    if (provider.isSubmitting) return;
+    await provider.startPracticeSession(widget.deckId, mode: _currentMode);
+    if (!mounted) return;
+    _flipController.reset();
+    _loadWritingCard(provider);
+  }
+
   void _loadWritingCard(StudyProvider provider) {
     if (_currentMode != StudyMode.writingPractice ||
         provider.state != StudyState.studying ||
@@ -470,6 +623,70 @@ class _StudyScreenState extends State<StudyScreen> {
   Widget _buildCompletedView(BuildContext context, StudyProvider provider) {
     final l10n = AppLocalizations.of(context)!;
     final session = provider.currentSession;
+
+    if (provider.isAllCaughtUp && provider.cardsStudied == 0) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 100,
+                height: 100,
+                decoration: BoxDecoration(
+                  color: AppColors.success.withValues(alpha: 0.2),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.check_circle_outline,
+                  size: 48,
+                  color: AppColors.success,
+                ),
+              ),
+              const SizedBox(height: 24),
+              Text(
+                l10n.allCaughtUpTitle,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                l10n.allCaughtUpSubtitle,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+              ),
+              const SizedBox(height: 32),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  OutlinedButton(
+                    onPressed: provider.isSubmitting
+                        ? null
+                        : () {
+                            provider.reset();
+                            Navigator.pop(context);
+                          },
+                    child: Text(l10n.done),
+                  ),
+                  const SizedBox(width: 16),
+                  ElevatedButton(
+                    onPressed: provider.isSubmitting
+                        ? null
+                        : () => _startPracticeSession(),
+                    child: Text(l10n.practiceAnyway),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+    }
 
     return Center(
       child: Padding(
@@ -497,6 +714,16 @@ class _StudyScreenState extends State<StudyScreen> {
                     fontWeight: FontWeight.bold,
                   ),
             ),
+            if (provider.isPracticeMode) ...[
+              const SizedBox(height: 8),
+              Text(
+                l10n.practiceModeNotice,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: AppColors.warning,
+                    ),
+              ),
+            ],
             const SizedBox(height: 32),
             _ResultCard(
               label: l10n.cardsStudied,
@@ -534,8 +761,14 @@ class _StudyScreenState extends State<StudyScreen> {
                 ElevatedButton(
                   onPressed: provider.isSubmitting
                       ? null
-                      : () => _startSession(forceReload: true),
-                  child: Text(l10n.studyAgain),
+                      : () => provider.isPracticeMode
+                          ? _startPracticeSession()
+                          : _startSession(forceReload: true),
+                  child: Text(
+                    provider.isPracticeMode
+                        ? l10n.practiceAnyway
+                        : l10n.studyAgain,
+                  ),
                 ),
               ],
             ),
@@ -619,7 +852,7 @@ class _StatChip extends StatelessWidget {
 
 class _RatingButton extends StatelessWidget {
   final String label;
-  final int interval;
+  final int? interval;
   final Color color;
   final VoidCallback? onPressed;
 
@@ -632,38 +865,48 @@ class _RatingButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
-      onPressed: onPressed,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: color.withValues(alpha: 0.15),
-        foregroundColor: color,
-        elevation: 0,
-        padding: const EdgeInsets.symmetric(vertical: 20),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+    final intervalText = interval != null ? _formatInterval(interval!) : null;
+    final semanticsLabel =
+        intervalText != null ? '$label, $intervalText' : label;
+
+    return Semantics(
+      button: true,
+      label: semanticsLabel,
+      child: ElevatedButton(
+        onPressed: onPressed,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: color.withValues(alpha: 0.15),
+          foregroundColor: color,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(vertical: 20),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
         ),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontWeight: FontWeight.w800,
-              color: color,
-              fontSize: 16,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              label,
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                color: color,
+                fontSize: 16,
+              ),
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            _formatInterval(interval),
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: color.withValues(alpha: 0.7),
-            ),
-          ),
-        ],
+            if (intervalText != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                intervalText,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: color.withValues(alpha: 0.7),
+                ),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }

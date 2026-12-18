@@ -23,17 +23,22 @@ import 'package:vocabflip/presentation/providers/study_provider.dart';
 class MemoryCards extends FlashcardRepository {
   final Map<String, Flashcard> cards;
   Completer<void>? reviewGate;
+  Object? loadError;
   int reviewCount = 0;
 
   MemoryCards(List<Flashcard> items) : cards = {for (final c in items) c.id: c};
 
   @override
-  Future<List<Flashcard>> getDueFlashcards(String deckId, {int? limit}) async =>
-      cards.values.toList();
+  Future<List<Flashcard>> getDueFlashcards(String deckId, {int? limit}) async {
+    if (loadError != null) throw loadError!;
+    return cards.values.toList();
+  }
 
   @override
-  Future<List<Flashcard>> getFlashcardsByDeckId(String deckId) async =>
-      cards.values.toList();
+  Future<List<Flashcard>> getFlashcardsByDeckId(String deckId) async {
+    if (loadError != null) throw loadError!;
+    return cards.values.toList();
+  }
 
   @override
   Future<Flashcard> reviewFlashcard(
@@ -52,12 +57,15 @@ class MemoryCards extends FlashcardRepository {
 
 class MemoryAnalytics extends StudyAnalyticsRepository {
   final List<(String, String, String)> reviews = [];
+  final List<StudySession> starts = [];
   final List<StudySession> completions = [];
   Completer<void>? completionGate;
   Object? completionError;
 
   @override
-  Future<void> startSession(StudySession session) async {}
+  Future<void> startSession(StudySession session) async {
+    starts.add(session);
+  }
 
   @override
   Future<void> completeSession(StudySession session) async {
@@ -239,6 +247,140 @@ void main() {
     expect(provider.state, StudyState.idle);
   });
 
+  test('startStudySession enforces separate new/review quotas with reviews first',
+      () async {
+    await AppPreferences().setNewCardsPerDay(1);
+    await AppPreferences().setReviewCardsPerDay(2);
+    final now = DateTime.now();
+    final cards = MemoryCards([
+      Flashcard(
+        id: 'new-1',
+        deckId: 'deck',
+        front: 'N1',
+        back: 'n1',
+        repetitions: 0,
+        createdAt: now.subtract(const Duration(days: 3)),
+      ),
+      Flashcard(
+        id: 'new-2',
+        deckId: 'deck',
+        front: 'N2',
+        back: 'n2',
+        repetitions: 0,
+        createdAt: now.subtract(const Duration(days: 2)),
+      ),
+      Flashcard(
+        id: 'rev-1',
+        deckId: 'deck',
+        front: 'R1',
+        back: 'r1',
+        repetitions: 2,
+        nextReviewDate: now.subtract(const Duration(days: 2)),
+      ),
+      Flashcard(
+        id: 'rev-2',
+        deckId: 'deck',
+        front: 'R2',
+        back: 'r2',
+        repetitions: 1,
+        nextReviewDate: now.subtract(const Duration(hours: 2)),
+      ),
+      Flashcard(
+        id: 'rev-3',
+        deckId: 'deck',
+        front: 'R3',
+        back: 'r3',
+        repetitions: 1,
+        nextReviewDate: now.subtract(const Duration(minutes: 10)),
+      ),
+    ]);
+    final provider = create(cards, MemoryAnalytics());
+
+    await provider.startStudySession('deck');
+
+    expect(provider.state, StudyState.studying);
+    expect(provider.studyQueue.map((c) => c.id), ['rev-1', 'rev-2', 'new-1']);
+  });
+
+  test(
+      'startStudySession marks isAllCaughtUp when deck has cards but none are due',
+      () async {
+    final future = DateTime.now().add(const Duration(days: 3));
+    final cards = MemoryCards([
+      Flashcard(
+        id: 'a',
+        deckId: 'deck',
+        front: 'A',
+        back: 'a',
+        repetitions: 2,
+        nextReviewDate: future,
+      ),
+    ]);
+    final analytics = MemoryAnalytics();
+    final provider = create(cards, analytics);
+
+    await provider.startStudySession('deck');
+
+    expect(provider.state, StudyState.completed);
+    expect(provider.isAllCaughtUp, isTrue);
+    expect(provider.isPracticeMode, isFalse);
+    expect(provider.studyQueue, isEmpty);
+    expect(cards.reviewCount, 0);
+    expect(analytics.starts, isEmpty);
+  });
+
+  test('startPracticeSession practices cards without mutating FSRS or analytics',
+      () async {
+    final future = DateTime.now().add(const Duration(days: 5));
+    final originalCard = Flashcard(
+      id: 'a',
+      deckId: 'deck',
+      front: 'A',
+      back: 'a',
+      repetitions: 3,
+      interval: 10,
+      nextReviewDate: future,
+    );
+    final cards = MemoryCards([originalCard]);
+    final analytics = MemoryAnalytics();
+    final provider = create(cards, analytics);
+
+    await provider.startPracticeSession('deck');
+
+    expect(provider.state, StudyState.studying);
+    expect(provider.isPracticeMode, isTrue);
+    expect(provider.isAllCaughtUp, isFalse);
+    expect(provider.currentSession, isNull);
+    expect(analytics.starts, isEmpty);
+
+    await provider.rateCard(ReviewRating.again);
+    expect(provider.cardsStudied, 1);
+    expect(provider.cardsIncorrect, 1);
+    expect(provider.state, StudyState.studying);
+
+    await provider.rateCard(ReviewRating.good);
+    expect(provider.cardsStudied, 2);
+    expect(provider.cardsCorrect, 1);
+    expect(provider.state, StudyState.completed);
+    expect(cards.reviewCount, 0);
+    expect(cards.cards['a']!.repetitions, 3);
+    expect(cards.cards['a']!.interval, 10);
+    expect(cards.cards['a']!.nextReviewDate, future);
+    expect(analytics.reviews, isEmpty);
+    expect(analytics.completions, isEmpty);
+    expect(AppPreferences().totalStudyTime, 0);
+  });
+
+  test('startStudySession enters error state when repository throws', () async {
+    final cards = MemoryCards([])..loadError = StateError('network down');
+    final provider = create(cards, MemoryAnalytics());
+
+    await provider.startStudySession('deck');
+
+    expect(provider.state, StudyState.error);
+    expect(provider.isAllCaughtUp, isFalse);
+  });
+
   group('native SQLite atomic rateCard persistence', () {
     late Database db;
     late SyncQueueDao queue;
@@ -363,7 +505,7 @@ void main() {
 
 class _SqlFlashcardDao extends FlashcardDao {
   final Database db;
-  _SqlFlashcardDao(this.db);
+  _SqlFlashcardDao(this.db) : super(database: db);
 
   @override
   Future<List<Flashcard>> getDueCards(String deckId, {int? limit}) async =>

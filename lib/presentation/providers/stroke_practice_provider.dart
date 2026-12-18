@@ -26,6 +26,9 @@ class StrokePracticeProvider extends ChangeNotifier {
 
   List<StrokeCharacter> _targets = [];
   List<String> _targetGraphemes = [];
+  List<StrokeCharacter> _fullTargets = [];
+  List<String> _fullTargetGraphemes = [];
+  int _fullUnsupportedCharacterCount = 0;
 
   int _activeCharacterIndex = 0;
   int _supportedCharacterCount = 0;
@@ -33,6 +36,8 @@ class StrokePracticeProvider extends ChangeNotifier {
   int _totalCompletedCharacters = 0;
   int _totalMistakeCount = 0;
   bool _isWordComplete = false;
+  bool _isDrillMode = false;
+  Map<String, int> _missedCharacterCounts = {};
   int _practiceGeneration = 0;
   int get practiceGeneration => _practiceGeneration;
 
@@ -61,6 +66,16 @@ class StrokePracticeProvider extends ChangeNotifier {
   int get unsupportedCharacterCount => _unsupportedCharacterCount;
   int get totalCompletedCharacters => _totalCompletedCharacters;
   bool get isWordComplete => _isWordComplete;
+  bool get isDrillMode => _isDrillMode;
+  bool get shouldSubmitRating => _isWordComplete && !_isDrillMode;
+  Map<String, int> get missedCharacterCounts =>
+      Map.unmodifiable(_missedCharacterCounts);
+  List<String> get missedCharacters => _missedCharacterCounts.entries
+      .where((entry) => entry.value > 0)
+      .map((entry) => entry.key)
+      .toList();
+  bool get hasMissedCharacters =>
+      _missedCharacterCounts.values.any((count) => count > 0);
 
   int _activeStrokeIndex = 0;
   int get activeStrokeIndex => _activeStrokeIndex;
@@ -85,12 +100,17 @@ class StrokePracticeProvider extends ChangeNotifier {
     _state = StrokePracticeState.loading;
     _targets = [];
     _targetGraphemes = [];
+    _fullTargets = [];
+    _fullTargetGraphemes = [];
+    _fullUnsupportedCharacterCount = 0;
     _activeCharacterIndex = 0;
     _supportedCharacterCount = 0;
     _unsupportedCharacterCount = 0;
     _totalCompletedCharacters = 0;
     _totalMistakeCount = 0;
     _isWordComplete = false;
+    _isDrillMode = false;
+    _missedCharacterCounts = {};
 
     _activeStrokeIndex = 0;
     _completedStrokeCount = 0;
@@ -121,6 +141,9 @@ class StrokePracticeProvider extends ChangeNotifier {
       }
       _targets = targets;
       _targetGraphemes = graphemes;
+      _fullTargets = List<StrokeCharacter>.of(targets);
+      _fullTargetGraphemes = List<String>.of(graphemes);
+      _fullUnsupportedCharacterCount = unsupported;
       _supportedCharacterCount = targets.length;
       _unsupportedCharacterCount = unsupported;
 
@@ -178,10 +201,54 @@ class StrokePracticeProvider extends ChangeNotifier {
       }
     } else {
       _mistakeCount++;
+      final key = activeDisplayCharacter ?? char.character;
+      _missedCharacterCounts[key] = (_missedCharacterCounts[key] ?? 0) + 1;
     }
 
     notifyListeners();
     return result;
+  }
+
+  void startMissedCharactersDrill() {
+    final missed = missedCharacters;
+    if (missed.isEmpty) return;
+
+    final lookupTargets = _fullTargets.isNotEmpty ? _fullTargets : _targets;
+    final lookupGraphemes =
+        _fullTargetGraphemes.isNotEmpty ? _fullTargetGraphemes : _targetGraphemes;
+
+    final drillTargets = <StrokeCharacter>[];
+    final drillGraphemes = <String>[];
+    final added = <String>{};
+
+    for (final missedChar in missed) {
+      if (!added.add(missedChar)) continue;
+      final index = lookupGraphemes.indexOf(missedChar);
+      if (index != -1 && index < lookupTargets.length) {
+        drillTargets.add(lookupTargets[index]);
+        drillGraphemes.add(lookupGraphemes[index]);
+      }
+    }
+
+    if (drillTargets.isEmpty) return;
+
+    _practiceGeneration++;
+    _isDrillMode = true;
+    _targets = drillTargets;
+    _targetGraphemes = drillGraphemes;
+    _supportedCharacterCount = drillTargets.length;
+    _unsupportedCharacterCount = 0;
+    _activeCharacterIndex = 0;
+    _totalCompletedCharacters = 0;
+    _totalMistakeCount = 0;
+    _isWordComplete = false;
+    _activeStrokeIndex = 0;
+    _completedStrokeCount = 0;
+    _mistakeCount = 0;
+    _lastValidationResult = null;
+    _missedCharacterCounts = {};
+    _state = StrokePracticeState.ready;
+    notifyListeners();
   }
 
   void replayCurrentStroke() {
@@ -191,6 +258,14 @@ class StrokePracticeProvider extends ChangeNotifier {
 
   void resetPractice() {
     _practiceGeneration++;
+    _isDrillMode = false;
+    _missedCharacterCounts = {};
+    if (_fullTargets.isNotEmpty) {
+      _targets = List<StrokeCharacter>.of(_fullTargets);
+      _targetGraphemes = List<String>.of(_fullTargetGraphemes);
+      _supportedCharacterCount = _fullTargets.length;
+      _unsupportedCharacterCount = _fullUnsupportedCharacterCount;
+    }
     _activeCharacterIndex = 0;
     _totalCompletedCharacters = 0;
     _totalMistakeCount = 0;

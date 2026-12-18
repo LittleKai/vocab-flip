@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'package:sqflite/sqflite.dart';
 import 'package:uuid/uuid.dart';
 import 'package:flutter/foundation.dart';
@@ -77,6 +78,102 @@ class FlashcardRepository {
 
   Future<List<Flashcard>> getDueFlashcards(String deckId, {int? limit}) async {
     return await _flashcardDao.getDueCards(deckId, limit: limit);
+  }
+
+  Future<List<Flashcard>> getStudyQueueCards(
+    String deckId, {
+    required int newLimit,
+    required int reviewLimit,
+    DateTime? now,
+  }) async {
+    final referenceNow = now ?? DateTime.now();
+    final safeNewLimit = math.max(0, newLimit);
+    final safeReviewLimit = math.max(0, reviewLimit);
+
+    if (kIsWeb || runtimeType != FlashcardRepository) {
+      final dueCards = await getDueFlashcards(deckId);
+      return _buildQuotaQueue(
+        dueCards,
+        newLimit: safeNewLimit,
+        reviewLimit: safeReviewLimit,
+        now: referenceNow,
+      );
+    }
+
+    final reviewCards = safeReviewLimit > 0
+        ? await _flashcardDao.getDueReviewCards(
+            deckId,
+            limit: safeReviewLimit,
+            now: referenceNow,
+          )
+        : <Flashcard>[];
+
+    final studiedNewToday = await _flashcardDao.countNewCardsStudiedToday(
+      deckId,
+      now: referenceNow,
+    );
+    final remainingNew = math.max(0, safeNewLimit - studiedNewToday);
+    final newCards = remainingNew > 0
+        ? await _flashcardDao.getNewCards(
+            deckId,
+            limit: remainingNew,
+            now: referenceNow,
+          )
+        : <Flashcard>[];
+
+    return _combineReviewFirstQueue(reviewCards, newCards);
+  }
+
+  List<Flashcard> _buildQuotaQueue(
+    List<Flashcard> cards, {
+    required int newLimit,
+    required int reviewLimit,
+    required DateTime now,
+  }) {
+    final unique = {for (final card in cards) card.id: card}.values;
+
+    final dueReviews = unique
+        .where((c) =>
+            c.repetitions > 0 &&
+            (c.nextReviewDate == null || !c.nextReviewDate!.isAfter(now)))
+        .toList()
+      ..sort((a, b) {
+        final aDate = a.nextReviewDate;
+        final bDate = b.nextReviewDate;
+        if (aDate == null && bDate == null) {
+          return a.createdAt.compareTo(b.createdAt);
+        }
+        if (aDate == null) return -1;
+        if (bDate == null) return 1;
+        return aDate.compareTo(bDate);
+      });
+
+    final newCards = unique
+        .where((c) =>
+            c.repetitions == 0 &&
+            (c.nextReviewDate == null || !c.nextReviewDate!.isAfter(now)))
+        .toList()
+      ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
+
+    return _combineReviewFirstQueue(
+      dueReviews.take(reviewLimit).toList(),
+      newCards.take(newLimit).toList(),
+    );
+  }
+
+  List<Flashcard> _combineReviewFirstQueue(
+    List<Flashcard> reviewCards,
+    List<Flashcard> newCards,
+  ) {
+    final combined = <Flashcard>[];
+    final seenIds = <String>{};
+    for (final card in reviewCards) {
+      if (seenIds.add(card.id)) combined.add(card);
+    }
+    for (final card in newCards) {
+      if (seenIds.add(card.id)) combined.add(card);
+    }
+    return combined;
   }
 
   Future<List<Flashcard>> getNewFlashcards(String deckId, {int? limit}) async {

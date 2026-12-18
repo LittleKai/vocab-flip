@@ -9,6 +9,7 @@ import 'package:vocabflip/data/local/preferences/app_preferences.dart';
 import 'package:vocabflip/data/models/deck.dart';
 import 'package:vocabflip/data/models/flashcard.dart';
 import 'package:vocabflip/data/models/stroke_character.dart';
+import 'package:vocabflip/data/services/stroke_validation_service.dart';
 import 'package:vocabflip/l10n/app_localizations.dart';
 import 'package:vocabflip/presentation/providers/deck_provider.dart';
 import 'package:vocabflip/presentation/providers/stroke_practice_provider.dart';
@@ -33,18 +34,22 @@ class StudyDeck extends DeckProvider {
 void main() {
   late StudyProvider study;
   late StrokePracticeProvider stroke;
+  late FakeValidationService validationService;
   late MemoryCards cards;
+  late List<String> spokenTexts;
 
   setUp(() async {
     dotenv.testLoad(fileInput: '');
     SharedPreferences.setMockInitialValues({});
     await AppPreferences().init();
+    spokenTexts = [];
     cards = MemoryCards(
         [Flashcard(id: 'a', deckId: 'deck', front: '日', back: 'Sun')]);
     study = StudyProvider(
       flashcardRepository: cards,
       studyAnalyticsRepository: MemoryAnalytics(),
     )..toggleShuffleMode();
+    validationService = FakeValidationService();
     stroke = StrokePracticeProvider(
       repository: FakeStrokeDataRepository({
         '日': const StrokeCharacter(
@@ -72,13 +77,19 @@ void main() {
           ],
         ),
       }),
-      validationService: FakeValidationService(),
+      validationService: validationService,
     );
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
       const MethodChannel('flutter_tts'),
-      (call) async =>
-          call.method == 'getLanguages' || call.method == 'getVoices' ? [] : 1,
+      (call) async {
+        if (call.method == 'speak' && call.arguments is String) {
+          spokenTexts.add(call.arguments as String);
+        }
+        return call.method == 'getLanguages' || call.method == 'getVoices'
+            ? []
+            : 1;
+      },
     );
   });
 
@@ -108,13 +119,20 @@ void main() {
 
   testWidgets('last-card Again in multiple choice accepts the next attempt',
       (tester) async {
+    cards.cards['b'] =
+        Flashcard(id: 'b', deckId: 'deck', front: '本', back: 'Book');
     await open(tester, StudyMode.multipleChoice);
-    await tester.tap(find.text('Distractor 1'));
+    await tester.tap(find.text('Sun'));
     await tester.pumpAndSettle(const Duration(milliseconds: 650));
     expect(study.cardsStudied, 1);
+    // Now on last card 'b' ('Book'), choose wrong option 'Sun' -> Again
     await tester.tap(find.text('Sun'));
     await tester.pumpAndSettle(const Duration(milliseconds: 650));
     expect(study.cardsStudied, 2);
+    // Re-queued last card 'b' accepts the next attempt
+    await tester.tap(find.text('Book'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 650));
+    expect(study.cardsStudied, 3);
     expect(study.state, StudyState.completed);
   });
 
@@ -182,15 +200,23 @@ void main() {
 
   testWidgets('Skip on the only multiple-choice card cancels the old answer',
       (tester) async {
+    cards.cards['b'] =
+        Flashcard(id: 'b', deckId: 'deck', front: '本', back: 'Book');
     await open(tester, StudyMode.multipleChoice);
-    await tester.tap(find.text('Sun'));
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.tap(find.byIcon(Icons.skip_next));
-    await tester.pump(const Duration(milliseconds: 650));
-    expect(study.cardsStudied, 0);
+    // Finish card 'a' so card 'b' is the only remaining card in the session
     await tester.tap(find.text('Sun'));
     await tester.pumpAndSettle(const Duration(milliseconds: 650));
     expect(study.cardsStudied, 1);
+    expect(study.cardsRemaining, 1);
+
+    await tester.tap(find.text('Book'));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.byIcon(Icons.skip_next));
+    await tester.pump(const Duration(milliseconds: 650));
+    expect(study.cardsStudied, 1);
+    await tester.tap(find.text('Book'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 650));
+    expect(study.cardsStudied, 2);
   });
 
   testWidgets(
@@ -207,5 +233,183 @@ void main() {
     await tester.drag(find.byType(HandwritingCanvas), const Offset(100, 100));
     await tester.pumpAndSettle(const Duration(milliseconds: 650));
     expect(study.cardsStudied, 1);
+  });
+
+  testWidgets(
+      'all caught up screen offers Practice anyway without mutating FSRS',
+      (tester) async {
+    cards.cards['a'] = Flashcard(
+      id: 'a',
+      deckId: 'deck',
+      front: '日',
+      back: 'Sun',
+      repetitions: 2,
+      nextReviewDate: DateTime.now().add(const Duration(days: 5)),
+    );
+
+    await tester.binding.setSurfaceSize(const Size(1200, 1000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: study),
+        ChangeNotifierProvider(create: (_) => SettingsProvider()),
+        ChangeNotifierProvider<DeckProvider>(create: (_) => StudyDeck()),
+        ChangeNotifierProvider.value(value: stroke),
+      ],
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: [Locale('en')],
+          home: StudyScreen(deckId: 'deck')),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('All caught up for today!'), findsOneWidget);
+    expect(find.text('Practice anyway'), findsOneWidget);
+    expect(cards.reviewCount, 0);
+
+    await tester.tap(find.text('Practice anyway'));
+    await tester.pumpAndSettle();
+
+    expect(study.isPracticeMode, isTrue);
+    expect(find.text('Practice Mode'), findsOneWidget);
+    expect(find.text('Practice only — does not affect your FSRS schedule'),
+        findsOneWidget);
+
+    await tester.tap(find.text('Show Answer'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Good'));
+    await tester.pumpAndSettle();
+
+    expect(study.state, StudyState.completed);
+    expect(study.cardsStudied, 1);
+    expect(cards.reviewCount, 0);
+  });
+
+  testWidgets(
+      'keyboard shortcuts flip, rate, replay TTS, and respect submission lock',
+      (tester) async {
+    cards.cards['b'] =
+        Flashcard(id: 'b', deckId: 'deck', front: '本', back: 'Book');
+    await open(tester, StudyMode.classic);
+
+    // Wide surface displays shortcut hint
+    expect(
+      find.text('Shortcuts: Space flip · 1-4 rate · R speak'),
+      findsOneWidget,
+    );
+
+    // Rating shortcut ignored before flipping
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit3);
+    await tester.pumpAndSettle();
+    expect(study.cardsStudied, 0);
+    expect(study.state, StudyState.studying);
+
+    // R replays TTS on current card
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyR);
+    await tester.pump();
+    expect(spokenTexts, contains('日'));
+
+    // Space flips card to showingAnswer
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pumpAndSettle();
+    expect(study.state, StudyState.showingAnswer);
+
+    // Submission lock blocks duplicate keyboard ratings
+    final gate = Completer<void>();
+    cards.reviewGate = gate;
+    addTearDown(() {
+      if (!gate.isCompleted) gate.complete();
+    });
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit3);
+    await tester.pump();
+    expect(study.isSubmitting, isTrue);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit4);
+    await tester.pump();
+    expect(cards.reviewCount, 1);
+
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(study.cardsStudied, 1);
+    expect(study.currentCard?.id, 'b');
+  });
+
+  testWidgets('keyboard shortcuts are ignored while an EditableText has focus',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(1200, 1000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final textFocus = FocusNode();
+    addTearDown(textFocus.dispose);
+
+    await tester.pumpWidget(MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: study),
+        ChangeNotifierProvider(create: (_) => SettingsProvider()),
+        ChangeNotifierProvider<DeckProvider>(create: (_) => StudyDeck()),
+        ChangeNotifierProvider.value(value: stroke),
+      ],
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: const [Locale('en')],
+        home: Column(
+          children: [
+            SizedBox(
+              height: 48,
+              child: Material(child: TextField(focusNode: textFocus)),
+            ),
+            const Expanded(child: StudyScreen(deckId: 'deck')),
+          ],
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    textFocus.requestFocus();
+    await tester.pump();
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pump();
+    expect(study.state, StudyState.studying);
+  });
+
+  testWidgets(
+      'writing practice surfaces missed-character drill and avoids duplicate FSRS rating',
+      (tester) async {
+    cards.cards['a'] =
+        Flashcard(id: 'a', deckId: 'deck', front: '日本', back: 'Japan');
+    await open(tester, StudyMode.writingPractice);
+
+    // Reject first stroke on '日', then accept '日' and '本'
+    validationService.result =
+        const StrokeValidationResult.reject(StrokeRejection.wrongDirection);
+    await tester.drag(find.byType(HandwritingCanvas), const Offset(100, 100));
+    await tester.pumpAndSettle();
+
+    validationService.result = const StrokeValidationResult.accept(1.0);
+    await tester.drag(find.byType(HandwritingCanvas), const Offset(100, 100));
+    await tester.pumpAndSettle(const Duration(milliseconds: 600));
+    await tester.drag(find.byType(HandwritingCanvas), const Offset(100, 100));
+    await tester.pumpAndSettle(const Duration(milliseconds: 600));
+
+    expect(find.text('Practice missed characters (1)'), findsOneWidget);
+    expect(cards.reviewCount, 0);
+
+    // Start missed-character quick drill for '日'
+    await tester.tap(find.text('Practice missed characters (1)'));
+    await tester.pumpAndSettle();
+    expect(stroke.isDrillMode, isTrue);
+    expect(stroke.activeDisplayCharacter, '日');
+
+    // Complete drill -> shows Drill complete! without auto-submitting FSRS rating
+    await tester.drag(find.byType(HandwritingCanvas), const Offset(100, 100));
+    await tester.pumpAndSettle(const Duration(milliseconds: 600));
+    expect(find.text('Drill complete!'), findsOneWidget);
+    expect(cards.reviewCount, 0);
+
+    // Tapping Next Card submits the single FSRS rating once
+    await tester.tap(find.text('Next Card'));
+    await tester.pumpAndSettle();
+    expect(cards.reviewCount, 1);
+    expect(study.state, StudyState.completed);
   });
 }

@@ -8,18 +8,21 @@ import '../../remote/mongo/mongo_private_deck_service.dart';
 
 class FlashcardDao {
   final AppDatabase _appDatabase;
+  final Database? _database;
   final MongoPrivateFlashcardService _mongoService;
   final MongoPrivateDeckService _deckService;
 
   FlashcardDao({
     AppDatabase? appDatabase,
+    Database? database,
     MongoPrivateFlashcardService? mongoService,
     MongoPrivateDeckService? deckService,
   })  : _appDatabase = appDatabase ?? AppDatabase(),
+        _database = database,
         _mongoService = mongoService ?? MongoPrivateFlashcardService(),
         _deckService = deckService ?? MongoPrivateDeckService();
 
-  Future<Database> get _db => _appDatabase.database;
+  Future<Database> get _db async => _database ?? await _appDatabase.database;
 
   Future<int> insert(Flashcard flashcard) async {
     if (kIsWeb) {
@@ -137,9 +140,69 @@ class FlashcardDao {
     return maps.map((map) => Flashcard.fromMap(map)).toList();
   }
 
-  Future<List<Flashcard>> getNewCards(String deckId, {int? limit}) async {
+  Future<List<Flashcard>> getDueReviewCards(
+    String deckId, {
+    int? limit,
+    DateTime? now,
+  }) async {
+    if (limit != null && limit <= 0) return [];
+    final referenceNow = now ?? DateTime.now();
+
     if (kIsWeb) {
-      final newCards = await _mongoService.getNewFlashcards(deckId);
+      final cards = await _mongoService.getDueFlashcards(deckId);
+      final dueReviews = cards
+          .where((c) =>
+              c.repetitions > 0 &&
+              (c.nextReviewDate == null ||
+                  !c.nextReviewDate!.isAfter(referenceNow)))
+          .toList()
+        ..sort((a, b) {
+          final aDate = a.nextReviewDate;
+          final bDate = b.nextReviewDate;
+          if (aDate == null && bDate == null) {
+            return a.createdAt.compareTo(b.createdAt);
+          }
+          if (aDate == null) return -1;
+          if (bDate == null) return 1;
+          return aDate.compareTo(bDate);
+        });
+      if (limit != null && dueReviews.length > limit) {
+        return dueReviews.sublist(0, limit);
+      }
+      return dueReviews;
+    }
+
+    final db = await _db;
+    final nowIso = referenceNow.toIso8601String();
+
+    final maps = await db.query(
+      AppConstants.tableFlashcards,
+      where:
+          'deck_id = ? AND repetitions > 0 AND (next_review_date IS NULL OR next_review_date <= ?)',
+      whereArgs: [deckId, nowIso],
+      orderBy: 'next_review_date ASC',
+      limit: limit,
+    );
+
+    return maps.map((map) => Flashcard.fromMap(map)).toList();
+  }
+
+  Future<List<Flashcard>> getNewCards(
+    String deckId, {
+    int? limit,
+    DateTime? now,
+  }) async {
+    if (limit != null && limit <= 0) return [];
+    final referenceNow = now ?? DateTime.now();
+
+    if (kIsWeb) {
+      final newCards = (await _mongoService.getNewFlashcards(deckId))
+          .where((c) =>
+              c.repetitions == 0 &&
+              (c.nextReviewDate == null ||
+                  !c.nextReviewDate!.isAfter(referenceNow)))
+          .toList()
+        ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
       if (limit != null && newCards.length > limit) {
         return newCards.sublist(0, limit);
       }
@@ -147,15 +210,41 @@ class FlashcardDao {
     }
 
     final db = await _db;
+    final nowIso = referenceNow.toIso8601String();
     final maps = await db.query(
       AppConstants.tableFlashcards,
-      where: 'deck_id = ? AND repetitions = 0',
-      whereArgs: [deckId],
+      where:
+          'deck_id = ? AND repetitions = 0 AND (next_review_date IS NULL OR next_review_date <= ?)',
+      whereArgs: [deckId, nowIso],
       orderBy: 'created_at ASC',
       limit: limit,
     );
 
     return maps.map((map) => Flashcard.fromMap(map)).toList();
+  }
+
+  Future<int> countNewCardsStudiedToday(
+    String deckId, {
+    DateTime? now,
+  }) async {
+    if (kIsWeb) return 0;
+
+    final db = await _db;
+    final reference = (now ?? DateTime.now()).toLocal();
+    final startOfLocalDay =
+        DateTime(reference.year, reference.month, reference.day)
+            .toIso8601String();
+
+    final result = await db.rawQuery('''
+      SELECT COUNT(DISTINCT rl.flashcard_id) as count
+      FROM ${AppConstants.tableReviewLogs} rl
+      INNER JOIN ${AppConstants.tableFlashcards} f ON f.id = rl.flashcard_id
+      WHERE f.deck_id = ?
+        AND rl.interval_before = 0
+        AND rl.reviewed_at >= ?
+    ''', [deckId, startOfLocalDay]);
+
+    return Sqflite.firstIntValue(result) ?? 0;
   }
 
   Future<List<Flashcard>> search(String query, {String? deckId}) async {

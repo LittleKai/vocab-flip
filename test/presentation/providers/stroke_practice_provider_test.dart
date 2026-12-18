@@ -212,5 +212,53 @@ void main() {
       provider.resetPractice();
       expect(provider.validationProfile, StrokeValidationProfile.strict);
     });
+
+    test('tracks missedCharacterCounts per character and drills only missed chars without rating submission',
+        () async {
+      await provider.loadForCard(text: '日本', sourceLanguage: 'ja');
+
+      // Miss twice on '日', then pass '日'
+      validationService.nextResult =
+          const StrokeValidationResult.reject(StrokeRejection.wrongDirection);
+      await provider.submitStroke([const Offset(0, 0)]);
+      await provider.submitStroke([const Offset(0, 0)]);
+
+      validationService.nextResult = const StrokeValidationResult.accept(0.9);
+      await provider.submitStroke([const Offset(0, 0)]);
+
+      // Pass '本' cleanly with zero mistakes
+      await provider.submitStroke([const Offset(0, 0)]);
+
+      expect(provider.isWordComplete, isTrue);
+      expect(provider.isDrillMode, isFalse);
+      expect(provider.shouldSubmitRating, isTrue);
+      expect(provider.missedCharacterCounts, {'日': 2});
+      expect(provider.missedCharacters, ['日']);
+      expect(provider.hasMissedCharacters, isTrue);
+
+      // Start missed-character quick drill
+      provider.startMissedCharactersDrill();
+
+      expect(provider.isDrillMode, isTrue);
+      expect(provider.isWordComplete, isFalse);
+      expect(provider.supportedCharacterCount, 1);
+      expect(provider.activeDisplayCharacter, '日');
+      expect(provider.currentCharacter, char1);
+      expect(provider.missedCharacters, isEmpty);
+
+      // Complete the drill cleanly -> should NOT trigger duplicate FSRS rating
+      validationService.nextResult = const StrokeValidationResult.accept(0.95);
+      await provider.submitStroke([const Offset(0, 0)]);
+
+      expect(provider.isWordComplete, isTrue);
+      expect(provider.isDrillMode, isTrue);
+      expect(provider.shouldSubmitRating, isFalse);
+
+      // resetPractice exits drill mode and restores full targets
+      provider.resetPractice();
+      expect(provider.isDrillMode, isFalse);
+      expect(provider.supportedCharacterCount, 2);
+      expect(provider.activeDisplayCharacter, '日');
+    });
   });
 }

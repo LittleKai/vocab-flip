@@ -29,6 +29,8 @@ class WritingPracticeCard extends StatefulWidget {
 class _WritingPracticeCardState extends State<WritingPracticeCard> {
   bool _isReplaying = false;
   bool _showHint = false;
+  ReviewRating? _pendingCompletionRating;
+  bool _hasReportedCompletion = false;
   final GlobalKey<HandwritingCanvasState> _canvasKey = GlobalKey();
   Timer? _completionTimer;
 
@@ -39,8 +41,26 @@ class _WritingPracticeCardState extends State<WritingPracticeCard> {
       _completionTimer?.cancel();
       _isReplaying = false;
       _showHint = false;
+      _pendingCompletionRating = null;
+      _hasReportedCompletion = false;
       _canvasKey.currentState?.clear();
     }
+  }
+
+  void _reportCompletionOnce(ReviewRating rating) {
+    if (_hasReportedCompletion) return;
+    _hasReportedCompletion = true;
+    widget.onComplete(rating);
+  }
+
+  void _startMissedDrill(StrokePracticeProvider provider) {
+    _completionTimer?.cancel();
+    setState(() {
+      _isReplaying = false;
+      _showHint = false;
+    });
+    _canvasKey.currentState?.clear();
+    provider.startMissedCharactersDrill();
   }
 
   @override
@@ -207,8 +227,18 @@ class _WritingPracticeCardState extends State<WritingPracticeCard> {
                                     }
 
                                     if (currentProvider.isWordComplete) {
+                                      if (currentProvider.isDrillMode) {
+                                        // Quick drill never triggers a duplicate FSRS rating.
+                                        return;
+                                      }
                                       final rating =
                                           currentProvider.ratingForCompletion();
+                                      if (currentProvider.hasMissedCharacters) {
+                                        setState(() {
+                                          _pendingCompletionRating ??= rating;
+                                        });
+                                        return;
+                                      }
                                       _completionTimer?.cancel();
                                       _completionTimer = Timer(
                                           const Duration(milliseconds: 500),
@@ -218,7 +248,9 @@ class _WritingPracticeCardState extends State<WritingPracticeCard> {
                                                 currentProvider
                                                     .practiceGeneration &&
                                             widget.card.id == cardId &&
-                                            currentProvider.isWordComplete) {
+                                            currentProvider.shouldSubmitRating &&
+                                            !_hasReportedCompletion) {
+                                          _hasReportedCompletion = true;
                                           onComplete(rating);
                                         }
                                       });
@@ -246,6 +278,47 @@ class _WritingPracticeCardState extends State<WritingPracticeCard> {
             ),
           ),
 
+          if (provider.isWordComplete &&
+              (provider.hasMissedCharacters || provider.isDrillMode))
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  if (provider.isDrillMode)
+                    Chip(
+                      avatar: const Icon(
+                        Icons.check_circle,
+                        size: 16,
+                        color: AppColors.success,
+                      ),
+                      label: Text(l10n.writingDrillComplete),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                  if (provider.hasMissedCharacters)
+                    OutlinedButton.icon(
+                      onPressed: () => _startMissedDrill(provider),
+                      icon: const Icon(Icons.replay, size: 18),
+                      label: Text(
+                        l10n.practiceMissedCharacters(
+                          provider.missedCharacters.length,
+                        ),
+                      ),
+                    ),
+                  if (_pendingCompletionRating != null &&
+                      !_hasReportedCompletion)
+                    ElevatedButton(
+                      onPressed: () =>
+                          _reportCompletionOnce(_pendingCompletionRating!),
+                      child: Text(l10n.nextCard),
+                    ),
+                ],
+              ),
+            ),
+
           // Actions
           Padding(
             padding: const EdgeInsets.all(16),
@@ -255,6 +328,8 @@ class _WritingPracticeCardState extends State<WritingPracticeCard> {
                 IconButton(
                   onPressed: () {
                     _completionTimer?.cancel();
+                    _pendingCompletionRating = null;
+                    _hasReportedCompletion = false;
                     provider.resetPractice();
                     _canvasKey.currentState?.clear();
                   },

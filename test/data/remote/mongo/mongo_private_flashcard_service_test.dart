@@ -27,6 +27,65 @@ void main() {
       '/vocab/my-decks/deck-1/cards',
     ]);
   });
+
+  test('getFlashcards rethrows DioException instead of returning empty list',
+      () async {
+    final dio = Dio(BaseOptions(baseUrl: 'https://example.test/api'))
+      ..httpClientAdapter = _FailingAdapter(500);
+    final service = MongoPrivateFlashcardService(dio: dio);
+
+    await expectLater(
+      service.getFlashcards('deck-1'),
+      throwsA(isA<DioException>()),
+    );
+  });
+
+  test('getDueFlashcards rethrows DioException instead of returning empty list',
+      () async {
+    final dio = Dio(BaseOptions(baseUrl: 'https://example.test/api'))
+      ..httpClientAdapter = _FailingAdapter(503);
+    final service = MongoPrivateFlashcardService(dio: dio);
+
+    await expectLater(
+      service.getDueFlashcards('deck-1'),
+      throwsA(isA<DioException>()),
+    );
+  });
+
+  test('getNewFlashcards rethrows DioException instead of returning empty list',
+      () async {
+    final dio = Dio(BaseOptions(baseUrl: 'https://example.test/api'))
+      ..httpClientAdapter = _FailingAdapter(500);
+    final service = MongoPrivateFlashcardService(dio: dio);
+
+    await expectLater(
+      service.getNewFlashcards('deck-1'),
+      throwsA(isA<DioException>()),
+    );
+  });
+}
+
+class _FailingAdapter implements HttpClientAdapter {
+  final int statusCode;
+  _FailingAdapter(this.statusCode);
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    return ResponseBody.fromString(
+      jsonEncode({'success': false, 'message': 'Server error'}),
+      statusCode,
+      headers: {
+        Headers.contentTypeHeader: ['application/json'],
+      },
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
 }
 
 class _RecordingAdapter implements HttpClientAdapter {

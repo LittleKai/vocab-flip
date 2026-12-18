@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/flashcard.dart';
+import '../../../l10n/app_localizations.dart';
 
 class MultipleChoiceCard extends StatefulWidget {
   final Flashcard card;
@@ -26,6 +27,7 @@ class _MultipleChoiceCardState extends State<MultipleChoiceCard> {
   late List<String> _options;
   int? _selectedIndex;
   bool _hasAnswered = false;
+  bool _isFallbackRevealed = false;
   Timer? _answerTimer;
 
   @override
@@ -42,26 +44,40 @@ class _MultipleChoiceCardState extends State<MultipleChoiceCard> {
       _generateOptions();
       _selectedIndex = null;
       _hasAnswered = false;
+      _isFallbackRevealed = false;
     }
   }
 
   void _generateOptions() {
-    final correctBack = widget.card.back;
-    final otherCards =
-        widget.allCards.where((c) => c.id != widget.card.id).toList();
-    otherCards.shuffle(Random());
+    final correctBack = widget.card.back.trim();
+    final correctNormalized = correctBack.toLowerCase();
+    final seen = <String>{correctNormalized};
+    final candidates = <String>[];
 
-    final distractors = otherCards.take(3).map((c) => c.back).toSet().toList();
-
-    // Fill up to 3 distractors if there aren't enough cards
-    int counter = 1;
-    while (distractors.length < 3) {
-      distractors.add('Distractor $counter');
-      counter++;
+    for (final candidateCard in widget.allCards) {
+      if (candidateCard.id == widget.card.id) continue;
+      final candidateText = candidateCard.back.trim();
+      if (candidateText.isEmpty) continue;
+      final normalized = candidateText.toLowerCase();
+      if (seen.add(normalized)) {
+        candidates.add(candidateText);
+      }
     }
 
-    _options = [...distractors.take(3), correctBack];
+    candidates.shuffle(Random());
+    final distractors = candidates.take(3).toList();
+
+    if (distractors.isEmpty) {
+      _options = [];
+      return;
+    }
+
+    _options = [...distractors, widget.card.back];
     _options.shuffle(Random());
+  }
+
+  bool _isCorrectOption(String text) {
+    return text.trim().toLowerCase() == widget.card.back.trim().toLowerCase();
   }
 
   void _handleSelect(int index) {
@@ -72,7 +88,7 @@ class _MultipleChoiceCardState extends State<MultipleChoiceCard> {
       _hasAnswered = true;
     });
 
-    final isCorrect = _options[index] == widget.card.back;
+    final isCorrect = _isCorrectOption(_options[index]);
 
     // Slight delay to show the color change before moving on
     final onAnswerSelected = widget.onAnswerSelected;
@@ -81,6 +97,14 @@ class _MultipleChoiceCardState extends State<MultipleChoiceCard> {
         onAnswerSelected(isCorrect);
       }
     });
+  }
+
+  void _handleFallbackRate(bool isCorrect) {
+    if (_hasAnswered) return;
+    setState(() {
+      _hasAnswered = true;
+    });
+    widget.onAnswerSelected(isCorrect);
   }
 
   @override
@@ -127,121 +151,230 @@ class _MultipleChoiceCardState extends State<MultipleChoiceCard> {
               const Divider(),
               Expanded(
                 flex: 4, // Gave a bit more flex to options to fit larger text
-                child: SingleChildScrollView(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: _options.asMap().entries.map((entry) {
-                      final index = entry.key;
-                      final text = entry.value;
+                child: _options.length < 2
+                    ? _buildRecallFallback(context, optionFontSize)
+                    : SingleChildScrollView(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: _options.asMap().entries.map((entry) {
+                            final index = entry.key;
+                            final text = entry.value;
 
-                      final baseColors = [
-                        AppColors.primary,
-                        AppColors.secondary,
-                        AppColors.accent,
-                        Colors.purple,
-                      ];
-                      final optionColor = baseColors[index % baseColors.length];
+                            final baseColors = [
+                              AppColors.primary,
+                              AppColors.secondary,
+                              AppColors.accent,
+                              Colors.purple,
+                            ];
+                            final optionColor =
+                                baseColors[index % baseColors.length];
 
-                      Color backgroundColor =
-                          optionColor.withValues(alpha: 0.1);
-                      Color textColor = Theme.of(context).colorScheme.onSurface;
-                      Color borderColor = optionColor.withValues(alpha: 0.3);
+                            Color backgroundColor =
+                                optionColor.withValues(alpha: 0.1);
+                            Color textColor =
+                                Theme.of(context).colorScheme.onSurface;
+                            Color borderColor =
+                                optionColor.withValues(alpha: 0.3);
 
-                      if (_hasAnswered) {
-                        if (text == widget.card.back) {
-                          backgroundColor =
-                              AppColors.success.withValues(alpha: 0.2);
-                          borderColor = AppColors.success;
-                          textColor = AppColors.success;
-                        } else if (index == _selectedIndex) {
-                          backgroundColor =
-                              AppColors.error.withValues(alpha: 0.2);
-                          borderColor = AppColors.error;
-                          textColor = AppColors.error;
-                        } else {
-                          backgroundColor = Colors.transparent;
-                          borderColor = Theme.of(context)
-                              .dividerColor
-                              .withValues(alpha: 0.5);
-                          textColor = Theme.of(context)
-                              .colorScheme
-                              .onSurface
-                              .withValues(alpha: 0.5);
-                        }
-                      }
+                            if (_hasAnswered) {
+                              if (_isCorrectOption(text)) {
+                                backgroundColor =
+                                    AppColors.success.withValues(alpha: 0.2);
+                                borderColor = AppColors.success;
+                                textColor = AppColors.success;
+                              } else if (index == _selectedIndex) {
+                                backgroundColor =
+                                    AppColors.error.withValues(alpha: 0.2);
+                                borderColor = AppColors.error;
+                                textColor = AppColors.error;
+                              } else {
+                                backgroundColor = Colors.transparent;
+                                borderColor = Theme.of(context)
+                                    .dividerColor
+                                    .withValues(alpha: 0.5);
+                                textColor = Theme.of(context)
+                                    .colorScheme
+                                    .onSurface
+                                    .withValues(alpha: 0.5);
+                              }
+                            }
 
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8.0),
-                        child: InkWell(
-                          onTap: () => _handleSelect(index),
-                          borderRadius: BorderRadius.circular(16),
-                          child: Ink(
-                            decoration: BoxDecoration(
-                              color: backgroundColor,
-                              border: Border.all(color: borderColor, width: 2),
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(16.0),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Container(
-                                    width: optionNumberBoxSize,
-                                    height: optionNumberBoxSize,
-                                    decoration: BoxDecoration(
-                                      color: _hasAnswered
-                                          ? Colors.transparent
-                                          : optionColor.withValues(alpha: 0.2),
-                                      shape: BoxShape.circle,
-                                      border: _hasAnswered
-                                          ? null
-                                          : Border.all(
-                                              color: optionColor.withValues(
-                                                  alpha: 0.5)),
-                                    ),
-                                    child: Center(
-                                      child: Text(
-                                        '${index + 1}',
-                                        style: TextStyle(
-                                          fontSize: optionNumberSize,
-                                          fontWeight: FontWeight.bold,
-                                          color: _hasAnswered
-                                              ? textColor
-                                              : optionColor,
+                            return Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(vertical: 8.0),
+                              child: InkWell(
+                                onTap: () => _handleSelect(index),
+                                borderRadius: BorderRadius.circular(16),
+                                child: Ink(
+                                  decoration: BoxDecoration(
+                                    color: backgroundColor,
+                                    border: Border.all(
+                                        color: borderColor, width: 2),
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(16.0),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          width: optionNumberBoxSize,
+                                          height: optionNumberBoxSize,
+                                          decoration: BoxDecoration(
+                                            color: _hasAnswered
+                                                ? Colors.transparent
+                                                : optionColor.withValues(
+                                                    alpha: 0.2),
+                                            shape: BoxShape.circle,
+                                            border: _hasAnswered
+                                                ? null
+                                                : Border.all(
+                                                    color: optionColor
+                                                        .withValues(
+                                                            alpha: 0.5)),
+                                          ),
+                                          child: Center(
+                                            child: Text(
+                                              '${index + 1}',
+                                              style: TextStyle(
+                                                fontSize: optionNumberSize,
+                                                fontWeight: FontWeight.bold,
+                                                color: _hasAnswered
+                                                    ? textColor
+                                                    : optionColor,
+                                              ),
+                                            ),
+                                          ),
                                         ),
-                                      ),
+                                        const SizedBox(width: 12),
+                                        Flexible(
+                                          child: Text(
+                                            text,
+                                            style: TextStyle(
+                                              fontSize: optionFontSize,
+                                              color: textColor,
+                                              fontWeight: _hasAnswered &&
+                                                      (_isCorrectOption(text) ||
+                                                          index ==
+                                                              _selectedIndex)
+                                                  ? FontWeight.bold
+                                                  : FontWeight.w500,
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                  const SizedBox(width: 12),
-                                  Flexible(
-                                    child: Text(
-                                      text,
-                                      style: TextStyle(
-                                        fontSize: optionFontSize,
-                                        color: textColor,
-                                        fontWeight: _hasAnswered &&
-                                                (text == widget.card.back ||
-                                                    index == _selectedIndex)
-                                            ? FontWeight.bold
-                                            : FontWeight.w500,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ),
-                                ],
+                                ),
                               ),
-                            ),
-                          ),
+                            );
+                          }).toList(),
                         ),
-                      );
-                    }).toList(),
-                  ),
-                ),
+                      ),
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRecallFallback(BuildContext context, double answerFontSize) {
+    final l10n = AppLocalizations.of(context);
+    final hintText = l10n?.notEnoughChoicesHint ??
+        'Not enough distinct cards for multiple choice — tap to reveal answer';
+    final showAnswerLabel = l10n?.showAnswer ?? 'Show Answer';
+    final againLabel = l10n?.again ?? 'Again';
+    final goodLabel = l10n?.good ?? 'Good';
+
+    return Center(
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              hintText,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+            ),
+            const SizedBox(height: 20),
+            if (!_isFallbackRevealed)
+              Center(
+                child: ElevatedButton(
+                  onPressed: _hasAnswered
+                      ? null
+                      : () {
+                          setState(() {
+                            _isFallbackRevealed = true;
+                          });
+                        },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 24, vertical: 14),
+                    child: Text(showAnswerLabel),
+                  ),
+                ),
+              )
+            else ...[
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: AppColors.primary.withValues(alpha: 0.3),
+                  ),
+                ),
+                child: Text(
+                  widget.card.back,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: answerFontSize,
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: _hasAnswered
+                          ? null
+                          : () => _handleFallbackRate(false),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.ratingAgain,
+                        side: const BorderSide(color: AppColors.ratingAgain),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                      ),
+                      child: Text(againLabel),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: _hasAnswered
+                          ? null
+                          : () => _handleFallbackRate(true),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.ratingGood,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                      ),
+                      child: Text(goodLabel),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ],
         ),
       ),
     );

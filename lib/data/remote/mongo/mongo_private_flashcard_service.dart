@@ -15,7 +15,7 @@ class MongoPrivateFlashcardService {
       return docs.map(Flashcard.fromMap).toList();
     } catch (e) {
       logVocabApiError('getFlashcards', e);
-      return [];
+      rethrow;
     }
   }
 
@@ -38,7 +38,7 @@ class MongoPrivateFlashcardService {
       return docs.map(Flashcard.fromMap).toList();
     } catch (e) {
       logVocabApiError('getDueFlashcards', e);
-      return [];
+      rethrow;
     }
   }
 
@@ -49,7 +49,7 @@ class MongoPrivateFlashcardService {
       return docs.map(Flashcard.fromMap).toList();
     } catch (e) {
       logVocabApiError('getNewFlashcards', e);
-      return [];
+      rethrow;
     }
   }
 

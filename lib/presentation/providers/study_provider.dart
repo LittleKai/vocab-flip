@@ -17,6 +17,12 @@ enum StudyState {
   error,
 }
 
+enum StudyMode {
+  classic,
+  multipleChoice,
+  writingPractice,
+}
+
 class StudyProvider extends ChangeNotifier {
   final FlashcardRepository _flashcardRepository;
   final StudyAnalyticsRepository _studyAnalyticsRepository;
@@ -43,6 +49,17 @@ class StudyProvider extends ChangeNotifier {
 
   bool _isShuffleMode = true;
   bool get isShuffleMode => _isShuffleMode;
+
+  bool _isPracticeMode = false;
+  bool get isPracticeMode => _isPracticeMode;
+
+  bool _isAllCaughtUp = false;
+  bool get isAllCaughtUp => _isAllCaughtUp;
+  bool get hasPracticeOption => _isAllCaughtUp;
+
+  String? _activeDeckId;
+  StudyMode _practiceMode = StudyMode.classic;
+  StudyMode get practiceMode => _practiceMode;
 
   void toggleShuffleMode() {
     if (_isSubmitting) return;
@@ -107,6 +124,9 @@ class StudyProvider extends ChangeNotifier {
     final previousIds = _studyQueue.map((card) => card.id).toSet();
     _attempt++;
     _state = StudyState.loading;
+    _isPracticeMode = false;
+    _isAllCaughtUp = false;
+    _activeDeckId = deckId;
     notifyListeners();
 
     try {
@@ -115,32 +135,92 @@ class StudyProvider extends ChangeNotifier {
         final fresh = await _flashcardRepository.getFlashcardsByDeckId(deckId);
         queue = fresh.where((card) => previousIds.contains(card.id)).toList();
       } else {
-        queue = await _flashcardRepository.getDueFlashcards(
+        queue = await _flashcardRepository.getStudyQueueCards(
           deckId,
-          limit: _preferences.newCardsPerDay + _preferences.reviewCardsPerDay,
+          newLimit: _preferences.newCardsPerDay,
+          reviewLimit: _preferences.reviewCardsPerDay,
         );
-
-        // If no due cards, load random cards for practice/cramming
-        if (queue.isEmpty) {
-          final allCards =
-              await _flashcardRepository.getFlashcardsByDeckId(deckId);
-          if (allCards.isNotEmpty) {
-            allCards.shuffle();
-            queue = allCards
-                .take(_preferences.newCardsPerDay +
-                    _preferences.reviewCardsPerDay)
-                .toList();
-          }
-        }
       }
       if (generation != _generation) return;
       queue = {for (final card in queue) card.id: card}.values.toList();
 
+      if (queue.isEmpty) {
+        final allCards =
+            await _flashcardRepository.getFlashcardsByDeckId(deckId);
+        if (generation != _generation) return;
+
+        _studyQueue = [];
+        _currentIndex = 0;
+        _cardsStudied = 0;
+        _cardsCorrect = 0;
+        _cardsIncorrect = 0;
+        _isFatigued = false;
+        _advancedLearning.resetFatigue();
+        _currentSession = null;
+        _cardStartTime = null;
+        _isAllCaughtUp = allCards.isNotEmpty;
+        _state = StudyState.completed;
+        notifyListeners();
+        return;
+      }
+
       if (_preferences.advancedLearningScience) {
         queue = _advancedLearning.applySemanticShuffle(queue);
       } else if (_isShuffleMode) {
+        final reviewCards = queue.where((c) => c.repetitions > 0).toList()
+          ..shuffle();
+        final newCards = queue.where((c) => c.repetitions == 0).toList()
+          ..shuffle();
+        queue = [...reviewCards, ...newCards];
+      }
+      _studyQueue = queue;
+      _currentIndex = 0;
+      _cardsStudied = 0;
+      _cardsCorrect = 0;
+      _cardsIncorrect = 0;
+      _isFatigued = false;
+      _advancedLearning.resetFatigue();
+      _currentSession = null;
+      _cardStartTime = null;
+
+      final session = StudySession(deckId: deckId);
+      _currentSession = session;
+      await _studyAnalyticsRepository.startSession(session);
+      if (generation != _generation) return;
+      _cardStartTime = DateTime.now();
+
+      _state = StudyState.studying;
+      notifyListeners();
+    } catch (e) {
+      if (generation != _generation) return;
+      _state = StudyState.error;
+      notifyListeners();
+    }
+  }
+
+  Future<void> startPracticeSession(
+    String deckId, {
+    StudyMode mode = StudyMode.classic,
+  }) async {
+    if (_isSubmitting) return;
+    final generation = ++_generation;
+    _attempt++;
+    _state = StudyState.loading;
+    _isPracticeMode = true;
+    _isAllCaughtUp = false;
+    _activeDeckId = deckId;
+    _practiceMode = mode;
+    notifyListeners();
+
+    try {
+      final allCards = await _flashcardRepository.getFlashcardsByDeckId(deckId);
+      if (generation != _generation) return;
+
+      final queue = {for (final card in allCards) card.id: card}.values.toList();
+      if (_isShuffleMode) {
         queue.shuffle();
       }
+
       _studyQueue = queue;
       _currentIndex = 0;
       _cardsStudied = 0;
@@ -157,12 +237,7 @@ class StudyProvider extends ChangeNotifier {
         return;
       }
 
-      final session = StudySession(deckId: deckId);
-      _currentSession = session;
-      await _studyAnalyticsRepository.startSession(session);
-      if (generation != _generation) return;
       _cardStartTime = DateTime.now();
-
       _state = StudyState.studying;
       notifyListeners();
     } catch (e) {
@@ -184,7 +259,7 @@ class StudyProvider extends ChangeNotifier {
     final session = _currentSession;
     if (_isSubmitting ||
         card == null ||
-        session == null ||
+        (!_isPracticeMode && session == null) ||
         (attempt != null && attempt != _attempt) ||
         (_state != StudyState.studying && _state != StudyState.showingAnswer)) {
       return;
@@ -198,6 +273,28 @@ class StudyProvider extends ChangeNotifier {
           ? DateTime.now().difference(_cardStartTime!).inMilliseconds
           : 0;
 
+      if (_isPracticeMode) {
+        _cardsStudied++;
+        if (rating == ReviewRating.again) {
+          _cardsIncorrect++;
+          _studyQueue.add(card);
+        } else {
+          _cardsCorrect++;
+        }
+
+        _currentIndex++;
+        _attempt++;
+
+        if (_currentIndex >= _studyQueue.length) {
+          _state = StudyState.completed;
+        } else {
+          _cardStartTime = DateTime.now();
+          _state = StudyState.studying;
+        }
+        return;
+      }
+
+      final activeSession = session!;
       var loggedInTransaction = false;
       final updatedCard = await _flashcardRepository.reviewFlashcard(
         card,
@@ -209,7 +306,7 @@ class StudyProvider extends ChangeNotifier {
                   before: card,
                   after: updated,
                   rating: rating,
-                  sessionId: session.id,
+                  sessionId: activeSession.id,
                   responseTimeMs: responseTime,
                   reviewedAt: updated.lastReviewDate,
                   executor: txn,
@@ -223,7 +320,7 @@ class StudyProvider extends ChangeNotifier {
           before: card,
           after: updatedCard,
           rating: rating,
-          sessionId: session.id,
+          sessionId: activeSession.id,
           responseTimeMs: responseTime,
           reviewedAt: updatedCard.lastReviewDate,
         );
@@ -347,7 +444,7 @@ class StudyProvider extends ChangeNotifier {
     notifyListeners();
     var saved = false;
     try {
-      if (_currentSession != null && _cardsStudied > 0) {
+      if (!_isPracticeMode && _currentSession != null && _cardsStudied > 0) {
         await _completeSession();
       }
       saved = true;
@@ -364,9 +461,10 @@ class StudyProvider extends ChangeNotifier {
   }
 
   void clearIfDeck(String deckId) {
+    final matchesDeck = _activeDeckId == deckId;
     final matchesSession = _currentSession?.deckId == deckId;
     final matchesQueue = _studyQueue.any((card) => card.deckId == deckId);
-    if (matchesSession || matchesQueue) {
+    if (matchesDeck || matchesSession || matchesQueue) {
       reset();
     }
   }
@@ -383,6 +481,9 @@ class StudyProvider extends ChangeNotifier {
     _cardsStudied = 0;
     _cardsCorrect = 0;
     _cardsIncorrect = 0;
+    _isPracticeMode = false;
+    _isAllCaughtUp = false;
+    _activeDeckId = null;
     notifyListeners();
   }
 
