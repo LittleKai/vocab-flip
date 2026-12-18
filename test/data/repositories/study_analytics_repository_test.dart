@@ -3,6 +3,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:vocabflip/core/constants/app_constants.dart';
 import 'package:vocabflip/data/local/database/study_analytics_dao.dart';
 import 'package:vocabflip/data/models/flashcard.dart';
+import 'package:vocabflip/data/models/study_session.dart';
 import 'package:vocabflip/data/repositories/study_analytics_repository.dart';
 
 void main() {
@@ -250,5 +251,37 @@ void main() {
         4,
       );
     });
+
+    test('getWeeklyActivity buckets UTC timestamps into local calendar day',
+        () async {
+      final localEnd = DateTime(2026, 12, 18, 22, 0);
+      final localStartOfDay = DateTime(2026, 12, 18, 0, 30);
+      final sessionAsUtc = StudySession(
+        id: 'utc-edge-session',
+        deckId: 'd1',
+        startedAt: localStartOfDay.toUtc(),
+        endedAt: localStartOfDay.add(const Duration(minutes: 10)).toUtc(),
+        cardsStudied: 9,
+        cardsCorrect: 8,
+        cardsIncorrect: 1,
+      );
+      final fakeDao = _FakeSessionDao([sessionAsUtc]);
+      final repo = StudyAnalyticsRepository(dao: fakeDao);
+
+      final weekly = await repo.getWeeklyActivity(now: localEnd);
+      final dec18 = weekly.firstWhere(
+        (d) => d.day == DateTime(2026, 12, 18),
+      );
+      expect(dec18.cardsStudied, 9);
+      expect(dec18.cardsCorrect, 8);
+    });
   });
+}
+
+class _FakeSessionDao extends StudyAnalyticsDao {
+  final List<StudySession> sessions;
+  _FakeSessionDao(this.sessions);
+
+  @override
+  Future<List<StudySession>> getSessionsSince(DateTime start) async => sessions;
 }

@@ -1,0 +1,1145 @@
+{
+  "name": "Từ Vựng HSK 4 Thiết Yếu - Tiếng Trung Trung Cấp",
+  "description": "Tổng hợp 120 từ vựng và cụm từ HSK 4 quan trọng giúp bạn chinh phục kỳ thi HSK và giao tiếp tự tin hơn.",
+  "category_id": "hsk_4",
+  "language_front": "zh",
+  "language_back": "vi",
+  "tags": [
+    "hsk",
+    "hsk4",
+    "intermediate",
+    "chinese"
+  ],
+  "front_fields": [
+    "word",
+    "phonetic"
+  ],
+  "back_fields": [
+    "meaning",
+    "example"
+  ],
+  "image_display_mode": "none",
+  "image_path": null,
+  "cards": [
+    {
+      "front": "爱情",
+      "front_phonetic": "ài qíng",
+      "back": "tình yêu (n) - tình cảm yêu đương giữa hai người",
+      "examples": [
+        "这是一部感人的爱情电影。"
+      ]
+    },
+    {
+      "front": "安排",
+      "front_phonetic": "ān pái",
+      "back": "sắp xếp, bố trí (v/n) - lên kế hoạch cho công việc hoặc thời gian",
+      "examples": [
+        "下午的会议已经安排好了。"
+      ]
+    },
+    {
+      "front": "安全",
+      "front_phonetic": "ān quán",
+      "back": "an toàn (adj/n) - không có nguy hiểm",
+      "examples": [
+        "晚上一个人出门要注意安全。"
+      ]
+    },
+    {
+      "front": "按时",
+      "front_phonetic": "àn shí",
+      "back": "đúng giờ (adv) - theo đúng thời gian đã định",
+      "examples": [
+        "请大家按时交作业。"
+      ]
+    },
+    {
+      "front": "按照",
+      "front_phonetic": "àn zhào",
+      "back": "theo, dựa theo (prep) - căn cứ vào một tiêu chuẩn nào đó",
+      "examples": [
+        "我们要按照规定完成任务。"
+      ]
+    },
+    {
+      "front": "百分之",
+      "front_phonetic": "bǎi fēn zhī",
+      "back": "phần trăm (n) - biểu thị tỷ lệ",
+      "examples": [
+        "百分之八十的学生通过了考试。"
+      ]
+    },
+    {
+      "front": "棒",
+      "front_phonetic": "bàng",
+      "back": "tuyệt vời, giỏi (adj) - xuất sắc, rất tốt",
+      "examples": [
+        "你的汉语说得真棒！"
+      ]
+    },
+    {
+      "front": "包子",
+      "front_phonetic": "bāo zi",
+      "back": "bánh bao (n) - một loại thức ăn có nhân",
+      "examples": [
+        "我早上吃了两个包子。"
+      ]
+    },
+    {
+      "front": "保护",
+      "front_phonetic": "bǎo hù",
+      "back": "bảo vệ (v) - giữ gìn, không để bị tổn hại",
+      "examples": [
+        "我们应该保护环境。"
+      ]
+    },
+    {
+      "front": "保证",
+      "front_phonetic": "bǎo zhèng",
+      "back": "bảo đảm, cam đoan (v/n) - hứa hẹn chắc chắn",
+      "examples": [
+        "我保证以后不再迟到了。"
+      ]
+    },
+    {
+      "front": "抱",
+      "front_phonetic": "bào",
+      "back": "ôm (v) - dùng vòng tay để giữ lấy",
+      "examples": [
+        "母亲紧紧地抱住了孩子。"
+      ]
+    },
+    {
+      "front": "抱歉",
+      "front_phonetic": "bào qiàn",
+      "back": "xin lỗi, áy náy (adj) - cảm thấy có lỗi",
+      "examples": [
+        "很抱歉，我今天不能去了。"
+      ]
+    },
+    {
+      "front": "报名",
+      "front_phonetic": "bào míng",
+      "back": "đăng ký (v) - ghi danh tham gia một hoạt động",
+      "examples": [
+        "你想报名参加比赛吗？"
+      ]
+    },
+    {
+      "front": "倍",
+      "front_phonetic": "bèi",
+      "back": "lần, gấp bội (m) - số lượng được nhân lên",
+      "examples": [
+        "今年的收入是去年的两倍。"
+      ]
+    },
+    {
+      "front": "本来",
+      "front_phonetic": "běn lái",
+      "back": "vốn dĩ, lúc đầu (adv/adj) - tình trạng ban đầu",
+      "examples": [
+        "我本来想去，但是下雨了。"
+      ]
+    },
+    {
+      "front": "笨",
+      "front_phonetic": "bèn",
+      "back": "ngốc, chậm chạp (adj) - không thông minh, không khéo léo",
+      "examples": [
+        "他虽然有点笨，但很努力。"
+      ]
+    },
+    {
+      "front": "比如",
+      "front_phonetic": "bǐ rú",
+      "back": "ví dụ như (v) - đưa ra một ví dụ cụ thể",
+      "examples": [
+        "我喜欢吃水果，比如苹果和香蕉。"
+      ]
+    },
+    {
+      "front": "毕业",
+      "front_phonetic": "bì yè",
+      "back": "tốt nghiệp (v) - hoàn thành chương trình học",
+      "examples": [
+        "他明年就要大学毕业了。"
+      ]
+    },
+    {
+      "front": "遍",
+      "front_phonetic": "biàn",
+      "back": "lần (m) - số lần thực hiện từ đầu đến cuối",
+      "examples": [
+        "请把这句话再说一遍。"
+      ]
+    },
+    {
+      "front": "标准",
+      "front_phonetic": "biāo zhǔn",
+      "back": "tiêu chuẩn, chuẩn mực (n/adj) - mức độ quy định để đánh giá",
+      "examples": [
+        "他的普通话发音很标准。"
+      ]
+    },
+    {
+      "front": "表格",
+      "front_phonetic": "biǎo gé",
+      "back": "bảng biểu, biểu mẫu (n) - tờ giấy có kẻ ô để điền thông tin",
+      "examples": [
+        "请填好这张表格。"
+      ]
+    },
+    {
+      "front": "表示",
+      "front_phonetic": "biǎo shì",
+      "back": "biểu thị, bày tỏ (v) - thể hiện thái độ hoặc ý kiến",
+      "examples": [
+        "他点头表示同意。"
+      ]
+    },
+    {
+      "front": "表演",
+      "front_phonetic": "biǎo yǎn",
+      "back": "biểu diễn (v/n) - trình diễn tiết mục nghệ thuật",
+      "examples": [
+        "晚会上的表演非常精彩。"
+      ]
+    },
+    {
+      "front": "表扬",
+      "front_phonetic": "biǎo yáng",
+      "back": "biểu dương, khen ngợi (v) - khen thưởng công khai",
+      "examples": [
+        "老师表扬了他。"
+      ]
+    },
+    {
+      "front": "饼干",
+      "front_phonetic": "bǐng gān",
+      "back": "bánh quy (n) - một loại bánh nướng nhỏ",
+      "examples": [
+        "我买了一盒巧克力饼干。"
+      ]
+    },
+    {
+      "front": "并且",
+      "front_phonetic": "bìng qiě",
+      "back": "và, đồng thời (conj) - nối hai hành động hoặc tính chất",
+      "examples": [
+        "她很聪明，并且很用功。"
+      ]
+    },
+    {
+      "front": "博士",
+      "front_phonetic": "bó shì",
+      "back": "tiến sĩ (n) - học vị cao nhất",
+      "examples": [
+        "他在北京大学读博士。"
+      ]
+    },
+    {
+      "front": "不过",
+      "front_phonetic": "bú guò",
+      "back": "nhưng, có điều (conj) - chuyển ý nhẹ nhàng",
+      "examples": [
+        "这件衣服很好看，不过太贵了。"
+      ]
+    },
+    {
+      "front": "不得不",
+      "front_phonetic": "bù dé bù",
+      "back": "không thể không, đành phải (adv) - bắt buộc phải làm",
+      "examples": [
+        "雨下得太大，我们不得不留下来。"
+      ]
+    },
+    {
+      "front": "不管",
+      "front_phonetic": "bù guǎn",
+      "back": "cho dù, bất kể (conj) - không điều kiện nào thay đổi được kết quả",
+      "examples": [
+        "不管多难，我都要坚持下去。"
+      ]
+    },
+    {
+      "front": "不仅",
+      "front_phonetic": "bù jǐn",
+      "back": "không những (conj) - thường đi cùng với '还' hoặc '而且'",
+      "examples": [
+        "他不仅聪明，而且很善良。"
+      ]
+    },
+    {
+      "front": "部分",
+      "front_phonetic": "bù fen",
+      "back": "bộ phận, phần (n) - một nhánh của tổng thể",
+      "examples": [
+        "这本小说我只看了一部分。"
+      ]
+    },
+    {
+      "front": "擦",
+      "front_phonetic": "cā",
+      "back": "lau, chùi (v) - làm sạch bằng cách cọ xát",
+      "examples": [
+        "请把黑板擦干净。"
+      ]
+    },
+    {
+      "front": "猜",
+      "front_phonetic": "cāi",
+      "back": "đoán (v) - nghĩ hoặc dự đoán một điều gì",
+      "examples": [
+        "你猜我今天遇到了谁？"
+      ]
+    },
+    {
+      "front": "材料",
+      "front_phonetic": "cái liào",
+      "back": "tài liệu, vật liệu (n) - thứ dùng để làm hoặc nghiên cứu",
+      "examples": [
+        "开会需要的材料准备好了吗？"
+      ]
+    },
+    {
+      "front": "参观",
+      "front_phonetic": "cān guān",
+      "back": "tham quan (v) - đến xem một nơi nào đó",
+      "examples": [
+        "明天学校组织我们去参观博物馆。"
+      ]
+    },
+    {
+      "front": "餐厅",
+      "front_phonetic": "cān tīng",
+      "back": "nhà hàng, phòng ăn (n) - nơi phục vụ ăn uống",
+      "examples": [
+        "这家餐厅的菜很好吃。"
+      ]
+    },
+    {
+      "front": "厕所",
+      "front_phonetic": "cè suǒ",
+      "back": "nhà vệ sinh (n) - nơi giải quyết nhu cầu cá nhân",
+      "examples": [
+        "请问厕所在哪里？"
+      ]
+    },
+    {
+      "front": "差不多",
+      "front_phonetic": "chà bu duō",
+      "back": "tương đối, gần như (adv/adj) - không khác biệt nhiều",
+      "examples": [
+        "这两个词的意思差不多。"
+      ]
+    },
+    {
+      "front": "尝",
+      "front_phonetic": "cháng",
+      "back": "nếm, thử (v) - ăn một ít để biết vị",
+      "examples": [
+        "你尝尝这道菜，味道怎么样？"
+      ]
+    },
+    {
+      "front": "长城",
+      "front_phonetic": "cháng chéng",
+      "back": "Trường Thành (n) - Vạn Lý Trường Thành",
+      "examples": [
+        "不到长城非好汉。"
+      ]
+    },
+    {
+      "front": "长江",
+      "front_phonetic": "cháng jiāng",
+      "back": "Trường Giang (n) - Sông Dương Tử",
+      "examples": [
+        "长江是中国最长的河流。"
+      ]
+    },
+    {
+      "front": "场",
+      "front_phonetic": "chǎng",
+      "back": "trận, buổi (m) - lượng từ cho các sự kiện",
+      "examples": [
+        "昨天下了一场大雨。"
+      ]
+    },
+    {
+      "front": "超过",
+      "front_phonetic": "chāo guò",
+      "back": "vượt qua, hơn (v) - lớn hơn một mức độ nào đó",
+      "examples": [
+        "这里的人口已经超过了一百万。"
+      ]
+    },
+    {
+      "front": "成功",
+      "front_phonetic": "chéng gōng",
+      "back": "thành công (v/adj/n) - đạt được kết quả mong muốn",
+      "examples": [
+        "祝你早日成功。"
+      ]
+    },
+    {
+      "front": "成为",
+      "front_phonetic": "chéng wéi",
+      "back": "trở thành (v) - biến đổi thành một cái gì đó",
+      "examples": [
+        "我希望能成为一名医生。"
+      ]
+    },
+    {
+      "front": "诚实",
+      "front_phonetic": "chéng shí",
+      "back": "thành thật, trung thực (adj) - nói sự thật, không dối trá",
+      "examples": [
+        "他是一个诚实的人，从来不撒谎。"
+      ]
+    },
+    {
+      "front": "乘坐",
+      "front_phonetic": "chéng zuò",
+      "back": "ngồi, đi (xe, tàu, máy bay) (v) - sử dụng phương tiện giao thông",
+      "examples": [
+        "欢迎乘坐本次航班。"
+      ]
+    },
+    {
+      "front": "吃惊",
+      "front_phonetic": "chī jīng",
+      "back": "giật mình, kinh ngạc (v) - ngạc nhiên bất ngờ",
+      "examples": [
+        "听到这个消息，大家都非常吃惊。"
+      ]
+    },
+    {
+      "front": "重新",
+      "front_phonetic": "chóng xīn",
+      "back": "lại từ đầu, một lần nữa (adv) - làm lại việc gì đó",
+      "examples": [
+        "请把这篇文章重新写一遍。"
+      ]
+    },
+    {
+      "front": "抽烟",
+      "front_phonetic": "chōu yān",
+      "back": "hút thuốc (v) - sử dụng thuốc lá",
+      "examples": [
+        "医院里禁止抽烟。"
+      ]
+    },
+    {
+      "front": "出差",
+      "front_phonetic": "chū chāi",
+      "back": "đi công tác (v) - đi làm việc ở xa",
+      "examples": [
+        "爸爸明天要去北京出差。"
+      ]
+    },
+    {
+      "front": "出发",
+      "front_phonetic": "chū fā",
+      "back": "xuất phát, khởi hành (v) - bắt đầu một chuyến đi",
+      "examples": [
+        "我们早上八点准时出发。"
+      ]
+    },
+    {
+      "front": "出生",
+      "front_phonetic": "chū shēng",
+      "back": "ra đời, sinh ra (v) - bắt đầu sự sống",
+      "examples": [
+        "他是1990年出生的。"
+      ]
+    },
+    {
+      "front": "出现",
+      "front_phonetic": "chū xiàn",
+      "back": "xuất hiện (v) - lộ ra, hiện ra",
+      "examples": [
+        "天空中出现了一道彩虹。"
+      ]
+    },
+    {
+      "front": "厨房",
+      "front_phonetic": "chú fáng",
+      "back": "nhà bếp (n) - nơi nấu ăn",
+      "examples": [
+        "妈妈正在厨房里做饭。"
+      ]
+    },
+    {
+      "front": "传真",
+      "front_phonetic": "chuán zhēn",
+      "back": "fax (n/v) - gửi hoặc nhận tài liệu qua máy fax",
+      "examples": [
+        "请把这份文件传真给他。"
+      ]
+    },
+    {
+      "front": "窗户",
+      "front_phonetic": "chuāng hu",
+      "back": "cửa sổ (n) - nơi lấy ánh sáng và gió",
+      "examples": [
+        "请把窗户打开，透透气。"
+      ]
+    },
+    {
+      "front": "词语",
+      "front_phonetic": "cí yǔ",
+      "back": "từ ngữ (n) - các từ và cụm từ",
+      "examples": [
+        "请用这个词语造句。"
+      ]
+    },
+    {
+      "front": "从来",
+      "front_phonetic": "cóng lái",
+      "back": "từ trước đến nay (adv) - thường đi với thể phủ định",
+      "examples": [
+        "我从来没去过欧洲。"
+      ]
+    },
+    {
+      "front": "粗心",
+      "front_phonetic": "cū xīn",
+      "back": "bất cẩn, cẩu thả (adj) - không cẩn thận",
+      "examples": [
+        "他做作业总是很粗心。"
+      ]
+    },
+    {
+      "front": "存",
+      "front_phonetic": "cún",
+      "back": "gửi, lưu trữ (v) - cất giữ để dùng sau",
+      "examples": [
+        "我把钱存在银行里。"
+      ]
+    },
+    {
+      "front": "错误",
+      "front_phonetic": "cuò wù",
+      "back": "lỗi, sai lầm (n/adj) - điều không chính xác",
+      "examples": [
+        "这是我的错误，对不起。"
+      ]
+    },
+    {
+      "front": "答案",
+      "front_phonetic": "dá àn",
+      "back": "đáp án, câu trả lời (n) - kết quả của câu hỏi",
+      "examples": [
+        "你知道这道题的答案吗？"
+      ]
+    },
+    {
+      "front": "打扮",
+      "front_phonetic": "dǎ ban",
+      "back": "trang điểm, ăn mặc (v/n) - làm đẹp cho bản身",
+      "examples": [
+        "她今天打扮得非常漂亮。"
+      ]
+    },
+    {
+      "front": "打扰",
+      "front_phonetic": "dǎ rǎo",
+      "back": "làm phiền, quấy rầy (v) - gây ảnh hưởng đến người khác",
+      "examples": [
+        "对不起，打扰你休息了。"
+      ]
+    },
+    {
+      "front": "打印",
+      "front_phonetic": "dǎ yìn",
+      "back": "in ấn (v) - in tài liệu từ máy tính",
+      "examples": [
+        "请把这份资料打印出来。"
+      ]
+    },
+    {
+      "front": "打招呼",
+      "front_phonetic": "dǎ zhāo hu",
+      "back": "chào hỏi (v) - thể hiện sự thân thiện khi gặp nhau",
+      "examples": [
+        "他笑着跟我打招呼。"
+      ]
+    },
+    {
+      "front": "打折",
+      "front_phonetic": "dǎ zhé",
+      "back": "giảm giá, chiết khấu (v) - bán với giá thấp hơn",
+      "examples": [
+        "这家商店的衣服正在打折。"
+      ]
+    },
+    {
+      "front": "打针",
+      "front_phonetic": "dǎ zhēn",
+      "back": "tiêm thuốc (v) - đưa thuốc vào cơ thể qua kim tiêm",
+      "examples": [
+        "护士正在给病人打针。"
+      ]
+    },
+    {
+      "front": "大概",
+      "front_phonetic": "dà gài",
+      "back": "khoảng chừng, đại khái (adv/adj) - không chính xác hoàn toàn",
+      "examples": [
+        "从这里到火车站大概需要半个小时。"
+      ]
+    },
+    {
+      "front": "大使馆",
+      "front_phonetic": "dà shǐ guǎn",
+      "back": "đại sứ quán (n) - cơ quan ngoại giao",
+      "examples": [
+        "我明天要去大使馆办签证。"
+      ]
+    },
+    {
+      "front": "大约",
+      "front_phonetic": "dà yuē",
+      "back": "khoảng, độ chừng (adv) - con số ước lượng",
+      "examples": [
+        "他大约三十岁左右。"
+      ]
+    },
+    {
+      "front": "大夫",
+      "front_phonetic": "dài fu",
+      "back": "bác sĩ (n) - người chữa bệnh",
+      "examples": [
+        "王大夫的医术很高明。"
+      ]
+    },
+    {
+      "front": "戴",
+      "front_phonetic": "dài",
+      "back": "đội, mang, đeo (v) - đeo phụ kiện lên người",
+      "examples": [
+        "她今天戴了一副黑色的眼镜。"
+      ]
+    },
+    {
+      "front": "当",
+      "front_phonetic": "dāng",
+      "back": "làm, đảm nhiệm (v) - giữ một chức vụ hoặc nghề nghiệp",
+      "examples": [
+        "我长大后想当一名老师。"
+      ]
+    },
+    {
+      "front": "当时",
+      "front_phonetic": "dāng shí",
+      "back": "lúc đó, khi ấy (n) - thời điểm xảy ra sự việc",
+      "examples": [
+        "我当时真的不知道该怎么办。"
+      ]
+    },
+    {
+      "front": "刀",
+      "front_phonetic": "dāo",
+      "back": "dao (n) - dụng cụ để cắt",
+      "examples": [
+        "请递给我一把刀。"
+      ]
+    },
+    {
+      "front": "导游",
+      "front_phonetic": "dǎo yóu",
+      "back": "hướng dẫn viên (n/v) - người dẫn đường du lịch",
+      "examples": [
+        "我们的导游非常热情。"
+      ]
+    },
+    {
+      "front": "倒",
+      "front_phonetic": "dǎo",
+      "back": "đổ, ngã (v) - mất thăng bằng rơi xuống",
+      "examples": [
+        "那棵大树被风吹倒了。"
+      ]
+    },
+    {
+      "front": "到处",
+      "front_phonetic": "dào chù",
+      "back": "khắp nơi, mọi nơi (adv) - ở mọi địa điểm",
+      "examples": [
+        "春天来了，公园里到处都是花。"
+      ]
+    },
+    {
+      "front": "到底",
+      "front_phonetic": "dào dǐ",
+      "back": "rốt cuộc, cuối cùng (adv) - dùng trong câu hỏi để nhấn mạnh",
+      "examples": [
+        "你到底去不去？"
+      ]
+    },
+    {
+      "front": "道歉",
+      "front_phonetic": "dào qiàn",
+      "back": "xin lỗi (v) - nhận lỗi lầm của mình",
+      "examples": [
+        "我已经向他道歉了。"
+      ]
+    },
+    {
+      "front": "得意",
+      "front_phonetic": "dé yì",
+      "back": "đắc ý, tự mãn (adj) - hài lòng với kết quả đạt được",
+      "examples": [
+        "这次考试考了第一名，他很得意。"
+      ]
+    },
+    {
+      "front": "得",
+      "front_phonetic": "děi",
+      "back": "phải, cần (v) - biểu thị sự bắt buộc",
+      "examples": [
+        "时间不早了，我得走了。"
+      ]
+    },
+    {
+      "front": "登机牌",
+      "front_phonetic": "dēng jī pái",
+      "back": "thẻ lên máy bay (n) - giấy phép để lên chuyến bay",
+      "examples": [
+        "请拿好您的护照和登机牌。"
+      ]
+    },
+    {
+      "front": "等",
+      "front_phonetic": "děng",
+      "back": "đợi, chờ / vân vân (v/part) - chờ đợi hoặc liệt kê",
+      "examples": [
+        "请稍等一下。"
+      ]
+    },
+    {
+      "front": "低",
+      "front_phonetic": "dī",
+      "back": "thấp, cúi (adj/v) - ở vị trí không cao",
+      "examples": [
+        "飞机的飞行高度很低。"
+      ]
+    },
+    {
+      "front": "底",
+      "front_phonetic": "dǐ",
+      "back": "đáy, cuối (n) - phần dưới cùng hoặc thời gian cuối",
+      "examples": [
+        "我们要坚持到底。"
+      ]
+    },
+    {
+      "front": "地点",
+      "front_phonetic": "dì diǎn",
+      "back": "địa điểm, nơi chốn (n) - vị trí diễn ra sự việc",
+      "examples": [
+        "开会的地点在三楼会议室。"
+      ]
+    },
+    {
+      "front": "地球",
+      "front_phonetic": "dì qiú",
+      "back": "Trái Đất (n) - hành tinh chúng ta đang sống",
+      "examples": [
+        "地球是我们共同的家园。"
+      ]
+    },
+    {
+      "front": "地址",
+      "front_phonetic": "dì zhǐ",
+      "back": "địa chỉ (n) - nơi cư trú hoặc làm việc",
+      "examples": [
+        "请把您的地址写下来。"
+      ]
+    },
+    {
+      "front": "调查",
+      "front_phonetic": "diào chá",
+      "back": "điều tra, khảo sát (v/n) - tìm hiểu kỹ để biết rõ",
+      "examples": [
+        "警察正在调查这起案件。"
+      ]
+    },
+    {
+      "front": "掉",
+      "front_phonetic": "diào",
+      "back": "rơi, rớt (v) - tuột khỏi vị trí ban đầu",
+      "examples": [
+        "我的钥匙掉在路上了。"
+      ]
+    },
+    {
+      "front": "丢",
+      "front_phonetic": "diū",
+      "back": "mất, vứt bỏ (v) - không tìm thấy hoặc ném đi",
+      "examples": [
+        "我的钱包丢了。"
+      ]
+    },
+    {
+      "front": "动作",
+      "front_phonetic": "dòng zuò",
+      "back": "động tác, hành động (n) - cử động của cơ thể",
+      "examples": [
+        "他的舞蹈动作非常优美。"
+      ]
+    },
+    {
+      "front": "堵车",
+      "front_phonetic": "dǔ chē",
+      "back": "kẹt xe, tắc đường (v) - giao thông ùn tắc",
+      "examples": [
+        "上下班时间很容易堵车。"
+      ]
+    },
+    {
+      "front": "肚子",
+      "front_phonetic": "dù zi",
+      "back": "bụng (n) - bộ phận tiêu hóa",
+      "examples": [
+        "我肚子有点疼。"
+      ]
+    },
+    {
+      "front": "断",
+      "front_phonetic": "duàn",
+      "back": "đứt, gãy (v/adj) - bị tách rời ra",
+      "examples": [
+        "这根绳子断了。"
+      ]
+    },
+    {
+      "front": "对",
+      "front_phonetic": "duì",
+      "back": "đúng / đối với (adj/prep) - chính xác hoặc hướng về",
+      "examples": [
+        "吸烟对身体不好。"
+      ]
+    },
+    {
+      "front": "对话",
+      "front_phonetic": "duì huà",
+      "back": "đối thoại, hội thoại (n/v) - trò chuyện qua lại",
+      "examples": [
+        "请听录音，然后完成对话。"
+      ]
+    },
+    {
+      "front": "对面",
+      "front_phonetic": "duì miàn",
+      "back": "đối diện (n) - phía trước mặt",
+      "examples": [
+        "我家对面有一家超市。"
+      ]
+    },
+    {
+      "front": "顿",
+      "front_phonetic": "dùn",
+      "back": "bữa, trận (m) - lượng từ cho bữa ăn hoặc lời mắng",
+      "examples": [
+        "我今天吃了一顿丰盛的晚餐。"
+      ]
+    },
+    {
+      "front": "朵",
+      "front_phonetic": "duǒ",
+      "back": "đóa, bông (m) - lượng từ cho hoa hoặc đám mây",
+      "examples": [
+        "他送给我一朵玫瑰花。"
+      ]
+    },
+    {
+      "front": "儿童",
+      "front_phonetic": "ér tóng",
+      "back": "trẻ em, nhi đồng (n) - người chưa trưởng thành",
+      "examples": [
+        "这部电影很适合儿童观看。"
+      ]
+    },
+    {
+      "front": "而",
+      "front_phonetic": "ér",
+      "back": "mà, nhưng (conj) - nối hai vế câu có quan hệ chuyển ý",
+      "examples": [
+        "他很聪明，而且很努力。"
+      ]
+    },
+    {
+      "front": "发",
+      "front_phonetic": "fā",
+      "back": "gửi, phát (v) - chuyển đi",
+      "examples": [
+        "请给我发一封电子邮件。"
+      ]
+    },
+    {
+      "front": "发生",
+      "front_phonetic": "fā shēng",
+      "back": "xảy ra, phát sinh (v) - xuất hiện một sự việc",
+      "examples": [
+        "昨天晚上发生了一场车祸。"
+      ]
+    },
+    {
+      "front": "发展",
+      "front_phonetic": "fā zhǎn",
+      "back": "phát triển (v/n) - tiến lên một giai đoạn mới",
+      "examples": [
+        "这个城市的发展速度很快。"
+      ]
+    },
+    {
+      "front": "法律",
+      "front_phonetic": "fǎ lǜ",
+      "back": "pháp luật (n) - các quy định của nhà nước",
+      "examples": [
+        "我们每个人都必须遵守法律。"
+      ]
+    },
+    {
+      "front": "翻译",
+      "front_phonetic": "fān yì",
+      "back": "phiên dịch, biên dịch (v/n) - chuyển đổi ngôn ngữ",
+      "examples": [
+        "请把这句话翻译成中文。"
+      ]
+    },
+    {
+      "front": "烦恼",
+      "front_phonetic": "fán nǎo",
+      "back": "phiền não, buồn phiền (adj/n) - lo lắng, không vui",
+      "examples": [
+        "这件事让他感到很烦恼。"
+      ]
+    },
+    {
+      "front": "反对",
+      "front_phonetic": "fǎn duì",
+      "back": "phản đối (v) - không đồng ý",
+      "examples": [
+        "大家都反对这个计划。"
+      ]
+    },
+    {
+      "front": "方法",
+      "front_phonetic": "fāng fǎ",
+      "back": "phương pháp, cách thức (n) - cách để giải quyết vấn đề",
+      "examples": [
+        "解决这个问题有很多种方法。"
+      ]
+    },
+    {
+      "front": "方面",
+      "front_phonetic": "fāng miàn",
+      "back": "phương diện, khía cạnh (n) - một phần của vấn đề",
+      "examples": [
+        "我们要在多个方面进行合作。"
+      ]
+    },
+    {
+      "front": "方向",
+      "front_phonetic": "fāng xiàng",
+      "back": "phương hướng (n) - hướng đi",
+      "examples": [
+        "我们在森林里迷失了方向。"
+      ]
+    },
+    {
+      "front": "房东",
+      "front_phonetic": "fáng dōng",
+      "back": "chủ nhà (n) - người cho thuê nhà",
+      "examples": [
+        "我的房东人很好。"
+      ]
+    },
+    {
+      "front": "放弃",
+      "front_phonetic": "fàng qì",
+      "back": "từ bỏ, bỏ cuộc (v) - không tiếp tục nữa",
+      "examples": [
+        "无论遇到什么困难，都不要放弃。"
+      ]
+    },
+    {
+      "front": "放暑假",
+      "front_phonetic": "fàng shǔ jià",
+      "back": "nghỉ hè (v) - kỳ nghỉ vào mùa hè của học sinh",
+      "examples": [
+        "我们下个月就放暑假了。"
+      ]
+    },
+    {
+      "front": "放松",
+      "front_phonetic": "fàng sōng",
+      "back": "thư giãn, thả lỏng (v) - làm cho không còn căng thẳng",
+      "examples": [
+        "周末去爬山可以放松一下心情。"
+      ]
+    },
+    {
+      "front": "费用",
+      "front_phonetic": "fèi yòng",
+      "back": "chi phí, lệ phí (n) - tiền phải trả cho một việc",
+      "examples": [
+        "这次旅行的费用大概是多少？"
+      ]
+    },
+    {
+      "front": "份",
+      "front_phonetic": "fèn",
+      "back": "phần, bản (m) - lượng từ cho tài liệu, thức ăn hoặc công việc",
+      "examples": [
+        "请给我来一份炒饭。"
+      ]
+    },
+    {
+      "front": "丰富",
+      "front_phonetic": "fēng fù",
+      "back": "phong phú, dồi dào (adj/v) - có nhiều chủng loại hoặc số lượng",
+      "examples": [
+        "他有丰富的教学经验。"
+      ]
+    },
+    {
+      "front": "否则",
+      "front_phonetic": "fǒu zé",
+      "back": "nếu không thì (conj) - nêu ra hậu quả nếu điều kiện không thỏa",
+      "examples": [
+        "快点走吧，否则就要迟到了。"
+      ]
+    },
+    {
+      "front": "符合",
+      "front_phonetic": "fú hé",
+      "back": "phù hợp, đáp ứng (v) - khớp với một tiêu chuẩn nào đó",
+      "examples": [
+        "这件衣服很符合我的要求。"
+      ]
+    },
+    {
+      "front": "父亲",
+      "front_phonetic": "fù qīn",
+      "back": "cha, bố (n) - cách gọi trang trọng",
+      "examples": [
+        "我的父亲是一名教师。"
+      ]
+    },
+    {
+      "front": "付款",
+      "front_phonetic": "fù kuǎn",
+      "back": "thanh toán, trả tiền (v) - giao tiền khi mua hàng",
+      "examples": [
+        "请问您要用现金还是信用卡付款？"
+      ]
+    },
+    {
+      "front": "负责",
+      "front_phonetic": "fù zé",
+      "back": "phụ trách, chịu trách nhiệm (v/adj) - đảm nhận một nhiệm vụ",
+      "examples": [
+        "这个项目由张经理负责。"
+      ]
+    },
+    {
+      "front": "复印",
+      "front_phonetic": "fù yìn",
+      "back": "photocopy, sao chép (v) - nhân bản tài liệu",
+      "examples": [
+        "麻烦你帮我复印两份这份文件。"
+      ]
+    },
+    {
+      "front": "复杂",
+      "front_phonetic": "fù zá",
+      "back": "phức tạp (adj) - có nhiều yếu tố rắc rối",
+      "examples": [
+        "这个问题比我想象的要复杂得多。"
+      ]
+    },
+    {
+      "front": "富",
+      "front_phonetic": "fù",
+      "back": "giàu có (adj) - có nhiều tiền tài",
+      "examples": [
+        "他通过自己的努力成为了一个富人。"
+      ]
+    },
+    {
+      "front": "改变",
+      "front_phonetic": "gǎi biàn",
+      "back": "thay đổi, biến đổi (v/n) - làm cho khác đi",
+      "examples": [
+        "互联网改变了我们的生活方式。"
+      ]
+    },
+    {
+      "front": "干杯",
+      "front_phonetic": "gān bēi",
+      "back": "cạn ly, dzô (v) - uống cạn rượu để chúc mừng",
+      "examples": [
+        "为了我们的友谊，干杯！"
+      ]
+    },
+    {
+      "front": "赶",
+      "front_phonetic": "gǎn",
+      "back": "đuổi theo, vội vã (v) - cố gắng cho kịp thời gian",
+      "examples": [
+        "我正在赶早班车。"
+      ]
+    },
+    {
+      "front": "敢",
+      "front_phonetic": "gǎn",
+      "back": "dám (v) - có dũng khí làm việc gì",
+      "examples": [
+        "你敢一个人去那里吗？"
+      ]
+    },
+    {
+      "front": "感动",
+      "front_phonetic": "gǎn dòng",
+      "back": "cảm động (v/adj) - xúc động trước một việc tốt",
+      "examples": [
+        "这部电影让我深受感动。"
+      ]
+    },
+    {
+      "front": "感觉",
+      "front_phonetic": "gǎn jué",
+      "back": "cảm giác, cảm thấy (n/v) - nhận thức của giác quan hoặc tâm lý",
+      "examples": [
+        "我感觉今天有点冷。"
+      ]
+    },
+    {
+      "front": "感情",
+      "front_phonetic": "gǎn qíng",
+      "back": "tình cảm (n) - sự yêu thương, gắn bó",
+      "examples": [
+        "他们夫妻之间的感情很好。"
+      ]
+    },
+    {
+      "front": "感谢",
+      "front_phonetic": "gǎn xiè",
+      "back": "cảm ơn, biết ơn (v) - bày tỏ lòng tri ân",
+      "examples": [
+        "非常感谢您的帮助。"
+      ]
+    },
+    {
+      "front": "干",
+      "front_phonetic": "gàn",
+      "back": "làm, tiến hành (v) - thực hiện công việc",
+      "examples": [
+        "你周末打算干什么？"
+      ]
+    }
+  ]
+}

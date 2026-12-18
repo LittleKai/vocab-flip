@@ -1,0 +1,722 @@
+[
+  {
+    "front": "飲み物",
+    "front_phonetic": "のみもの",
+    "back": "Đồ uống",
+    "examples": [
+      "冷たい飲み物はいかがですか。(Bạn có muốn chút đồ uống lạnh không?)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "料理",
+    "front_phonetic": "りょうり",
+    "back": "Món ăn, nấu ăn",
+    "examples": [
+      "母の料理はとても美味しいです。(Món ăn của mẹ tôi rất ngon.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "野菜",
+    "front_phonetic": "やさい",
+    "back": "Rau",
+    "examples": [
+      "健康のために野菜をたくさん食べた方がいい。(Nên ăn nhiều rau vì sức khỏe.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "玉ねぎ",
+    "front_phonetic": "たまねぎ",
+    "back": "Hành lá",
+    "examples": [
+      "玉ねぎを切ると、涙が出ます。(Khi thái hành tây, nước mắt sẽ chảy ra.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "人参",
+    "front_phonetic": "にんじん",
+    "back": "Cà rốt",
+    "examples": [
+      "私は人参が嫌いです。(Tôi ghét cà rốt.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "茄子",
+    "front_phonetic": "なす",
+    "back": "Cà",
+    "examples": [
+      "茄子を焼いて食べましょう。(Hãy nướng cà tím rồi ăn nào.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "米",
+    "front_phonetic": "こめ",
+    "back": "Cơm, gạo",
+    "examples": [
+      "日本の米は美味しいです。(Gạo Nhật Bản rất ngon.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "朝食",
+    "front_phonetic": "ちょうしょく",
+    "back": "Ăn sáng",
+    "examples": [
+      "毎朝、7時に朝食を食べます。(Mỗi sáng, tôi ăn sáng lúc 7 giờ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "昼食",
+    "front_phonetic": "ちゅうしょく",
+    "back": "Ăn trưa",
+    "examples": [
+      "今日の昼食はラーメンにしました。(Bữa trưa hôm nay tôi đã chọn ramen.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "夕食",
+    "front_phonetic": "ゆうしょく",
+    "back": "Ăn tối",
+    "examples": [
+      "夕食の準備を手伝ってください。(Hãy giúp tôi chuẩn bị bữa tối.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "肉",
+    "front_phonetic": "にく",
+    "back": "Thịt",
+    "examples": [
+      "スーパーで肉を買いました。(Tôi đã mua thịt ở siêu thị.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "牛肉",
+    "front_phonetic": "ぎゅうにく",
+    "back": "Thịt bò",
+    "examples": [
+      "この牛肉はとても柔らかいです。(Thịt bò này rất mềm.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "豚肉",
+    "front_phonetic": "ぶたにく",
+    "back": "Thịt lợn",
+    "examples": [
+      "豚肉を炒めてください。(Hãy xào thịt lợn đi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "鶏肉",
+    "front_phonetic": "とりにく",
+    "back": "Thịt gà",
+    "examples": [
+      "鶏肉のスープを作りました。(Tôi đã nấu súp thịt gà.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "スープ",
+    "front_phonetic": "スープ",
+    "back": "Súp",
+    "examples": [
+      "熱いスープを飲んで温まりましょう。(Hãy uống súp nóng để ấm lên nào.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "サンドイッチ",
+    "front_phonetic": "サンドイッチ",
+    "back": "Bánh sandwich",
+    "examples": [
+      "公園でサンドイッチを食べました。(Tôi đã ăn bánh sandwich ở công viên.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "サラダ",
+    "front_phonetic": "サラダ",
+    "back": "Salad",
+    "examples": [
+      "ダイエット中なので、サラダだけ食べます。(Vì đang ăn kiêng nên tôi chỉ ăn salad.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "ケーキ",
+    "front_phonetic": "ケーキ",
+    "back": "Bánh ngọt",
+    "examples": [
+      "誕生日にケーキを焼きました。(Tôi đã nướng bánh kem vào ngày sinh nhật.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "お湯",
+    "front_phonetic": "おゆ",
+    "back": "Nước nóng",
+    "examples": [
+      "お湯を沸かしてください。(Hãy đun nước sôi đi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "和食",
+    "front_phonetic": "わしょく",
+    "back": "Món ăn Nhật",
+    "examples": [
+      "和食の中では寿司が一番好きです。(Trong các món ăn Nhật, tôi thích sushi nhất.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "洋食",
+    "front_phonetic": "ようしょく",
+    "back": "Món ăn kiểu Tây",
+    "examples": [
+      "今日のレストランは洋食です。(Nhà hàng hôm nay là nhà hàng món Tây.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "乗り物",
+    "front_phonetic": "のりもの",
+    "back": "Phương tiện đi lại",
+    "examples": [
+      "どんな乗り物で通勤していますか。(Bạn đi làm bằng phương tiện gì?)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "船",
+    "front_phonetic": "ふね",
+    "back": "Thuyền, tàu thủy",
+    "examples": [
+      "船で川を下りました。(Tôi đã đi thuyền xuôi dòng sông.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "救急車",
+    "front_phonetic": "きゅうきゅうしゃ",
+    "back": "Xe cấp cứu",
+    "examples": [
+      "すぐに救急車を呼んでください！(Hãy gọi xe cấp cứu ngay lập tức!)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "消防車",
+    "front_phonetic": "しょうぼうしゃ",
+    "back": "Xe cứu hỏa",
+    "examples": [
+      "消防車のサイレンが聞こえました。(Tôi đã nghe thấy tiếng còi xe cứu hỏa.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "新幹線",
+    "front_phonetic": "しんかんせん",
+    "back": "Shinkansen",
+    "examples": [
+      "新幹線で京都へ行きます。(Tôi sẽ đi Kyoto bằng Shinkansen.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "普通（電車）",
+    "front_phonetic": "ふつう（でんしゃ）",
+    "back": "Tàu thường",
+    "examples": [
+      "普通電車に乗ってゆっくり行きます。(Tôi sẽ lên tàu thường và đi từ từ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "急行（電車）",
+    "front_phonetic": "きゅうこう（でんしゃ）",
+    "back": "Tàu tốc hành",
+    "examples": [
+      "急行電車は次の駅に止まりません。(Tàu tốc hành sẽ không dừng ở ga tiếp theo.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "特急（電車）",
+    "front_phonetic": "とっきゅう（でんしゃ）",
+    "back": "Tàu tốc hành đặc biệt",
+    "examples": [
+      "特急に乗ると、早く着きます。(Nếu đi tàu tốc hành đặc biệt, sẽ đến nơi nhanh hơn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "地下鉄",
+    "front_phonetic": "ちかてつ",
+    "back": "Tàu điện ngầm",
+    "examples": [
+      "地下鉄の駅はどこですか。(Ga tàu điện ngầm ở đâu?)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "信号",
+    "front_phonetic": "しんごう",
+    "back": "Đèn tín hiệu",
+    "examples": [
+      "信号が赤になりました。(Đèn giao thông đã chuyển sang màu đỏ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "道路",
+    "front_phonetic": "どうろ",
+    "back": "Đường xá",
+    "examples": [
+      "この道路は狭いです。(Con đường này hẹp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "交通",
+    "front_phonetic": "こうつう",
+    "back": "Giao thông",
+    "examples": [
+      "この町は交通が便利です。(Thành phố này giao thông rất thuận tiện.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "交通渋滞",
+    "front_phonetic": "こうつうじゅうたい",
+    "back": "Tắc đường",
+    "examples": [
+      "交通渋滞で遅刻しました。(Tôi đã đến muộn do tắc đường.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "工事中",
+    "front_phonetic": "こうじちゅう",
+    "back": "Đang thi công",
+    "examples": [
+      "あのビルは現在工事中です。(Tòa nhà đó hiện đang được thi công.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "服",
+    "front_phonetic": "ふく",
+    "back": "Quần áo",
+    "examples": [
+      "新しい服を買いたいです。(Tôi muốn mua quần áo mới.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "洋服",
+    "front_phonetic": "ようふく",
+    "back": "Quần áo kiểu tây",
+    "examples": [
+      "彼女はいつも綺麗な洋服を着ています。(Cô ấy lúc nào cũng mặc âu phục đẹp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "和服",
+    "front_phonetic": "わふく",
+    "back": "Quần áo kiểu Nhật",
+    "examples": [
+      "お正月には和服を着ます。(Vào dịp Tết, tôi mặc trang phục truyền thống Nhật Bản.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "コート",
+    "front_phonetic": "コート",
+    "back": "Áo khoác",
+    "examples": [
+      "寒いのでコートを着てください。(Trời lạnh nên hãy mặc áo khoác vào.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "スカート",
+    "front_phonetic": "スカート",
+    "back": "Váy ngắn",
+    "examples": [
+      "そのスカート、とても似合っていますよ。(Chiếc váy đó rất hợp với bạn đấy.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "セーター",
+    "front_phonetic": "セーター",
+    "back": "Áo len",
+    "examples": [
+      "暖かいセーターをもらいました。(Tôi đã nhận được một chiếc áo len ấm áp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "マフラー",
+    "front_phonetic": "マフラー",
+    "back": "Khăn quàng cổ",
+    "examples": [
+      "外は寒いから、マフラーをしたほうがいいよ。(Ngoài trời lạnh nên quàng khăn vào thì hơn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "帽子",
+    "front_phonetic": "ぼうし",
+    "back": "Mũ",
+    "examples": [
+      "風で帽子が飛びました。(Mũ bị gió thổi bay mất.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "スーツ",
+    "front_phonetic": "スーツ",
+    "back": "Áo vest",
+    "examples": [
+      "明日は面接があるので、スーツを着ます。(Ngày mai có buổi phỏng vấn nên tôi sẽ mặc vest.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "ドレス",
+    "front_phonetic": "ドレス",
+    "back": "Váy",
+    "examples": [
+      "パーティーのためにドレスを買いました。(Tôi đã mua một chiếc váy cho bữa tiệc.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "指輪",
+    "front_phonetic": "ゆびわ",
+    "back": "Nhẫn",
+    "examples": [
+      "結婚指輪をなくしてしまいました。(Tôi đã lỡ làm mất nhẫn cưới.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "手袋",
+    "front_phonetic": "てぶくろ",
+    "back": "Gang tay",
+    "examples": [
+      "雪で遊ぶときは手袋が必要です。(Khi chơi đùa với tuyết, găng tay là cần thiết.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "上着",
+    "front_phonetic": "うわぎ",
+    "back": "Áo khoác",
+    "examples": [
+      "ここで上着を脱いでもいいですか。(Tôi cởi áo khoác ở đây được không?)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "下着",
+    "front_phonetic": "したぎ",
+    "back": "Quần áo lót",
+    "examples": [
+      "下着は毎日着替えます。(Tôi thay đồ lót mỗi ngày.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "ネクタイ",
+    "front_phonetic": "ネクタイ",
+    "back": "Cà vạt",
+    "examples": [
+      "父に青いネクタイをプレゼントしました。(Tôi đã tặng bố một chiếc cà vạt màu xanh.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "ズボン",
+    "front_phonetic": "ズボン",
+    "back": "Quần",
+    "examples": [
+      "このズボンは少し長すぎます。(Chiếc quần này hơi dài quá.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "ブーツ",
+    "front_phonetic": "ブーツ",
+    "back": "Ủng, giày đi mưa",
+    "examples": [
+      "冬はブーツをよく履きます。(Vào mùa đông, tôi thường đi ủng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "スニーカー",
+    "front_phonetic": "スニーカー",
+    "back": "Giày thể thao",
+    "examples": [
+      "新しいスニーカーで走りに行きます。(Tôi sẽ chạy bộ với đôi giày thể thao mới.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "ハイヒール",
+    "front_phonetic": "ハイヒール",
+    "back": "Giày cao gót",
+    "examples": [
+      "ハイヒールで長時間歩くのは疲れます。(Đi bộ lâu bằng giày cao gót rất mệt.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "サンダル",
+    "front_phonetic": "サンダル",
+    "back": "Sandal",
+    "examples": [
+      "夏はサンダルが涼しくていいですね。(Mùa hè đi sandal rất mát và thoải mái.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "靴下",
+    "front_phonetic": "くつした",
+    "back": "Tất",
+    "examples": [
+      "靴下に穴が空いていますよ。(Tất của bạn bị thủng lỗ kìa.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "ポケット",
+    "front_phonetic": "ポケット",
+    "back": "Túi áo, túi quần",
+    "examples": [
+      "ポケットに鍵を入れました。(Tôi đã cất chìa khóa vào trong túi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "アクセサリー",
+    "front_phonetic": "アクセサリー",
+    "back": "Trang sức, phụ kiện",
+    "examples": [
+      "彼女は可愛いアクセサリーをつけています。(Cô ấy đang đeo phụ kiện rất dễ thương.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "眼鏡",
+    "front_phonetic": "めがね",
+    "back": "Kính",
+    "examples": [
+      "本を読むときは眼鏡をかけます。(Khi đọc sách, tôi đeo kính.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "北",
+    "front_phonetic": "きた",
+    "back": "Phía Bắc",
+    "examples": [
+      "日本は北にあります。(Nhật Bản nằm ở phía bắc.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  }
+]

@@ -1,0 +1,482 @@
+[
+  {
+    "front": "小",
+    "front_phonetic": "ショウ / ちい(さい)、 こ-、 お-、 さ-",
+    "back": "nhỏ, ít",
+    "examples": [
+      "小さい犬がいます。(Có một con chó nhỏ.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "七",
+    "front_phonetic": "シチ / なな(つ)、 なの",
+    "back": "bảy, 7",
+    "examples": [
+      "りんごを七つ買いました。(Tôi đã mua bảy quả táo.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "山",
+    "front_phonetic": "サン、 セン / やま",
+    "back": "núi",
+    "examples": [
+      "あの山は高いです。(Ngọn núi kia cao.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "話",
+    "front_phonetic": "ワ / はな(す)、 はなし",
+    "back": "chuyện, nói chuyện",
+    "examples": [
+      "友達と電話で話します。(Tôi nói chuyện với bạn qua điện thoại.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "女",
+    "front_phonetic": "ジョ / おんな、 め",
+    "back": "phụ nữ, con gái",
+    "examples": [
+      "あそこに女の子がいます。(Ở kia có một bé gái.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "北",
+    "front_phonetic": "ホク / きた",
+    "back": "phía bắc, phương bắc",
+    "examples": [
+      "私の家は町の北にあります。(Nhà tôi ở phía bắc của thị trấn.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "午",
+    "front_phonetic": "ゴ / うま",
+    "back": "trưa, chiều",
+    "examples": [
+      "午前九時に学校へ行きます。(Tôi đi học vào 9 giờ sáng.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "百",
+    "front_phonetic": "ヒャク、 ビャク / もも",
+    "back": "trăm, 100",
+    "examples": [
+      "この本は三百円です。(Cuốn sách này giá 300 yên.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "書",
+    "front_phonetic": "ショ / か(く)",
+    "back": "viết, thư tín",
+    "examples": [
+      "手紙を書きます。(Tôi viết thư.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "先",
+    "front_phonetic": "セン / さき、 ま(ず)",
+    "back": "trước",
+    "examples": [
+      "先生、おはようございます。(Chào buổi sáng, thưa thầy.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "名",
+    "front_phonetic": "メイ、 ミョウ / な",
+    "back": "tên",
+    "examples": [
+      "お名前は何ですか。(Tên của bạn là gì?)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "川",
+    "front_phonetic": "セン / かわ",
+    "back": "sông",
+    "examples": [
+      "この川はきれいです。(Con sông này sạch đẹp.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "千",
+    "front_phonetic": "セン / ち",
+    "back": "nghìn, 1000",
+    "examples": [
+      "かばんは三千円です。(Chiếc cặp giá 3.000 yên.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "聞",
+    "front_phonetic": "ブン、 モン / き(く)",
+    "back": "nghe, hỏi, báo",
+    "examples": [
+      "音楽を聞きます。(Tôi nghe nhạc.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "水",
+    "front_phonetic": "スイ / みず",
+    "back": "nước",
+    "examples": [
+      "水を飲みます。(Tôi uống nước.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "半",
+    "front_phonetic": "ハン / なか(ば)",
+    "back": "một nửa, giữa",
+    "examples": [
+      "今は八時半です。(Bây giờ là 8 rưỡi.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "男",
+    "front_phonetic": "ダン、 ナン / おとこ、 お",
+    "back": "đàn ông, con trai",
+    "examples": [
+      "あの男の人は誰ですか。(Người đàn ông kia là ai?)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "西",
+    "front_phonetic": "セイ、 サイ / にし",
+    "back": "phía tây, phương tây",
+    "examples": [
+      "太陽は西に沈みます。(Mặt trời lặn ở hướng tây.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "電",
+    "front_phonetic": "デン / ",
+    "back": "điện",
+    "examples": [
+      "電車で会社へ行きます。(Tôi đi làm bằng tàu điện.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "語",
+    "front_phonetic": "ゴ / かた(る)",
+    "back": "ngôn ngữ, lời nói",
+    "examples": [
+      "日本語を勉強します。(Tôi học tiếng Nhật.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "土",
+    "front_phonetic": "ド、 ト / つち",
+    "back": "đất",
+    "examples": [
+      "土曜日に休みます。(Tôi nghỉ vào thứ bảy.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "木",
+    "front_phonetic": "ボク、 モク / き、 こ-",
+    "back": "cây, rừng",
+    "examples": [
+      "公園に大きな木があります。(Trong công viên có một cái cây lớn.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "食",
+    "front_phonetic": "ショク、 ジキ / く(う)、 た(べる)、 は(む)",
+    "back": "ăn, ẩm thực",
+    "examples": [
+      "朝ごはんを食べます。(Tôi ăn sáng.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "車",
+    "front_phonetic": "シャ / くるま",
+    "back": "ô tô, xe hơi",
+    "examples": [
+      "新しい車を買いました。(Tôi đã mua một chiếc ô tô mới.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "南",
+    "front_phonetic": "ナン、 ナ / みなみ",
+    "back": "phía nam",
+    "examples": [
+      "私の部屋は南にあります。(Phòng của tôi ở phía nam.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "何",
+    "front_phonetic": "カ / なに、 なん",
+    "back": "nào, cái gì",
+    "examples": [
+      "これは何ですか。(Đây là cái gì?)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "万",
+    "front_phonetic": "マン、 バン / ",
+    "back": "vạn, mười nghìn",
+    "examples": [
+      "このパソコンは十万円です。(Máy tính này giá 100.000 yên.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "校",
+    "front_phonetic": "コウ / ",
+    "back": "trường học",
+    "examples": [
+      "学校は八時に始まります。(Trường học bắt đầu lúc 8 giờ.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "毎",
+    "front_phonetic": "マイ / ごと(に)",
+    "back": "mỗi, hàng",
+    "examples": [
+      "毎日、新聞を読みます。(Tôi đọc báo mỗi ngày.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "白",
+    "front_phonetic": "ハク、 ビャク / しろ(い)",
+    "back": "bạch",
+    "examples": [
+      "白いシャツを買いました。(Tôi đã mua một chiếc áo sơ mi trắng.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "天",
+    "front_phonetic": "テン / あまつ",
+    "back": "trời, bầu trời",
+    "examples": [
+      "今日は天気がいいです。(Hôm nay thời tiết đẹp.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "母",
+    "front_phonetic": "ボ / はは、 かあ",
+    "back": "mẹ, má, mẫu thân",
+    "examples": [
+      "母は料理が上手です。(Mẹ tôi nấu ăn giỏi.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "火",
+    "front_phonetic": "カ / ひ、 -び、 ほ-",
+    "back": "lửa",
+    "examples": [
+      "火曜日にテストがあります。(Có bài kiểm tra vào thứ ba.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "右",
+    "front_phonetic": "ウ、 ユウ / みぎ",
+    "back": "bên phải",
+    "examples": [
+      "右へ曲がってください。(Hãy rẽ phải.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "読",
+    "front_phonetic": "ドク、 トク、 トウ / よ(む)",
+    "back": "đọc",
+    "examples": [
+      "本を読みます。(Tôi đọc sách.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "友",
+    "front_phonetic": "ユウ / とも",
+    "back": "bạn bè",
+    "examples": [
+      "友達と一緒に帰ります。(Tôi về cùng với bạn.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "左",
+    "front_phonetic": "サ、 シャ / ひだり",
+    "back": "bên trái, phía bên trái",
+    "examples": [
+      "左を見てください。(Hãy nhìn sang bên trái.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "休",
+    "front_phonetic": "キュウ / やす(む)",
+    "back": "nghỉ ngơi, ngày nghỉ",
+    "examples": [
+      "日曜日、家で休みます。(Tôi nghỉ ở nhà vào chủ nhật.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "父",
+    "front_phonetic": "フ / ちち、 とう",
+    "back": "bố, cha, phụ thân",
+    "examples": [
+      "父は会社員です。(Bố tôi là nhân viên công ty.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "雨",
+    "front_phonetic": "ウ / あめ、 あま",
+    "back": "mưa",
+    "examples": [
+      "今日は雨が降っています。(Hôm nay trời đang mưa.)"
+    ],
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  }
+]

@@ -1,0 +1,362 @@
+[
+  {
+    "front": "お姉さん",
+    "front_phonetic": "おねえさん",
+    "back": "Chị gái ( người khác)",
+    "tag": "noun"
+  },
+  {
+    "front": "弟",
+    "front_phonetic": "おとうと",
+    "back": "Em trai ( mình)",
+    "tag": "noun"
+  },
+  {
+    "front": "妹",
+    "front_phonetic": "いもうと",
+    "back": "Em gái( mình)",
+    "tag": "noun"
+  },
+  {
+    "front": "親",
+    "front_phonetic": "おや",
+    "back": "Bố mẹ",
+    "tag": "noun"
+  },
+  {
+    "front": "両親",
+    "front_phonetic": "りょうしん",
+    "back": "Bố mẹ",
+    "tag": "noun"
+  },
+  {
+    "front": "母親",
+    "front_phonetic": "ははおや",
+    "back": "Mẹ",
+    "tag": "noun"
+  },
+  {
+    "front": "父親",
+    "front_phonetic": "ちちおや",
+    "back": "Bố",
+    "tag": "noun"
+  },
+  {
+    "front": "夫",
+    "front_phonetic": "おっと",
+    "back": "Chồng mình",
+    "tag": "noun"
+  },
+  {
+    "front": "ご主人",
+    "front_phonetic": "ごしゅじん",
+    "back": "Chồng người khác",
+    "tag": "noun"
+  },
+  {
+    "front": "妻",
+    "front_phonetic": "つま",
+    "back": "Vợ( mình)",
+    "tag": "noun"
+  },
+  {
+    "front": "奥さん",
+    "front_phonetic": "おくさん",
+    "back": "Vợ ( người khác)",
+    "tag": "noun"
+  },
+  {
+    "front": "息子",
+    "front_phonetic": "むすこ",
+    "back": "Con trai",
+    "tag": "noun"
+  },
+  {
+    "front": "娘",
+    "front_phonetic": "むすめ",
+    "back": "Con gái",
+    "tag": "noun"
+  },
+  {
+    "front": "伯父",
+    "front_phonetic": "おじ",
+    "back": "Chú, cậu…",
+    "tag": "noun"
+  },
+  {
+    "front": "伯母",
+    "front_phonetic": "おば",
+    "back": "Cô, dì…",
+    "tag": "noun"
+  },
+  {
+    "front": "孫",
+    "front_phonetic": "まご",
+    "back": "Cháu",
+    "tag": "noun"
+  },
+  {
+    "front": "先輩",
+    "front_phonetic": "せんぱい",
+    "back": "Tiền bối, người đi trước",
+    "tag": "noun"
+  },
+  {
+    "front": "後輩",
+    "front_phonetic": "こうはい",
+    "back": "Hậu bối",
+    "tag": "noun"
+  },
+  {
+    "front": "男性",
+    "front_phonetic": "だんせい",
+    "back": "Nam giới",
+    "tag": "noun"
+  },
+  {
+    "front": "女性",
+    "front_phonetic": "じょせい",
+    "back": "Nữ giới",
+    "tag": "noun"
+  },
+  {
+    "front": "国民",
+    "front_phonetic": "こくみん",
+    "back": "Công dân, nhân dân, người dân",
+    "tag": "noun"
+  },
+  {
+    "front": "市民",
+    "front_phonetic": "しみん",
+    "back": "Người dân",
+    "tag": "noun"
+  },
+  {
+    "front": "体",
+    "front_phonetic": "からだ",
+    "back": "Cơ thể",
+    "tag": "noun"
+  },
+  {
+    "front": "頭",
+    "front_phonetic": "あたま",
+    "back": "Đầu",
+    "tag": "noun"
+  },
+  {
+    "front": "顔",
+    "front_phonetic": "かお",
+    "back": "Mặt",
+    "tag": "noun"
+  },
+  {
+    "front": "髪",
+    "front_phonetic": "かみ",
+    "back": "Tóc",
+    "tag": "noun"
+  },
+  {
+    "front": "Râu",
+    "front_phonetic": "ひげ",
+    "back": "はな",
+    "tag": "noun"
+  },
+  {
+    "front": "Mũi",
+    "front_phonetic": "鼻",
+    "back": "くび",
+    "tag": "noun"
+  },
+  {
+    "front": "Cổ",
+    "front_phonetic": "首",
+    "back": "のど",
+    "tag": "noun"
+  },
+  {
+    "front": "Họng",
+    "front_phonetic": "喉",
+    "back": "うで",
+    "tag": "noun"
+  },
+  {
+    "front": "Cánh tay, tay nghề",
+    "front_phonetic": "腕",
+    "back": "ゆび",
+    "tag": "noun"
+  },
+  {
+    "front": "Ngón tay",
+    "front_phonetic": "指",
+    "back": "むね",
+    "tag": "noun"
+  },
+  {
+    "front": "Lồng ngực",
+    "front_phonetic": "胸",
+    "back": "おなか",
+    "tag": "noun"
+  },
+  {
+    "front": "Bụng",
+    "front_phonetic": "お腹",
+    "back": "こし",
+    "tag": "noun"
+  },
+  {
+    "front": "Lưng, thắt eo",
+    "front_phonetic": "腰",
+    "back": "おしり",
+    "tag": "noun"
+  },
+  {
+    "front": "Mông",
+    "front_phonetic": "お尻",
+    "back": "せなか",
+    "tag": "noun"
+  },
+  {
+    "front": "Lưng",
+    "front_phonetic": "背中",
+    "back": "ほね",
+    "tag": "noun"
+  },
+  {
+    "front": "Xương",
+    "front_phonetic": "骨",
+    "back": "しごと",
+    "tag": "noun"
+  },
+  {
+    "front": "Công việc",
+    "front_phonetic": "仕事",
+    "back": "しゃちょう",
+    "tag": "noun"
+  },
+  {
+    "front": "Giám đốc",
+    "front_phonetic": "社長",
+    "back": "ぶちょう",
+    "tag": "noun"
+  },
+  {
+    "front": "Trưởng phòng",
+    "front_phonetic": "部長",
+    "back": "かちょう",
+    "tag": "noun"
+  },
+  {
+    "front": "Tổ trường",
+    "front_phonetic": "課長",
+    "back": "どうりょう",
+    "tag": "noun"
+  },
+  {
+    "front": "Đồng nghiệp",
+    "front_phonetic": "同僚",
+    "back": "はいしゃ",
+    "tag": "noun"
+  },
+  {
+    "front": "Nha sĩ",
+    "front_phonetic": "歯医者",
+    "back": "けいさつ",
+    "tag": "noun"
+  },
+  {
+    "front": "Cảnh sát",
+    "front_phonetic": "警察",
+    "back": "てんいん",
+    "tag": "noun"
+  },
+  {
+    "front": "Nhân viên quán",
+    "front_phonetic": "店員",
+    "back": "えきいん",
+    "tag": "noun"
+  },
+  {
+    "front": "Nhân viên nhà ga",
+    "front_phonetic": "駅員",
+    "back": "かいしゃいん",
+    "tag": "noun"
+  },
+  {
+    "front": "Nhân viên công ty",
+    "front_phonetic": "会社員",
+    "back": "ぎんこういん",
+    "tag": "noun"
+  },
+  {
+    "front": "Nhân viên ngân hàng",
+    "front_phonetic": "銀行員",
+    "back": "うんてんしゅ",
+    "tag": "noun"
+  },
+  {
+    "front": "Người lái xe",
+    "front_phonetic": "運転手",
+    "back": "かしゅ",
+    "tag": "noun"
+  },
+  {
+    "front": "Ca sĩ",
+    "front_phonetic": "歌手",
+    "back": "アルバイト",
+    "tag": "noun"
+  },
+  {
+    "front": "Việc làm thêm",
+    "front_phonetic": "–",
+    "back": "めんせつ",
+    "tag": "noun"
+  },
+  {
+    "front": "Phỏng vấn",
+    "front_phonetic": "面接",
+    "back": "りれきしょ",
+    "tag": "noun"
+  },
+  {
+    "front": "Sơ yếu lí lịch",
+    "front_phonetic": "履歴書",
+    "back": "しょるい",
+    "tag": "noun"
+  },
+  {
+    "front": "Giấy tờ, tài liệu",
+    "front_phonetic": "書類",
+    "back": "きゅうりょう",
+    "tag": "noun"
+  },
+  {
+    "front": "Lương",
+    "front_phonetic": "給料",
+    "back": "しゅっちょう",
+    "tag": "noun"
+  },
+  {
+    "front": "Công tác",
+    "front_phonetic": "出張",
+    "back": "かいぎ",
+    "tag": "noun"
+  },
+  {
+    "front": "Cuộc họp",
+    "front_phonetic": "会議",
+    "back": "ぼうえき",
+    "tag": "noun"
+  },
+  {
+    "front": "Mậu dịch ( thương mại)",
+    "front_phonetic": "貿易",
+    "back": "たべもの",
+    "tag": "noun"
+  },
+  {
+    "front": "Đồ ăn",
+    "front_phonetic": "食べ物",
+    "back": "のみもの",
+    "tag": "noun"
+  }
+]

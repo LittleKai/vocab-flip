@@ -1,0 +1,722 @@
+[
+  {
+    "front": "信じる",
+    "front_phonetic": "しんじる",
+    "back": "Tin tưởng",
+    "examples": [
+      "私は彼の話を信じる。(Tôi tin câu chuyện của anh ấy.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "捨てる",
+    "front_phonetic": "すてる",
+    "back": "Vứt, bỏ",
+    "examples": [
+      "ここにゴミを捨てないでください。(Xin đừng vứt rác ở đây.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "育てる",
+    "front_phonetic": "そだてる",
+    "back": "Nuôi trồng",
+    "examples": [
+      "花を育てるのが好きです。(Tôi thích trồng hoa.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "倒れる",
+    "front_phonetic": "たおれる",
+    "back": "Đổ",
+    "examples": [
+      "台風で木が倒れた。(Cây bị đổ do bão.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "助ける",
+    "front_phonetic": "たすける",
+    "back": "Giúp đỡ",
+    "examples": [
+      "困っている人を助ける。(Giúp đỡ người đang gặp khó khăn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "建てる",
+    "front_phonetic": "たてる",
+    "back": "Xây dựng",
+    "examples": [
+      "将来、自分の家を建てたいです。(Tương lai tôi muốn xây nhà của riêng mình.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "足りる",
+    "front_phonetic": "たりる",
+    "back": "Đủ",
+    "examples": [
+      "時間が足りなくて、全部できませんでした。(Vì không đủ thời gian nên tôi không thể làm hết.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "捕まえる",
+    "front_phonetic": "つかまえる",
+    "back": "Nắm chặt, giữ chặt",
+    "examples": [
+      "警察が泥棒を捕まえた。(Cảnh sát đã bắt được kẻ trộm.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "伝える",
+    "front_phonetic": "つたえる",
+    "back": "Truyền đạt",
+    "examples": [
+      "先生に伝えてください。(Xin hãy truyền đạt lại cho giáo viên.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "続ける",
+    "front_phonetic": "つづける",
+    "back": "Tiếp tục",
+    "examples": [
+      "日本語の勉強を続けます。(Tôi sẽ tiếp tục học tiếng Nhật.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "務める",
+    "front_phonetic": "つとめる",
+    "back": "Làm việc",
+    "examples": [
+      "会社で務めています。(Tôi đang làm việc ở công ty.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "届ける",
+    "front_phonetic": "とどける",
+    "back": "Chuyển đến",
+    "examples": [
+      "荷物を家まで届けます。(Tôi sẽ chuyển hành lý đến tận nhà.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "慣れる",
+    "front_phonetic": "なれる",
+    "back": "Quen với",
+    "examples": [
+      "日本の生活に慣れましたか。(Bạn đã quen với cuộc sống ở Nhật chưa?)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "逃げる",
+    "front_phonetic": "にげる",
+    "back": "Chạy trốn",
+    "examples": [
+      "泥棒が逃げた。(Kẻ trộm đã chạy thoát.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "似る",
+    "front_phonetic": "にる",
+    "back": "Giống",
+    "examples": [
+      "お母さんに顔がよく似ている。(Khuôn mặt rất giống mẹ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "乗り換える",
+    "front_phonetic": "のりかえる",
+    "back": "Chuyển đổi tàu",
+    "examples": [
+      "東京駅で新幹線に乗り換えます。(Chuyển sang tàu shinkansen ở ga Tokyo.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "晴れる",
+    "front_phonetic": "はれる",
+    "back": "Có nắng, thời tiết đẹp",
+    "examples": [
+      "明日は晴れるでしょう。(Ngày mai chắc trời sẽ nắng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "褒める",
+    "front_phonetic": "ほめる",
+    "back": "Khen",
+    "examples": [
+      "先生に褒められました。(Tôi được giáo viên khen.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "負ける",
+    "front_phonetic": "まける",
+    "back": "Thua",
+    "examples": [
+      "試合に負けてしまった。(Tôi đã thua trận đấu mất rồi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "間違える",
+    "front_phonetic": "まちがえる",
+    "back": "Nhầm lẫn",
+    "examples": [
+      "電話番号を間違えました。(Tôi đã nhầm số điện thoại.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "見える",
+    "front_phonetic": "みえる",
+    "back": "Có thể nhìn",
+    "examples": [
+      "ここから富士山が見えます。(Từ đây có thể nhìn thấy núi Phú Sĩ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "見せる",
+    "front_phonetic": "みせる",
+    "back": "Cho xem",
+    "examples": [
+      "パスポートを見せてください。(Hãy cho tôi xem hộ chiếu.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "見つける",
+    "front_phonetic": "みつける",
+    "back": "Tìm kiếm, tìm thấy",
+    "examples": [
+      "新しい仕事を見つけた。(Tôi đã tìm được công việc mới.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "もてる",
+    "front_phonetic": "",
+    "back": "Thu hút, có duyên đào hoa",
+    "examples": [
+      "彼は女の子にとてももてる。(Anh ấy rất đào hoa với các cô gái.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "痩せる",
+    "front_phonetic": "やせる",
+    "back": "Gầy đi",
+    "examples": [
+      "病気で少し痩せた。(Tôi đã gầy đi một chút vì bị ốm.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "汚れる",
+    "front_phonetic": "よごれる",
+    "back": "Bị bẩn",
+    "examples": [
+      "服が汚れてしまった。(Quần áo đã bị bẩn mất rồi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "掛ける",
+    "front_phonetic": "（かぎを）かける",
+    "back": "Khóa",
+    "examples": [
+      "ドアに鍵を掛ける。(Khóa cửa lại.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "心配する",
+    "front_phonetic": "しんぱいする",
+    "back": "Lo lắng",
+    "examples": [
+      "親を心配させないで。(Đừng làm cho bố mẹ lo lắng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "安心する",
+    "front_phonetic": "あんしんする",
+    "back": "Yên tâm",
+    "examples": [
+      "テストが終わって安心した。(Kỳ thi kết thúc nên tôi đã yên tâm.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "驚く",
+    "front_phonetic": "びっくりする おどろく",
+    "back": "Giật mình, ngạc nhiên",
+    "examples": [
+      "ニュースを聞いて驚いた。(Nghe tin tức xong tôi đã ngạc nhiên.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "がっかりする",
+    "front_phonetic": "",
+    "back": "Thất vọng",
+    "examples": [
+      "試合に負けてがっかりした。(Tôi đã thất vọng vì thua trận đấu.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "質問する",
+    "front_phonetic": "しつもんする",
+    "back": "Câu hỏi",
+    "examples": [
+      "先生に質問します。(Tôi sẽ đặt câu hỏi cho giáo viên.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "予約する",
+    "front_phonetic": "よやくする",
+    "back": "Đặt chỗ, đặt trước",
+    "examples": [
+      "ホテルの部屋を予約する。(Tôi đặt trước phòng khách sạn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "メモする",
+    "front_phonetic": "",
+    "back": "Ghi chép",
+    "examples": [
+      "大切なことをメモする。(Ghi chép lại những điều quan trọng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "案内する",
+    "front_phonetic": "あんないする",
+    "back": "Hướng dẫn",
+    "examples": [
+      "町を案内しますよ。(Tôi sẽ hướng dẫn quanh thành phố nhé.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "遠慮する",
+    "front_phonetic": "えんりょする",
+    "back": "Ngại ngần, làm khách",
+    "examples": [
+      "遠慮しないでたくさん食べてください。(Đừng ngại, hãy ăn nhiều vào nhé.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "尊敬する",
+    "front_phonetic": "そんけいする",
+    "back": "Tôn kính, nể",
+    "examples": [
+      "先生を尊敬しています。(Tôi rất tôn kính giáo viên.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "挨拶する",
+    "front_phonetic": "あいさつする",
+    "back": "Chào hỏi",
+    "examples": [
+      "近所の人に挨拶する。(Chào hỏi người hàng xóm.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "出席する",
+    "front_phonetic": "しゅっせきする",
+    "back": "Tham gia, tham dự",
+    "examples": [
+      "明日の会議に出席します。(Ngày mai tôi sẽ tham dự cuộc họp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "相談する",
+    "front_phonetic": "そうだんする",
+    "back": "Trao đổi, bàn bạc",
+    "examples": [
+      "友達に相談します。(Tôi sẽ bàn bạc với bạn bè.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "生産する",
+    "front_phonetic": "せいさんする",
+    "back": "Sinh sản",
+    "examples": [
+      "この工場では車を生産しています。(Nhà máy này đang sản xuất ô tô.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "輸入する",
+    "front_phonetic": "ゆにゅうする",
+    "back": "Nhập khẩu",
+    "examples": [
+      "日本は米を輸入しています。(Nhật Bản đang nhập khẩu gạo.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "輸出する",
+    "front_phonetic": "ゆしゅつする",
+    "back": "Xuất khẩu",
+    "examples": [
+      "日本の車は世界へ輸出されている。(Ô tô Nhật Bản được xuất khẩu ra thế giới.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "計画する",
+    "front_phonetic": "けいかくする",
+    "back": "Kế hoạch",
+    "examples": [
+      "旅行を計画する。(Lên kế hoạch đi du lịch.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "運転する",
+    "front_phonetic": "うんてんする",
+    "back": "Lái xe",
+    "examples": [
+      "車を運転することができます。(Tôi có thể lái ô tô.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "用意する/準備する/支度する",
+    "front_phonetic": "よういする/じゅんびする/したくする",
+    "back": "Chuẩn bị",
+    "examples": [
+      "パーティーの準備をする。(Chuẩn bị cho bữa tiệc.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "競争する",
+    "front_phonetic": "きょうそうする",
+    "back": "Đấu tranh",
+    "examples": [
+      "友達と競争する。(Cạnh tranh với bạn bè.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "入院する",
+    "front_phonetic": "にゅういんする",
+    "back": "Nhập viện",
+    "examples": [
+      "病気で入院しました。(Tôi đã nhập viện vì bị ốm.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "退院する",
+    "front_phonetic": "たいいんする",
+    "back": "Xuất viện",
+    "examples": [
+      "明日、退院します。(Ngày mai tôi sẽ xuất viện.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "説明する",
+    "front_phonetic": "せつめいする",
+    "back": "Thuyết minh, giải thích",
+    "examples": [
+      "使い方の説明をします。(Tôi sẽ giải thích cách sử dụng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "入学する",
+    "front_phonetic": "にゅうがくする",
+    "back": "Nhập học",
+    "examples": [
+      "大学に入学する。(Nhập học đại học.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "卒業する",
+    "front_phonetic": "そつぎょうする",
+    "back": "Tốt nghiệp",
+    "examples": [
+      "来年、大学を卒業します。(Năm sau tôi sẽ tốt nghiệp đại học.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "確認する",
+    "front_phonetic": "かくにんする",
+    "back": "Xác nhận",
+    "examples": [
+      "メールを確認してください。(Xin hãy xác nhận email.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "連絡する",
+    "front_phonetic": "れんらくする",
+    "back": "Liên lạc",
+    "examples": [
+      "後で連絡します。(Tôi sẽ liên lạc sau.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "研究する",
+    "front_phonetic": "けんきゅうする",
+    "back": "Nghiên cứu",
+    "examples": [
+      "大学で歴史を研究しています。(Tôi đang nghiên cứu lịch sử ở đại học.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "注文する",
+    "front_phonetic": "ちゅうもんする",
+    "back": "Đặt, gọi món",
+    "examples": [
+      "レストランで料理を注文する。(Gọi món ở nhà hàng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "洗濯する",
+    "front_phonetic": "せんたくする",
+    "back": "Giặt",
+    "examples": [
+      "毎日、服を洗濯します。(Tôi giặt quần áo mỗi ngày.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "合格する",
+    "front_phonetic": "ごうかくする",
+    "back": "Đỗ, đậu ( kỳ thi)",
+    "examples": [
+      "N4の試験に合格した。(Tôi đã đỗ kỳ thi N4.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "感動する",
+    "front_phonetic": "かんどうする",
+    "back": "Cảm động",
+    "examples": [
+      "映画を見て感動しました。(Tôi đã cảm động khi xem bộ phim.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "離婚する",
+    "front_phonetic": "りこんする",
+    "back": "Ly hôn",
+    "examples": [
+      "両親が離婚した。(Bố mẹ tôi đã ly hôn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  }
+]

@@ -103,7 +103,7 @@ class GuestAuth extends ChangeNotifier implements AuthProvider {
 
 class IdleSync extends SyncProvider {
   @override
-  Future<void> checkForUpdates() async {}
+  Future<void> checkForUpdates({bool drainQueue = true}) async {}
 }
 
 Future<void> pumpScreen(WidgetTester tester, Widget screen, CardStore cards,

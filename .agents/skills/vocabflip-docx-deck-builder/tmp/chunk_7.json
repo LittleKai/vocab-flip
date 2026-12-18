@@ -1,0 +1,242 @@
+[
+  {
+    "front": "Đắng",
+    "front_phonetic": "苦い",
+    "back": "かわいい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Dễ thương",
+    "front_phonetic": "可愛い",
+    "back": "IV. Tính từ đuôi な",
+    "tag": "adj-i"
+  },
+  {
+    "front": "静かな",
+    "front_phonetic": "しずかな",
+    "back": "Yên tĩnh",
+    "tag": "adj-i"
+  },
+  {
+    "front": "賑やかな",
+    "front_phonetic": "にぎやかな",
+    "back": "Náo nhiệt",
+    "tag": "adj-i"
+  },
+  {
+    "front": "安全な",
+    "front_phonetic": "あんぜんな",
+    "back": "An toàn",
+    "tag": "adj-i"
+  },
+  {
+    "front": "危険な",
+    "front_phonetic": "きけんな",
+    "back": "Nguy hiểm",
+    "tag": "adj-i"
+  },
+  {
+    "front": "真面目な",
+    "front_phonetic": "まじめな",
+    "back": "Nghiêm túc, chăm chỉ",
+    "tag": "adj-i"
+  },
+  {
+    "front": "必要な",
+    "front_phonetic": "ひつような",
+    "back": "Cần thiết",
+    "tag": "adj-i"
+  },
+  {
+    "front": "嫌な",
+    "front_phonetic": "いやな",
+    "back": "Không thích, khó chịu",
+    "tag": "adj-i"
+  },
+  {
+    "front": "残念な",
+    "front_phonetic": "ざんねんな",
+    "back": "Đáng tiếc",
+    "tag": "adj-i"
+  },
+  {
+    "front": "親切な",
+    "front_phonetic": "しんせつな",
+    "back": "Thân thiện",
+    "tag": "adj-i"
+  },
+  {
+    "front": "変な",
+    "front_phonetic": "へんな",
+    "back": "Kỳ lạ",
+    "tag": "adj-i"
+  },
+  {
+    "front": "便利な",
+    "front_phonetic": "べんりな",
+    "back": "Tiện lợi",
+    "tag": "adj-i"
+  },
+  {
+    "front": "不便な",
+    "front_phonetic": "ふべんな",
+    "back": "Bất tiện",
+    "tag": "adj-i"
+  },
+  {
+    "front": "特別な",
+    "front_phonetic": "とくべつな",
+    "back": "Đặc biệt",
+    "tag": "adj-i"
+  },
+  {
+    "front": "有名な",
+    "front_phonetic": "ゆうめいな",
+    "back": "Nổi tiếng",
+    "tag": "adj-i"
+  },
+  {
+    "front": "色々な",
+    "front_phonetic": "いろいろな",
+    "back": "Nhiều, đa dạng",
+    "tag": "adj-i"
+  },
+  {
+    "front": "幸せな",
+    "front_phonetic": "しあわせな",
+    "back": "Hạnh phúc",
+    "tag": "adj-i"
+  },
+  {
+    "front": "駄目な",
+    "front_phonetic": "だめな",
+    "back": "Không được",
+    "tag": "adj-i"
+  },
+  {
+    "front": "けちな",
+    "front_phonetic": "",
+    "back": "Kẹt sỉ",
+    "tag": "adj-i"
+  },
+  {
+    "front": "大切な",
+    "front_phonetic": "たいせつな",
+    "back": "Quan trọng, quý giá",
+    "tag": "adj-i"
+  },
+  {
+    "front": "めちゃくちゃな",
+    "front_phonetic": "",
+    "back": "Lộn xộn, bừa bãi, cực kỳ",
+    "tag": "adj-i"
+  },
+  {
+    "front": "心配な",
+    "front_phonetic": "しんぱいな",
+    "back": "Lo lắng",
+    "tag": "adj-i"
+  },
+  {
+    "front": "貧乏な",
+    "front_phonetic": "びんぼうな",
+    "back": "Nghèo nàn",
+    "tag": "adj-i"
+  },
+  {
+    "front": "楽な",
+    "front_phonetic": "らくな",
+    "back": "Đơn giản, nhàn",
+    "tag": "adj-i"
+  },
+  {
+    "front": "意地悪な",
+    "front_phonetic": "いじわるな",
+    "back": "Trêu đùa, bắt nạt, tâm địa xấu xa",
+    "tag": "adj-i"
+  },
+  {
+    "front": "無理な",
+    "front_phonetic": "むりな",
+    "back": "Không thể, quá sức",
+    "tag": "adj-i"
+  },
+  {
+    "front": "無駄な",
+    "front_phonetic": "むだな",
+    "back": "Lãng phí, vô ích",
+    "tag": "adj-i"
+  },
+  {
+    "front": "熱心な",
+    "front_phonetic": "ねっしんな",
+    "back": "Nhiệt tình",
+    "tag": "adj-i"
+  },
+  {
+    "front": "十分な",
+    "front_phonetic": "じゅうぶんな",
+    "back": "Đủ",
+    "tag": "adj-i"
+  },
+  {
+    "front": "複雑な",
+    "front_phonetic": "ふくざつな",
+    "back": "Phức tạp",
+    "tag": "adj-i"
+  },
+  {
+    "front": "丁寧な",
+    "front_phonetic": "ていねいな",
+    "back": "Lịch sự, cẩn thận",
+    "tag": "adj-i"
+  },
+  {
+    "front": "失礼な",
+    "front_phonetic": "しつれいな",
+    "back": "Thất lễ",
+    "tag": "adj-i"
+  },
+  {
+    "front": "きっと",
+    "front_phonetic": "",
+    "back": "Chắc chắn",
+    "tag": "other"
+  },
+  {
+    "front": "やっと",
+    "front_phonetic": "",
+    "back": "Cuối cùng thì…",
+    "tag": "other"
+  },
+  {
+    "front": "さっき",
+    "front_phonetic": "",
+    "back": "Vừa rồi, lúc nãy",
+    "tag": "other"
+  },
+  {
+    "front": "もうすぐ",
+    "front_phonetic": "",
+    "back": "Sắp",
+    "tag": "other"
+  },
+  {
+    "front": "必ず",
+    "front_phonetic": "かならず",
+    "back": "Nhất định",
+    "tag": "other"
+  },
+  {
+    "front": "たいてい",
+    "front_phonetic": "",
+    "back": "Thông thường",
+    "tag": "other"
+  },
+  {
+    "front": "ほとんど",
+    "front_phonetic": "",
+    "back": "Hầu hết",
+    "tag": "other"
+  }
+]

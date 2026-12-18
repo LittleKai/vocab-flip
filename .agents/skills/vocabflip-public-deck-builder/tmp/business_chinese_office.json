@@ -1,0 +1,665 @@
+{
+  "name": "Tiếng Trung Thương Mại & Giao Tiếp Công Sở",
+  "description": "Trang bị vốn từ vựng và mẫu câu chuyên nghiệp trong giao dịch thương mại, họp hành và làm việc với đối tác Trung Quốc.",
+  "category": "business",
+  "tags": [
+    "business",
+    "office",
+    "chinese",
+    "commerce"
+  ],
+  "source_language": "zh",
+  "target_language": "vi",
+  "image_display_mode": "none",
+  "image_path": null,
+  "front_fields": [
+    "word",
+    "phonetic"
+  ],
+  "back_fields": [
+    "meaning",
+    "example"
+  ],
+  "cards": [
+    {
+      "front": "合同",
+      "front_phonetic": "hé tóng",
+      "back": "hợp đồng",
+      "examples": [
+        "我们需要签订一份新合同。 (Wǒmen xūyào qiāndìng yī fèn xīn hétóng.) - Chúng ta cần ký kết một bản hợp đồng mới."
+      ]
+    },
+    {
+      "front": "报价单",
+      "front_phonetic": "bào jià dān",
+      "back": "bảng báo giá",
+      "examples": [
+        "请把最新的报价单发给我。 (Qǐng bǎ zuì xīn de bào jià dān fā gěi wǒ.) - Vui lòng gửi cho tôi bảng báo giá mới nhất."
+      ]
+    },
+    {
+      "front": "公司",
+      "front_phonetic": "gōng sī",
+      "back": "công ty",
+      "examples": [
+        "这是我们公司的产品目录。 (Zhè shì wǒmen gōngsī de chǎnpǐn mùlù.) - Đây là danh mục sản phẩm của công ty chúng tôi."
+      ]
+    },
+    {
+      "front": "老板",
+      "front_phonetic": "lǎo bǎn",
+      "back": "sếp, ông chủ",
+      "examples": [
+        "老板今天在开会。 (Lǎobǎn jīntiān zài kāihuì.) - Sếp hôm nay đang họp."
+      ]
+    },
+    {
+      "front": "会议",
+      "front_phonetic": "huì yì",
+      "back": "cuộc họp",
+      "examples": [
+        "会议下午两点开始。 (Huìyì xiàwǔ liǎng diǎn kāishǐ.) - Cuộc họp bắt đầu lúc 2 giờ chiều."
+      ]
+    },
+    {
+      "front": "同事",
+      "front_phonetic": "tóng shì",
+      "back": "đồng nghiệp",
+      "examples": [
+        "我的同事会协助你。 (Wǒ de tóngshì huì xiézhù nǐ.) - Đồng nghiệp của tôi sẽ hỗ trợ bạn."
+      ]
+    },
+    {
+      "front": "客户",
+      "front_phonetic": "kè hù",
+      "back": "khách hàng",
+      "examples": [
+        "我们必须满足客户的需求。 (Wǒmen bìxū mǎnzú kèhù de xūqiú.) - Chúng ta phải đáp ứng nhu cầu của khách hàng."
+      ]
+    },
+    {
+      "front": "发件人",
+      "front_phonetic": "fā jiàn rén",
+      "back": "người gửi (email/bưu kiện)",
+      "examples": [
+        "请检查发件人的地址。 (Qǐng jiǎnchá fājiànrén de dìzhǐ.) - Vui lòng kiểm tra địa chỉ người gửi."
+      ]
+    },
+    {
+      "front": "收件人",
+      "front_phonetic": "shōu jiàn rén",
+      "back": "người nhận (email/bưu kiện)",
+      "examples": [
+        "收件人是谁？ (Shōujiànrén shì shuí?) - Người nhận là ai?"
+      ]
+    },
+    {
+      "front": "附件",
+      "front_phonetic": "fù jiàn",
+      "back": "tệp đính kèm",
+      "examples": [
+        "请查收附件中的文件。 (Qǐng cháshōu fùjiàn zhōng de wénjiàn.) - Vui lòng kiểm tra tài liệu trong tệp đính kèm."
+      ]
+    },
+    {
+      "front": "确认",
+      "front_phonetic": "què rèn",
+      "back": "xác nhận",
+      "examples": [
+        "收到邮件后请确认。 (Shōudào yóujiàn hòu qǐng quèrèn.) - Vui lòng xác nhận sau khi nhận được email."
+      ]
+    },
+    {
+      "front": "回复",
+      "front_phonetic": "huí fù",
+      "back": "phản hồi, trả lời",
+      "examples": [
+        "我会尽快回复您。 (Wǒ huì jǐnkuài huífù nín.) - Tôi sẽ phản hồi ngài sớm nhất có thể."
+      ]
+    },
+    {
+      "front": "项目",
+      "front_phonetic": "xiàng mù",
+      "back": "dự án",
+      "examples": [
+        "这个项目下个月启动。 (Zhège xiàngmù xià gè yuè qǐdòng.) - Dự án này sẽ khởi động vào tháng sau."
+      ]
+    },
+    {
+      "front": "计划",
+      "front_phonetic": "jì huà",
+      "back": "kế hoạch",
+      "examples": [
+        "我们要制定一个新的销售计划。 (Wǒmen yào zhìdìng yí gè xīn de xiāoshòu jìhuà.) - Chúng ta cần lập một kế hoạch bán hàng mới."
+      ]
+    },
+    {
+      "front": "负责",
+      "front_phonetic": "fù zé",
+      "back": "phụ trách, chịu trách nhiệm",
+      "examples": [
+        "谁负责这个项目？ (Shuí fùzé zhège xiàngmù?) - Ai phụ trách dự án này?"
+      ]
+    },
+    {
+      "front": "安排",
+      "front_phonetic": "ān pái",
+      "back": "sắp xếp",
+      "examples": [
+        "我来安排下一次会议。 (Wǒ lái ānpái xià yícì huìyì.) - Tôi sẽ sắp xếp cuộc họp tiếp theo."
+      ]
+    },
+    {
+      "front": "讨论",
+      "front_phonetic": "tǎo lùn",
+      "back": "thảo luận",
+      "examples": [
+        "我们需要讨论一下价格。 (Wǒmen xūyào tǎolùn yíxià jiàgé.) - Chúng ta cần thảo luận một chút về giá cả."
+      ]
+    },
+    {
+      "front": "决定",
+      "front_phonetic": "jué dìng",
+      "back": "quyết định",
+      "examples": [
+        "这是最终决定吗？ (Zhè shì zuìzhōng juédìng ma?) - Đây là quyết định cuối cùng sao?"
+      ]
+    },
+    {
+      "front": "同意",
+      "front_phonetic": "tóng yì",
+      "back": "đồng ý",
+      "examples": [
+        "我同意你的建议。 (Wǒ tóngyì nǐ de jiànyì.) - Tôi đồng ý với đề xuất của bạn."
+      ]
+    },
+    {
+      "front": "反对",
+      "front_phonetic": "fǎn duì",
+      "back": "phản đối",
+      "examples": [
+        "没有人反对这个提案。 (Méiyǒu rén fǎnduì zhège tí'àn.) - Không có ai phản đối đề án này."
+      ]
+    },
+    {
+      "front": "谈判",
+      "front_phonetic": "tán pàn",
+      "back": "đàm phán",
+      "examples": [
+        "谈判进行得很顺利。 (Tánpàn jìnxíng de hěn shùnlì.) - Cuộc đàm phán diễn ra rất suôn sẻ."
+      ]
+    },
+    {
+      "front": "合作",
+      "front_phonetic": "hé zuò",
+      "back": "hợp tác",
+      "examples": [
+        "期待与您的合作。 (Qīdài yǔ nín de hézuò.) - Mong chờ được hợp tác với ngài."
+      ]
+    },
+    {
+      "front": "伙伴",
+      "front_phonetic": "huǒ bàn",
+      "back": "đối tác",
+      "examples": [
+        "他们是我们重要的合作伙伴。 (Tāmen shì wǒmen zhòngyào de hézuò huǒbàn.) - Họ là đối tác hợp tác quan trọng của chúng ta."
+      ]
+    },
+    {
+      "front": "联系",
+      "front_phonetic": "lián xì",
+      "back": "liên hệ",
+      "examples": [
+        "有问题随时联系我。 (Yǒu wèntí suíshí liánxì wǒ.) - Có vấn đề gì cứ liên hệ với tôi bất cứ lúc nào."
+      ]
+    },
+    {
+      "front": "电话",
+      "front_phonetic": "diàn huà",
+      "back": "điện thoại",
+      "examples": [
+        "请给我打个电话。 (Qǐng gěi wǒ dǎ gè diànhuà.) - Vui lòng gọi điện thoại cho tôi."
+      ]
+    },
+    {
+      "front": "留言",
+      "front_phonetic": "liú yán",
+      "back": "để lại tin nhắn",
+      "examples": [
+        "他不在，您要留言吗？ (Tā búzài, nín yào liúyán ma?) - Anh ấy không có ở đây, ngài có muốn để lại lời nhắn không?"
+      ]
+    },
+    {
+      "front": "传真",
+      "front_phonetic": "chuán zhēn",
+      "back": "fax",
+      "examples": [
+        "请把合同传真给我。 (Qǐng bǎ hétóng chuánzhēn gěi wǒ.) - Vui lòng fax hợp đồng cho tôi."
+      ]
+    },
+    {
+      "front": "打印",
+      "front_phonetic": "dǎ yìn",
+      "back": "in ấn",
+      "examples": [
+        "我需要打印这份文件。 (Wǒ xūyào dǎyìn zhè fèn wénjiàn.) - Tôi cần in tài liệu này."
+      ]
+    },
+    {
+      "front": "复印",
+      "front_phonetic": "fù yìn",
+      "back": "photocopy",
+      "examples": [
+        "请复印两份。 (Qǐng fùyìn liǎng fèn.) - Vui lòng photo 2 bản."
+      ]
+    },
+    {
+      "front": "签字",
+      "front_phonetic": "qiān zì",
+      "back": "ký tên",
+      "examples": [
+        "请在这里签字。 (Qǐng zài zhèlǐ qiānzì.) - Vui lòng ký tên ở đây."
+      ]
+    },
+    {
+      "front": "盖章",
+      "front_phonetic": "gài zhāng",
+      "back": "đóng dấu",
+      "examples": [
+        "合同需要盖公司公章。 (Hétóng xūyào gài gōngsī gōngzhāng.) - Hợp đồng cần đóng con dấu của công ty."
+      ]
+    },
+    {
+      "front": "交货",
+      "front_phonetic": "jiāo huò",
+      "back": "giao hàng",
+      "examples": [
+        "什么时候可以交货？ (Shénme shíhòu kěyǐ jiāohuò?) - Khi nào có thể giao hàng?"
+      ]
+    },
+    {
+      "front": "发货",
+      "front_phonetic": "fā huò",
+      "back": "gửi hàng, xuất hàng",
+      "examples": [
+        "我们明天就发货。 (Wǒmen míngtiān jiù fāhuò.) - Ngày mai chúng tôi sẽ gửi hàng."
+      ]
+    },
+    {
+      "front": "收货",
+      "front_phonetic": "shōu huò",
+      "back": "nhận hàng",
+      "examples": [
+        "收货后请核对数量。 (Shōuhuò hòu qǐng héduì shùliàng.) - Sau khi nhận hàng vui lòng kiểm tra số lượng."
+      ]
+    },
+    {
+      "front": "验货",
+      "front_phonetic": "yàn huò",
+      "back": "kiểm hàng",
+      "examples": [
+        "我们需要验货才能付款。 (Wǒmen xūyào yànhuò cái néng fùkuǎn.) - Chúng tôi cần kiểm hàng mới có thể thanh toán."
+      ]
+    },
+    {
+      "front": "付款",
+      "front_phonetic": "fù kuǎn",
+      "back": "thanh toán",
+      "examples": [
+        "付款方式是什么？ (Fùkuǎn fāngshì shì shénme?) - Phương thức thanh toán là gì?"
+      ]
+    },
+    {
+      "front": "收款",
+      "front_phonetic": "shōu kuǎn",
+      "back": "nhận tiền",
+      "examples": [
+        "我们已经收到款项。 (Wǒmen yǐjīng shōudào kuǎnxiàng.) - Chúng tôi đã nhận được tiền."
+      ]
+    },
+    {
+      "front": "发票",
+      "front_phonetic": "fā piào",
+      "back": "hóa đơn",
+      "examples": [
+        "请开具增值税发票。 (Qǐng kāijù zēngzhíshuì fāpiào.) - Vui lòng xuất hóa đơn VAT."
+      ]
+    },
+    {
+      "front": "收据",
+      "front_phonetic": "shōu jù",
+      "back": "biên lai",
+      "examples": [
+        "这是您的收据。 (Zhè shì nín de shōujù.) - Đây là biên lai của ngài."
+      ]
+    },
+    {
+      "front": "折扣",
+      "front_phonetic": "zhé kòu",
+      "back": "chiết khấu, giảm giá",
+      "examples": [
+        "能给个折扣吗？ (Néng gěi gè zhékòu ma?) - Có thể cho một chút chiết khấu không?"
+      ]
+    },
+    {
+      "front": "利润",
+      "front_phonetic": "lì rùn",
+      "back": "lợi nhuận",
+      "examples": [
+        "这个项目的利润很高。 (Zhège xiàngmù de lìrùn hěn gāo.) - Lợi nhuận của dự án này rất cao."
+      ]
+    },
+    {
+      "front": "成本",
+      "front_phonetic": "chéng běn",
+      "back": "chi phí, giá vốn",
+      "examples": [
+        "我们需要降低成本。 (Wǒmen xūyào jiàngdī chéngběn.) - Chúng ta cần giảm chi phí."
+      ]
+    },
+    {
+      "front": "预算",
+      "front_phonetic": "yù suàn",
+      "back": "ngân sách",
+      "examples": [
+        "我们的预算有限。 (Wǒmen de yùsuàn yǒuxiàn.) - Ngân sách của chúng ta có hạn."
+      ]
+    },
+    {
+      "front": "市场",
+      "front_phonetic": "shì chǎng",
+      "back": "thị trường",
+      "examples": [
+        "我们要开拓新市场。 (Wǒmen yào kāituò xīn shìchǎng.) - Chúng ta cần mở rộng thị trường mới."
+      ]
+    },
+    {
+      "front": "销售",
+      "front_phonetic": "xiāo shòu",
+      "back": "bán hàng, doanh số",
+      "examples": [
+        "今年的销售额增加了。 (Jīnnián de xiāoshòu'é zēngjiā le.) - Doanh số năm nay đã tăng lên."
+      ]
+    },
+    {
+      "front": "营销",
+      "front_phonetic": "yíng xiāo",
+      "back": "marketing, tiếp thị",
+      "examples": [
+        "这是一个很好的营销策略。 (Zhè shì yí gè hěn hǎo de yíngxiāo cèlüè.) - Đây là một chiến lược marketing rất tốt."
+      ]
+    },
+    {
+      "front": "广告",
+      "front_phonetic": "guǎng gào",
+      "back": "quảng cáo",
+      "examples": [
+        "我们在电视上投放了广告。 (Wǒmen zài diànshì shàng tóufàng le guǎnggào.) - Chúng tôi đã phát sóng quảng cáo trên tivi."
+      ]
+    },
+    {
+      "front": "品牌",
+      "front_phonetic": "pǐn pái",
+      "back": "thương hiệu",
+      "examples": [
+        "建立品牌需要时间。 (Jiànlì pǐnpái xūyào shíjiān.) - Xây dựng thương hiệu cần có thời gian."
+      ]
+    },
+    {
+      "front": "竞争",
+      "front_phonetic": "jìng zhēng",
+      "back": "cạnh tranh",
+      "examples": [
+        "现在的市场竞争很激烈。 (Xiànzài de shìchǎng jìngzhēng hěn jīliè.) - Cạnh tranh thị trường hiện nay rất khốc liệt."
+      ]
+    },
+    {
+      "front": "质量",
+      "front_phonetic": "zhì liàng",
+      "back": "chất lượng",
+      "examples": [
+        "质量是我们最关心的。 (Zhìliàng shì wǒmen zuì guānxīn de.) - Chất lượng là điều chúng tôi quan tâm nhất."
+      ]
+    },
+    {
+      "front": "数量",
+      "front_phonetic": "shù liàng",
+      "back": "số lượng",
+      "examples": [
+        "订单数量不够。 (Dìngdān shùliàng bú gòu.) - Số lượng đơn hàng không đủ."
+      ]
+    },
+    {
+      "front": "样品",
+      "front_phonetic": "yàng pǐn",
+      "back": "hàng mẫu",
+      "examples": [
+        "可以先给我们寄样品吗？ (Kěyǐ xiān gěi wǒmen jì yàngpǐn ma?) - Có thể gửi hàng mẫu cho chúng tôi trước không?"
+      ]
+    },
+    {
+      "front": "包装",
+      "front_phonetic": "bāo zhuāng",
+      "back": "đóng gói, bao bì",
+      "examples": [
+        "包装必须结实。 (Bāozhuāng bìxū jiēshi.) - Đóng gói bắt buộc phải chắc chắn."
+      ]
+    },
+    {
+      "front": "投诉",
+      "front_phonetic": "tóu sù",
+      "back": "khiếu nại",
+      "examples": [
+        "我们收到客户的投诉。 (Wǒmen shōudào kèhù de tóusù.) - Chúng tôi nhận được khiếu nại của khách hàng."
+      ]
+    },
+    {
+      "front": "售后服务",
+      "front_phonetic": "shòu hòu fú wù",
+      "back": "dịch vụ hậu mãi",
+      "examples": [
+        "我们的售后服务很好。 (Wǒmen de shòuhòu fúwù hěn hǎo.) - Dịch vụ hậu mãi của chúng tôi rất tốt."
+      ]
+    },
+    {
+      "front": "保险",
+      "front_phonetic": "bǎo xiǎn",
+      "back": "bảo hiểm",
+      "examples": [
+        "货物已经买保险了。 (Huòwù yǐjīng mǎi bǎoxiǎn le.) - Hàng hóa đã được mua bảo hiểm rồi."
+      ]
+    },
+    {
+      "front": "海关",
+      "front_phonetic": "hǎi guān",
+      "back": "hải quan",
+      "examples": [
+        "货物正在海关清关。 (Huòwù zhèngzài hǎiguān qīngguān.) - Hàng hóa đang được thông quan hải quan."
+      ]
+    },
+    {
+      "front": "税",
+      "front_phonetic": "shuì",
+      "back": "thuế",
+      "examples": [
+        "这个价格含税吗？ (Zhège jiàgé hán shuì ma?) - Giá này đã bao gồm thuế chưa?"
+      ]
+    },
+    {
+      "front": "运费",
+      "front_phonetic": "yùn fèi",
+      "back": "phí vận chuyển",
+      "examples": [
+        "运费由谁承担？ (Yùnfèi yóu shuí chéngdān?) - Phí vận chuyển do ai chịu trách nhiệm?"
+      ]
+    },
+    {
+      "front": "交货期",
+      "front_phonetic": "jiāo huò qī",
+      "back": "thời gian giao hàng",
+      "examples": [
+        "交货期可以提前吗？ (Jiāohuòqī kěyǐ tíqián ma?) - Thời gian giao hàng có thể sớm hơn không?"
+      ]
+    },
+    {
+      "front": "定金",
+      "front_phonetic": "dìng jīn",
+      "back": "tiền cọc",
+      "examples": [
+        "请先支付30%的定金。 (Qǐng xiān zhīfù sānshí bǎifēnzhī de dìngjīn.) - Vui lòng thanh toán trước 30% tiền cọc."
+      ]
+    },
+    {
+      "front": "尾款",
+      "front_phonetic": "wěi kuǎn",
+      "back": "khoản tiền còn lại",
+      "examples": [
+        "尾款在交货前付清。 (Wěikuǎn zài jiāohuò qián fùqīng.) - Khoản tiền còn lại thanh toán rõ trước khi giao hàng."
+      ]
+    },
+    {
+      "front": "汇率",
+      "front_phonetic": "huì lǜ",
+      "back": "tỷ giá hối đoái",
+      "examples": [
+        "今天的汇率是多少？ (Jīntiān de huìlǜ shì duōshǎo?) - Tỷ giá hối đoái hôm nay là bao nhiêu?"
+      ]
+    },
+    {
+      "front": "转账",
+      "front_phonetic": "zhuǎn zhàng",
+      "back": "chuyển khoản",
+      "examples": [
+        "请通过银行转账付款。 (Qǐng tōngguò yínháng zhuǎnzhàng fùkuǎn.) - Vui lòng thanh toán qua hình thức chuyển khoản ngân hàng."
+      ]
+    },
+    {
+      "front": "现金",
+      "front_phonetic": "xiàn jīn",
+      "back": "tiền mặt",
+      "examples": [
+        "我们不接受现金。 (Wǒmen bù jiēshòu xiànjīn.) - Chúng tôi không nhận tiền mặt."
+      ]
+    },
+    {
+      "front": "账户",
+      "front_phonetic": "zhàng hù",
+      "back": "tài khoản",
+      "examples": [
+        "请把钱汇到这个账户。 (Qǐng bǎ qián huì dào zhège zhànghù.) - Vui lòng chuyển tiền vào tài khoản này."
+      ]
+    },
+    {
+      "front": "报销",
+      "front_phonetic": "bào xiāo",
+      "back": "thanh toán công tác phí",
+      "examples": [
+        "出差费用可以报销。 (Chūchāi fèiyòng kěyǐ bàoxiāo.) - Chi phí công tác có thể được thanh toán lại."
+      ]
+    },
+    {
+      "front": "请假",
+      "front_phonetic": "qǐng jià",
+      "back": "xin nghỉ phép",
+      "examples": [
+        "我想请一天假。 (Wǒ xiǎng qǐng yì tiān jià.) - Tôi muốn xin nghỉ một ngày."
+      ]
+    },
+    {
+      "front": "加班",
+      "front_phonetic": "jiā bān",
+      "back": "tăng ca",
+      "examples": [
+        "今天晚上要加班。 (Jīntiān wǎnshàng yào jiābān.) - Tối nay phải tăng ca."
+      ]
+    },
+    {
+      "front": "出差",
+      "front_phonetic": "chū chāi",
+      "back": "đi công tác",
+      "examples": [
+        "老板下周去北京出差。 (Lǎobǎn xià zhōu qù Běijīng chūchāi.) - Sếp tuần sau đi công tác Bắc Kinh."
+      ]
+    },
+    {
+      "front": "面试",
+      "front_phonetic": "miàn shì",
+      "back": "phỏng vấn",
+      "examples": [
+        "明天我有一个面试。 (Míngtiān wǒ yǒu yí gè miànshì.) - Ngày mai tôi có một cuộc phỏng vấn."
+      ]
+    },
+    {
+      "front": "辞职",
+      "front_phonetic": "cí zhí",
+      "back": "từ chức, nghỉ việc",
+      "examples": [
+        "他决定辞职了。 (Tā juédìng cízhí le.) - Anh ấy quyết định nghỉ việc rồi."
+      ]
+    },
+    {
+      "front": "招聘",
+      "front_phonetic": "zhāo pìn",
+      "back": "tuyển dụng",
+      "examples": [
+        "我们公司正在招聘新员工。 (Wǒmen gōngsī zhèngzài zhāopìn xīn yuángōng.) - Công ty chúng tôi đang tuyển nhân viên mới."
+      ]
+    },
+    {
+      "front": "简历",
+      "front_phonetic": "jiǎn lì",
+      "back": "CV, sơ yếu lý lịch",
+      "examples": [
+        "请把你的简历发给我。 (Qǐng bǎ nǐ de jiǎnlì fā gěi wǒ.) - Vui lòng gửi CV của bạn cho tôi."
+      ]
+    },
+    {
+      "front": "经验",
+      "front_phonetic": "jīng yàn",
+      "back": "kinh nghiệm",
+      "examples": [
+        "你需要有相关工作经验。 (Nǐ xūyào yǒu xiāngguān gōngzuò jīngyàn.) - Bạn cần có kinh nghiệm làm việc liên quan."
+      ]
+    },
+    {
+      "front": "培训",
+      "front_phonetic": "péi xùn",
+      "back": "đào tạo",
+      "examples": [
+        "新员工需要参加培训。 (Xīn yuángōng xūyào cānjiā péixùn.) - Nhân viên mới cần tham gia đào tạo."
+      ]
+    },
+    {
+      "front": "薪水",
+      "front_phonetic": "xīn shuǐ",
+      "back": "lương",
+      "examples": [
+        "这份工作的薪水不错。 (Zhè fèn gōngzuò de xīnshuǐ búcuò.) - Mức lương của công việc này không tệ."
+      ]
+    },
+    {
+      "front": "奖金",
+      "front_phonetic": "jiǎng jīn",
+      "back": "tiền thưởng",
+      "examples": [
+        "年底有奖金吗？ (Niándǐ yǒu jiǎngjīn ma?) - Cuối năm có tiền thưởng không?"
+      ]
+    },
+    {
+      "front": "福利",
+      "front_phonetic": "fú lì",
+      "back": "phúc lợi",
+      "examples": [
+        "公司的福利很好。 (Gōngsī de fúlì hěn hǎo.) - Phúc lợi của công ty rất tốt."
+      ]
+    },
+    {
+      "front": "升职",
+      "front_phonetic": "shēng zhí",
+      "back": "thăng chức",
+      "examples": [
+        "恭喜你升职！ (Gōngxǐ nǐ shēngzhí!) - Chúc mừng bạn được thăng chức!"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "front": "泊まる",
+    "front_phonetic": "とまる",
+    "back": "Dừng lại",
+    "tag": "verb"
+  },
+  {
+    "front": "直す",
+    "front_phonetic": "なおす",
+    "back": "Sửa chữa, chỉnh sửa",
+    "tag": "verb"
+  },
+  {
+    "front": "治る",
+    "front_phonetic": "なおる",
+    "back": "Khỏi",
+    "tag": "verb"
+  },
+  {
+    "front": "泣く",
+    "front_phonetic": "なく",
+    "back": "Khóc",
+    "tag": "verb"
+  },
+  {
+    "front": "なくす",
+    "front_phonetic": "",
+    "back": "Làm mất, đánh mất",
+    "tag": "verb"
+  },
+  {
+    "front": "なくなる",
+    "front_phonetic": "",
+    "back": "Mất",
+    "tag": "verb"
+  },
+  {
+    "front": "亡くなる",
+    "front_phonetic": "なくなる",
+    "back": "Qua đời",
+    "tag": "verb"
+  },
+  {
+    "front": "殴る",
+    "front_phonetic": "なぐる",
+    "back": "Đấm",
+    "tag": "verb"
+  },
+  {
+    "front": "似合う",
+    "front_phonetic": "にあう",
+    "back": "Hợp",
+    "tag": "verb"
+  },
+  {
+    "front": "盗む",
+    "front_phonetic": "ぬすむ",
+    "back": "Ăn trộm",
+    "tag": "verb"
+  },
+  {
+    "front": "残る",
+    "front_phonetic": "のこる",
+    "back": "Còn lại",
+    "tag": "verb"
+  },
+  {
+    "front": "運ぶ",
+    "front_phonetic": "はこぶ",
+    "back": "Vận chuyển",
+    "tag": "verb"
+  },
+  {
+    "front": "走る",
+    "front_phonetic": "はしる",
+    "back": "Chạy",
+    "tag": "verb"
+  },
+  {
+    "front": "払う",
+    "front_phonetic": "はらう",
+    "back": "Trả tiền",
+    "tag": "verb"
+  },
+  {
+    "front": "貼る",
+    "front_phonetic": "はる",
+    "back": "Dán",
+    "tag": "verb"
+  },
+  {
+    "front": "引く",
+    "front_phonetic": "ひく",
+    "back": "Kéo",
+    "tag": "verb"
+  },
+  {
+    "front": "引っ越す",
+    "front_phonetic": "ひっこす",
+    "back": "Chuyển công tác",
+    "tag": "verb"
+  },
+  {
+    "front": "拾う",
+    "front_phonetic": "ひろう",
+    "back": "Nhặt lên",
+    "tag": "verb"
+  },
+  {
+    "front": "吹く",
+    "front_phonetic": "ふく",
+    "back": "Lau, chùi",
+    "tag": "verb"
+  },
+  {
+    "front": "踏む",
+    "front_phonetic": "ふむ",
+    "back": "Dẫm",
+    "tag": "verb"
+  },
+  {
+    "front": "ぶつかる",
+    "front_phonetic": "",
+    "back": "Đâm, va chạm",
+    "tag": "verb"
+  },
+  {
+    "front": "曲がる",
+    "front_phonetic": "まがる",
+    "back": "Rẽ, quẹo",
+    "tag": "verb"
+  },
+  {
+    "front": "間に合う",
+    "front_phonetic": "まにあう",
+    "back": "Kịp",
+    "tag": "verb"
+  },
+  {
+    "front": "磨く",
+    "front_phonetic": "みがく",
+    "back": "Đánh, mài",
+    "tag": "verb"
+  },
+  {
+    "front": "道に迷う",
+    "front_phonetic": "みちにまよう",
+    "back": "Lạc đường",
+    "tag": "verb"
+  },
+  {
+    "front": "見つかる",
+    "front_phonetic": "みつかる",
+    "back": "Được tìm thấy",
+    "tag": "verb"
+  },
+  {
+    "front": "向かう",
+    "front_phonetic": "むかう",
+    "back": "Hướng tới, hướng về, tiến tới",
+    "tag": "verb"
+  },
+  {
+    "front": "迎えに行く",
+    "front_phonetic": "むかえにいく",
+    "back": "Đi đón",
+    "tag": "verb"
+  },
+  {
+    "front": "戻る",
+    "front_phonetic": "もどる",
+    "back": "Quay trở lại",
+    "tag": "verb"
+  },
+  {
+    "front": "焼く",
+    "front_phonetic": "やく",
+    "back": "Được nướng",
+    "tag": "verb"
+  },
+  {
+    "front": "訳す",
+    "front_phonetic": "やくす",
+    "back": "Dịch",
+    "tag": "verb"
+  },
+  {
+    "front": "役に立つ",
+    "front_phonetic": "やくにたつ",
+    "back": "Giúp ích",
+    "tag": "verb"
+  },
+  {
+    "front": "汚す",
+    "front_phonetic": "よごす",
+    "back": "Làm bẩn",
+    "tag": "verb"
+  },
+  {
+    "front": "呼ぶ",
+    "front_phonetic": "よぶ",
+    "back": "Gọi",
+    "tag": "verb"
+  },
+  {
+    "front": "寄る",
+    "front_phonetic": "よる",
+    "back": "Ghé qua",
+    "tag": "verb"
+  },
+  {
+    "front": "沸かす",
+    "front_phonetic": "わかす",
+    "back": "Đun sôi",
+    "tag": "verb"
+  },
+  {
+    "front": "沸く",
+    "front_phonetic": "わく",
+    "back": "Sôi lên",
+    "tag": "verb"
+  },
+  {
+    "front": "笑う",
+    "front_phonetic": "わらう",
+    "back": "Cười",
+    "tag": "verb"
+  },
+  {
+    "front": "諦める",
+    "front_phonetic": "あきらめる",
+    "back": "Từ bỏ, đầu hàng",
+    "tag": "verb"
+  },
+  {
+    "front": "集める",
+    "front_phonetic": "あつめる",
+    "back": "Tập trung, sưu tầm",
+    "tag": "verb"
+  },
+  {
+    "front": "虐める",
+    "front_phonetic": "いじめる",
+    "back": "Bắt nạt",
+    "tag": "verb"
+  },
+  {
+    "front": "植える",
+    "front_phonetic": "うえる",
+    "back": "Trồng( cây…)",
+    "tag": "verb"
+  },
+  {
+    "front": "受ける",
+    "front_phonetic": "うける",
+    "back": "Nhận",
+    "tag": "verb"
+  },
+  {
+    "front": "産まれる",
+    "front_phonetic": "うまれる",
+    "back": "Được sinh ra",
+    "tag": "verb"
+  },
+  {
+    "front": "遅れる",
+    "front_phonetic": "おくれる",
+    "back": "Chậm, muộn",
+    "tag": "verb"
+  },
+  {
+    "front": "落ちる",
+    "front_phonetic": "おちる",
+    "back": "Rơi, trượt ( phỏng vấn, kỳ thi)",
+    "tag": "verb"
+  },
+  {
+    "front": "覚える",
+    "front_phonetic": "おぼえる",
+    "back": "Nhớ",
+    "tag": "verb"
+  },
+  {
+    "front": "変える",
+    "front_phonetic": "かえる",
+    "back": "Đổi",
+    "tag": "verb"
+  },
+  {
+    "front": "片付ける",
+    "front_phonetic": "かたづける",
+    "back": "Dọn dẹp",
+    "tag": "verb"
+  },
+  {
+    "front": "考える",
+    "front_phonetic": "かんがえる",
+    "back": "Suy nghĩ",
+    "tag": "verb"
+  },
+  {
+    "front": "消える",
+    "front_phonetic": "きえる",
+    "back": "Biến mất",
+    "tag": "verb"
+  },
+  {
+    "front": "着替える",
+    "front_phonetic": "きがえる",
+    "back": "Thay quần áo",
+    "tag": "verb"
+  },
+  {
+    "front": "聞こえる",
+    "front_phonetic": "きこえる",
+    "back": "Nghe thấy",
+    "tag": "verb"
+  },
+  {
+    "front": "決める",
+    "front_phonetic": "きめる",
+    "back": "Quyết định",
+    "tag": "verb"
+  },
+  {
+    "front": "気を付ける",
+    "front_phonetic": "きをつける",
+    "back": "Chú ý",
+    "tag": "verb"
+  },
+  {
+    "front": "比べる",
+    "front_phonetic": "くらべる",
+    "back": "So sánh",
+    "tag": "verb"
+  },
+  {
+    "front": "くれる",
+    "front_phonetic": "",
+    "back": "Cho ( tôi)",
+    "tag": "verb"
+  },
+  {
+    "front": "壊れる",
+    "front_phonetic": "こわれる",
+    "back": "Hỏng",
+    "tag": "verb"
+  },
+  {
+    "front": "知らせる",
+    "front_phonetic": "しらせる",
+    "back": "Thông báo",
+    "tag": "verb"
+  },
+  {
+    "front": "調べる",
+    "front_phonetic": "しらべる",
+    "back": "Tìm hiểu, điều tra",
+    "tag": "verb"
+  }
+]

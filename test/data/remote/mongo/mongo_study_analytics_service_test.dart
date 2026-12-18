@@ -205,7 +205,10 @@ void main() {
       final req = adapter.requests.single;
       expect(req.method, 'GET');
       expect(req.path, '/vocab/analytics/heatmap');
-      expect(req.queryParameters, {'since': since.toIso8601String()});
+      expect(req.queryParameters, {
+        'since': since.toUtc().toIso8601String(),
+        'tz_offset_minutes': DateTime.now().timeZoneOffset.inMinutes,
+      });
 
       expect(heatmap, {
         DateTime(2026, 12, 17): 8,
@@ -333,6 +336,106 @@ void main() {
       expect(await service.getSessionsSince(since), isEmpty);
       expect(await service.getReviewLogsSince(since), isEmpty);
       expect(await service.getHeatmapData(since), isEmpty);
+    });
+
+    test('serializes local DateTimes as UTC (trailing Z) and sends tz_offset_minutes for heatmap',
+        () async {
+      final adapter = _RecordingAdapter(
+        handler: (options) {
+          if (options.path.contains('/heatmap')) {
+            return _jsonResponse({'success': true, 'data': {'2026-12-18': 5}});
+          }
+          if (options.method == 'GET') {
+            return _jsonResponse({'success': true, 'data': []});
+          }
+          return _jsonResponse({'success': true, 'data': {}});
+        },
+      );
+      final service = _createService(adapter);
+
+      final localStart = DateTime(2026, 12, 18, 1, 30);
+      final localEnd = DateTime(2026, 12, 18, 1, 45);
+      final localSession = StudySession(
+        id: 'sess-local',
+        deckId: 'deck-local',
+        startedAt: localStart,
+        endedAt: localEnd,
+        cardsStudied: 5,
+      );
+      final localLog = ReviewLog(
+        id: 'log-local',
+        flashcardId: 'card-local',
+        sessionId: 'sess-local',
+        reviewedAt: localStart,
+        quality: 4,
+        easinessFactorBefore: 2.5,
+        easinessFactorAfter: 2.6,
+        intervalBefore: 1,
+        intervalAfter: 6,
+      );
+
+      await service.insertSession(localSession);
+      await service.updateSession(localSession);
+      await service.insertReviewLog(localLog);
+      await service.getSessionsSince(localStart);
+      await service.getReviewLogsSince(localStart);
+      await service.getHeatmapData(localStart);
+
+      expect(adapter.requests.length, 6);
+      final postSession = adapter.requests[0].data as Map<String, dynamic>;
+      expect((postSession['started_at'] as String).endsWith('Z'), isTrue);
+      expect((postSession['ended_at'] as String).endsWith('Z'), isTrue);
+
+      final putSession = adapter.requests[1].data as Map<String, dynamic>;
+      expect((putSession['ended_at'] as String).endsWith('Z'), isTrue);
+
+      final postLog = adapter.requests[2].data as Map<String, dynamic>;
+      expect((postLog['reviewed_at'] as String).endsWith('Z'), isTrue);
+
+      expect(
+        (adapter.requests[3].queryParameters['since'] as String).endsWith('Z'),
+        isTrue,
+      );
+      expect(
+        (adapter.requests[4].queryParameters['since'] as String).endsWith('Z'),
+        isTrue,
+      );
+      expect(
+        (adapter.requests[5].queryParameters['since'] as String).endsWith('Z'),
+        isTrue,
+      );
+      expect(
+        adapter.requests[5].queryParameters['tz_offset_minutes'],
+        DateTime.now().timeZoneOffset.inMinutes,
+      );
+    });
+
+    test('updateSession falls back to POST upsert when PUT returns 404',
+        () async {
+      final adapter = _RecordingAdapter(
+        handler: (options) {
+          if (options.method == 'PUT') {
+            return _jsonResponse(
+              {'success': false, 'message': 'Study session not found'},
+              statusCode: 404,
+            );
+          }
+          return _jsonResponse({'success': true, 'data': {'id': 'sess-1'}});
+        },
+      );
+      final service = _createService(adapter);
+
+      await service.updateSession(makeSession());
+
+      expect(adapter.requests.length, 2);
+      expect(adapter.requests[0].method, 'PUT');
+      expect(adapter.requests[0].path, '/vocab/study-sessions/session-1');
+      expect(adapter.requests[1].method, 'POST');
+      expect(adapter.requests[1].path, '/vocab/study-sessions');
+      final fallbackBody = adapter.requests[1].data as Map<String, dynamic>;
+      expect(fallbackBody['id'], 'session-1');
+      expect(fallbackBody['deck_id'], 'deck-1');
+      expect(fallbackBody['cards_studied'], 12);
     });
   });
 }

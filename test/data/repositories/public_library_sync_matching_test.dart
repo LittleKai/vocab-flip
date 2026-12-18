@@ -499,4 +499,96 @@ void main() {
     expect(cardDao.cards['legacy-lead-1']!.sourceCardId, isNull);
     expect(cardDao.cards['legacy-lead-1']!.stability, 7.4);
   });
+
+  test('re-anchors cards with stale sourceCardId when backend regenerates IDs without duplicating',
+      () async {
+    final localDeck = Deck(
+      id: 'local-deck-regen',
+      name: 'Regen Test',
+      sourceLanguage: 'en',
+      linkedPublicDeckId: 'pub-deck-1',
+      linkedVersion: 1,
+      wasImported: true,
+    );
+    final uniqueCard = Flashcard(
+      id: 'local-u1',
+      deckId: localDeck.id,
+      sourceCardId: 'old-mongo-id-1',
+      front: 'apple',
+      back: 'táo cũ',
+      repetitions: 4,
+      interval: 10,
+      stability: 12.0,
+      difficulty: 4.2,
+      fsrsState: 1,
+    );
+    final homograph1 = Flashcard(
+      id: 'local-h1',
+      deckId: localDeck.id,
+      sourceCardId: 'old-mongo-id-2',
+      front: 'bank',
+      back: 'ngân hàng',
+      repetitions: 2,
+      stability: 3.0,
+    );
+    final homograph2 = Flashcard(
+      id: 'local-h2',
+      deckId: localDeck.id,
+      sourceCardId: 'old-mongo-id-3',
+      front: 'bank',
+      back: 'bờ sông',
+      repetitions: 1,
+      stability: 1.5,
+    );
+
+    final libraryService = _FakePublicLibraryService()
+      ..deck = makePublicDeck(version: 2)
+      ..cards = [
+        PublicFlashcard(
+          id: 'regen-mongo-id-1',
+          publicDeckId: 'pub-deck-1',
+          front: 'apple',
+          back: 'táo mới',
+        ),
+        PublicFlashcard(
+          id: 'regen-mongo-id-2',
+          publicDeckId: 'pub-deck-1',
+          front: 'bank',
+          back: 'ngân hàng (mới)',
+        ),
+        PublicFlashcard(
+          id: 'regen-mongo-id-3',
+          publicDeckId: 'pub-deck-1',
+          front: 'bank',
+          back: 'bờ sông (mới)',
+        ),
+      ];
+    final syncService = _FakeSyncService()..link = makeLink(localDeck.id);
+    final deckDao = _MemoryDeckDao([localDeck]);
+    final cardDao = _MemoryFlashcardDao([uniqueCard, homograph1, homograph2]);
+    final deckRepo = _MemoryDeckRepository(deckDao, cardDao);
+    final cardRepo = _MemoryFlashcardRepository(cardDao);
+
+    final repo = PublicLibraryRepository(
+      libraryService: libraryService,
+      syncService: syncService,
+      deckDao: deckDao,
+      flashcardDao: cardDao,
+      deckRepository: deckRepo,
+      flashcardRepository: cardRepo,
+    );
+
+    await repo.syncDeck(localDeck.id);
+
+    // Zero duplicate cards created
+    expect(cardRepo.created, isEmpty);
+    expect(cardDao.cards.length, 3);
+    // Unique card updated in place with refreshed sourceCardId and preserved FSRS
+    expect(cardDao.cards['local-u1']!.back, 'táo mới');
+    expect(cardDao.cards['local-u1']!.sourceCardId, 'regen-mongo-id-1');
+    expect(cardDao.cards['local-u1']!.stability, 12.0);
+    // Ambiguous homographs left untouched (not duplicated)
+    expect(cardDao.cards['local-h1']!.back, 'ngân hàng');
+    expect(cardDao.cards['local-h2']!.back, 'bờ sông');
+  });
 }

@@ -200,6 +200,7 @@ class UpdateProvider extends ChangeNotifier {
       _extractedPath = await _installService.extractUpdate(
         _downloadedFilePath!,
         expectedSha256: _availableUpdate?.sha256,
+        requireDigest: true,
       );
 
       if (_extractedPath == null) {

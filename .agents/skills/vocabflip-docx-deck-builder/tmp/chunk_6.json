@@ -1,0 +1,362 @@
+[
+  {
+    "front": "（朝）寝坊する",
+    "front_phonetic": "（あさ）ねぼうする",
+    "back": "Ngủ nướng",
+    "tag": "verb"
+  },
+  {
+    "front": "迎えに来る",
+    "front_phonetic": "むかえにくる",
+    "back": "Đến đón",
+    "tag": "verb"
+  },
+  {
+    "front": "化粧する",
+    "front_phonetic": "けしょうする",
+    "back": "Trang điểm",
+    "tag": "verb"
+  },
+  {
+    "front": "失敗する",
+    "front_phonetic": "しっぱいする",
+    "back": "Thất bại",
+    "tag": "verb"
+  },
+  {
+    "front": "我慢する",
+    "front_phonetic": "がまんする",
+    "back": "Chịu đựng, nhẫn nhịn",
+    "tag": "verb"
+  },
+  {
+    "front": "世話をする",
+    "front_phonetic": "せわをする",
+    "back": "Chăm sóc, giúp đỡ",
+    "tag": "verb"
+  },
+  {
+    "front": "緊張する",
+    "front_phonetic": "きんちょうする",
+    "back": "Lo lắng, hồi hộp",
+    "tag": "verb"
+  },
+  {
+    "front": "ダイエットする",
+    "front_phonetic": "",
+    "back": "Giảm cân",
+    "tag": "verb"
+  },
+  {
+    "front": "留学する",
+    "front_phonetic": "りゅうがくする",
+    "back": "Du học",
+    "tag": "verb"
+  },
+  {
+    "front": "紹介する",
+    "front_phonetic": "しょうかいする",
+    "back": "Giới thiệu",
+    "tag": "verb"
+  },
+  {
+    "front": "復習する",
+    "front_phonetic": "ふくしゅうする",
+    "back": "Ôn tập",
+    "tag": "verb"
+  },
+  {
+    "front": "嬉しい",
+    "front_phonetic": "うれしい",
+    "back": "Vui",
+    "tag": "adj-i"
+  },
+  {
+    "front": "悲しい",
+    "front_phonetic": "かなしい",
+    "back": "Buồn, đau thương",
+    "tag": "adj-i"
+  },
+  {
+    "front": "寂しい",
+    "front_phonetic": "さびしい",
+    "back": "Buồn, cô đơn",
+    "tag": "adj-i"
+  },
+  {
+    "front": "つまらない",
+    "front_phonetic": "",
+    "back": "Nhàm chán",
+    "tag": "adj-i"
+  },
+  {
+    "front": "すごい",
+    "front_phonetic": "",
+    "back": "Tuyệt vời",
+    "tag": "adj-i"
+  },
+  {
+    "front": "素晴らしい",
+    "front_phonetic": "すばらしい",
+    "back": "Tuyệt vời",
+    "tag": "adj-i"
+  },
+  {
+    "front": "怖い",
+    "front_phonetic": "こわい",
+    "back": "Sợ",
+    "tag": "adj-i"
+  },
+  {
+    "front": "美味しい",
+    "front_phonetic": "おいしい",
+    "back": "Ngon",
+    "tag": "adj-i"
+  },
+  {
+    "front": "まずい",
+    "front_phonetic": "",
+    "back": "Dở( món ăn), tệ",
+    "tag": "adj-i"
+  },
+  {
+    "front": "深い",
+    "front_phonetic": "ふかい",
+    "back": "Sâu",
+    "tag": "adj-i"
+  },
+  {
+    "front": "浅い",
+    "front_phonetic": "あさい",
+    "back": "Nông, cạn",
+    "tag": "adj-i"
+  },
+  {
+    "front": "強い",
+    "front_phonetic": "つよい",
+    "back": "Mạnh",
+    "tag": "adj-i"
+  },
+  {
+    "front": "弱い",
+    "front_phonetic": "よわい",
+    "back": "Yếu",
+    "tag": "adj-i"
+  },
+  {
+    "front": "硬い",
+    "front_phonetic": "かたい",
+    "back": "Cứng",
+    "tag": "adj-i"
+  },
+  {
+    "front": "柔らかい",
+    "front_phonetic": "やわらかい",
+    "back": "Mềm",
+    "tag": "adj-i"
+  },
+  {
+    "front": "ồn ào",
+    "front_phonetic": "うるさい",
+    "back": "やさしい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Tình cảm, hiền lành",
+    "front_phonetic": "優しい",
+    "back": "きびしい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Nghiêm khắc, khó tính",
+    "front_phonetic": "厳しい",
+    "back": "わかい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Trẻ",
+    "front_phonetic": "若い",
+    "back": "ながい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "dài",
+    "front_phonetic": "長い",
+    "back": "みじかい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Ngắn",
+    "front_phonetic": "短い",
+    "back": "めずらしい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Hiếm",
+    "front_phonetic": "珍しい",
+    "back": "うつくしい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Đẹp",
+    "front_phonetic": "美しい",
+    "back": "きもちがいい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Tinh thần tốt",
+    "front_phonetic": "気持ちがいい",
+    "back": "あたたかい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Ấm",
+    "front_phonetic": "暖かい",
+    "back": "すずしい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Mát",
+    "front_phonetic": "涼しい",
+    "back": "あおい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Xanh dương",
+    "front_phonetic": "青い",
+    "back": "あかい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Đỏ",
+    "front_phonetic": "赤い",
+    "back": "くろい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Đen",
+    "front_phonetic": "黒い",
+    "back": "しろい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Trắng",
+    "front_phonetic": "白い",
+    "back": "あかるい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "sáng",
+    "front_phonetic": "明るい",
+    "back": "くらい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Tối",
+    "front_phonetic": "暗い",
+    "back": "おもい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Nặng",
+    "front_phonetic": "重い",
+    "back": "かるい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Nhẹ",
+    "front_phonetic": "軽い",
+    "back": "ちかい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Gần",
+    "front_phonetic": "近い",
+    "back": "とおい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "xa",
+    "front_phonetic": "遠い",
+    "back": "あたまがいい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Thông minh",
+    "front_phonetic": "頭がいい",
+    "back": "ただしい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Đúng, chính xác",
+    "front_phonetic": "正しい",
+    "back": "たのしい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Vui",
+    "front_phonetic": "楽しい",
+    "back": "ひろい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Rộng",
+    "front_phonetic": "広い",
+    "back": "せまい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Hẹp",
+    "front_phonetic": "狭い",
+    "back": "きたない",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Bẩn",
+    "front_phonetic": "汚い",
+    "back": "うらやましい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Ghen tị, thèm muốn",
+    "front_phonetic": "羨ましい",
+    "back": "すくない",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Ít",
+    "front_phonetic": "少ない",
+    "back": "きぶんがわるい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Cảm thấy không tốt",
+    "front_phonetic": "気分が悪い",
+    "back": "はずかしい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Xấu hổ",
+    "front_phonetic": "恥ずかしい",
+    "back": "ひどい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Tồi tệ",
+    "front_phonetic": "–",
+    "back": "つごうがわるい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Không tiện",
+    "front_phonetic": "都合が悪い",
+    "back": "ねむい",
+    "tag": "adj-i"
+  },
+  {
+    "front": "Buồn ngủ",
+    "front_phonetic": "眠い",
+    "back": "にがい",
+    "tag": "adj-i"
+  }
+]

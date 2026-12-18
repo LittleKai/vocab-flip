@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../core/utils/spaced_repetition.dart';
+import '../auth/alpha_auth_session.dart';
 import '../local/database/flashcard_dao.dart';
 import '../local/database/study_analytics_dao.dart';
 import '../models/flashcard.dart';
@@ -236,6 +237,9 @@ class StudyAnalyticsRepository {
     DateTime? now,
   }) async {
     if (kIsWeb) {
+      if (!AlphaAuthSession().isAuthenticated) {
+        return ReviewForecast.empty(days: days, now: now);
+      }
       final flashcardDao = _flashcardDao ?? FlashcardDao();
       final cards = deckId != null
           ? await flashcardDao.getByDeckId(deckId)
@@ -264,6 +268,7 @@ class StudyAnalyticsRepository {
   }
 
   static DateTime _dateOnly(DateTime value) {
-    return DateTime(value.year, value.month, value.day);
+    final local = value.toLocal();
+    return DateTime(local.year, local.month, local.day);
   }
 }

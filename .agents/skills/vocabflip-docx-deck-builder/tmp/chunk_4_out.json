@@ -1,0 +1,722 @@
+[
+  {
+    "front": "泊まる",
+    "front_phonetic": "とまる",
+    "back": "Dừng lại",
+    "examples": [
+      "ホテルに泊まる。(Tôi ở lại khách sạn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "直す",
+    "front_phonetic": "なおす",
+    "back": "Sửa chữa, chỉnh sửa",
+    "examples": [
+      "パソコンを直す。(Tôi sửa máy tính.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "治る",
+    "front_phonetic": "なおる",
+    "back": "Khỏi",
+    "examples": [
+      "病気が治る。(Bệnh đã khỏi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "泣く",
+    "front_phonetic": "なく",
+    "back": "Khóc",
+    "examples": [
+      "赤ちゃんが泣く。(Em bé khóc.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "なくす",
+    "front_phonetic": "なくす",
+    "back": "Làm mất, đánh mất",
+    "examples": [
+      "鍵をなくす。(Tôi làm mất chìa khóa.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "なくなる",
+    "front_phonetic": "なくなる",
+    "back": "Mất",
+    "examples": [
+      "財布がなくなる。(Cái ví bị mất.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "亡くなる",
+    "front_phonetic": "なくなる",
+    "back": "Qua đời",
+    "examples": [
+      "祖父が亡くなる。(Ông tôi qua đời.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "殴る",
+    "front_phonetic": "なぐる",
+    "back": "Đấm",
+    "examples": [
+      "人を殴る。(Đấm người khác.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "似合う",
+    "front_phonetic": "にあう",
+    "back": "Hợp",
+    "examples": [
+      "この服はよく似合う。(Bộ quần áo này rất hợp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "盗む",
+    "front_phonetic": "ぬすむ",
+    "back": "Ăn trộm",
+    "examples": [
+      "お金を盗む。(Ăn trộm tiền.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "残る",
+    "front_phonetic": "のこる",
+    "back": "Còn lại",
+    "examples": [
+      "食べ物が残る。(Thức ăn còn lại.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "運ぶ",
+    "front_phonetic": "はこぶ",
+    "back": "Vận chuyển",
+    "examples": [
+      "荷物を運ぶ。(Vận chuyển hành lý.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "走る",
+    "front_phonetic": "はしる",
+    "back": "Chạy",
+    "examples": [
+      "公園を走る。(Chạy trong công viên.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "払う",
+    "front_phonetic": "はらう",
+    "back": "Trả tiền",
+    "examples": [
+      "お金を払う。(Tôi trả tiền.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "貼る",
+    "front_phonetic": "はる",
+    "back": "Dán",
+    "examples": [
+      "切手を貼る。(Dán tem.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "引く",
+    "front_phonetic": "ひく",
+    "back": "Kéo",
+    "examples": [
+      "ドアを引く。(Kéo cửa.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "引っ越す",
+    "front_phonetic": "ひっこす",
+    "back": "Chuyển công tác",
+    "examples": [
+      "新しい家に引っ越す。(Chuyển đến nhà mới.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "拾う",
+    "front_phonetic": "ひろう",
+    "back": "Nhặt lên",
+    "examples": [
+      "ゴミを拾う。(Nhặt rác.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "吹く",
+    "front_phonetic": "ふく",
+    "back": "Lau, chùi",
+    "examples": [
+      "机を吹く。(Lau bàn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "踏む",
+    "front_phonetic": "ふむ",
+    "back": "Dẫm",
+    "examples": [
+      "ブレーキを踏む。(Dẫm phanh.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "ぶつかる",
+    "front_phonetic": "ぶつかる",
+    "back": "Đâm, va chạm",
+    "examples": [
+      "車が壁にぶつかる。(Ô tô va vào tường.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "曲がる",
+    "front_phonetic": "まがる",
+    "back": "Rẽ, quẹo",
+    "examples": [
+      "角を右に曲がる。(Rẽ phải ở góc đường.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "間に合う",
+    "front_phonetic": "まにあう",
+    "back": "Kịp",
+    "examples": [
+      "電車に間に合う。(Kịp chuyến tàu.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "磨く",
+    "front_phonetic": "みがく",
+    "back": "Đánh, mài",
+    "examples": [
+      "歯を磨く。(Đánh răng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "道に迷う",
+    "front_phonetic": "みちにまよう",
+    "back": "Lạc đường",
+    "examples": [
+      "森の中で道に迷う。(Lạc đường trong rừng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "見つかる",
+    "front_phonetic": "みつかる",
+    "back": "Được tìm thấy",
+    "examples": [
+      "鍵が見つかる。(Tìm thấy chìa khóa.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "向かう",
+    "front_phonetic": "むかう",
+    "back": "Hướng tới, hướng về, tiến tới",
+    "examples": [
+      "駅に向かう。(Hướng tới nhà ga.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "迎えに行く",
+    "front_phonetic": "むかえにいく",
+    "back": "Đi đón",
+    "examples": [
+      "友達を迎えに行く。(Đi đón bạn bè.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "戻る",
+    "front_phonetic": "もどる",
+    "back": "Quay trở lại",
+    "examples": [
+      "家に戻る。(Quay trở về nhà.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "焼く",
+    "front_phonetic": "やく",
+    "back": "Được nướng",
+    "examples": [
+      "肉を焼く。(Nướng thịt.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "訳す",
+    "front_phonetic": "やくす",
+    "back": "Dịch",
+    "examples": [
+      "英語を日本語に訳す。(Dịch tiếng Anh sang tiếng Nhật.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "役に立つ",
+    "front_phonetic": "やくにたつ",
+    "back": "Giúp ích",
+    "examples": [
+      "この本は役に立つ。(Cuốn sách này rất có ích.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "汚す",
+    "front_phonetic": "よごす",
+    "back": "Làm bẩn",
+    "examples": [
+      "服を汚す。(Làm bẩn quần áo.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "呼ぶ",
+    "front_phonetic": "よぶ",
+    "back": "Gọi",
+    "examples": [
+      "タクシーを呼ぶ。(Gọi taxi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "寄る",
+    "front_phonetic": "よる",
+    "back": "Ghé qua",
+    "examples": [
+      "コンビニに寄る。(Ghé qua cửa hàng tiện lợi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "沸かす",
+    "front_phonetic": "わかす",
+    "back": "Đun sôi",
+    "examples": [
+      "お湯を沸かす。(Đun sôi nước.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "沸く",
+    "front_phonetic": "わく",
+    "back": "Sôi lên",
+    "examples": [
+      "お湯が沸く。(Nước sôi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "笑う",
+    "front_phonetic": "わらう",
+    "back": "Cười",
+    "examples": [
+      "友達と笑う。(Cười cùng bạn bè.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "諦める",
+    "front_phonetic": "あきらめる",
+    "back": "Từ bỏ, đầu hàng",
+    "examples": [
+      "夢を諦める。(Từ bỏ ước mơ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "集める",
+    "front_phonetic": "あつめる",
+    "back": "Tập trung, sưu tầm",
+    "examples": [
+      "切手を集める。(Sưu tầm tem.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "虐める",
+    "front_phonetic": "いじめる",
+    "back": "Bắt nạt",
+    "examples": [
+      "弱い人を虐める。(Bắt nạt kẻ yếu.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "植える",
+    "front_phonetic": "うえる",
+    "back": "Trồng( cây…)",
+    "examples": [
+      "花を植える。(Trồng hoa.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "受ける",
+    "front_phonetic": "うける",
+    "back": "Nhận",
+    "examples": [
+      "試験を受ける。(Tham gia kỳ thi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "産まれる",
+    "front_phonetic": "うまれる",
+    "back": "Được sinh ra",
+    "examples": [
+      "赤ちゃんが産まれる。(Em bé được sinh ra.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "遅れる",
+    "front_phonetic": "おくれる",
+    "back": "Chậm, muộn",
+    "examples": [
+      "授業に遅れる。(Muộn giờ học.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "落ちる",
+    "front_phonetic": "おちる",
+    "back": "Rơi, trượt ( phỏng vấn, kỳ thi)",
+    "examples": [
+      "試験に落ちる。(Trượt kỳ thi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "覚える",
+    "front_phonetic": "おぼえる",
+    "back": "Nhớ",
+    "examples": [
+      "新しい言葉を覚える。(Nhớ từ mới.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "変える",
+    "front_phonetic": "かえる",
+    "back": "Đổi",
+    "examples": [
+      "予定を変える。(Thay đổi kế hoạch.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "片付ける",
+    "front_phonetic": "かたづける",
+    "back": "Dọn dẹp",
+    "examples": [
+      "部屋を片付ける。(Dọn dẹp phòng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "考える",
+    "front_phonetic": "かんがえる",
+    "back": "Suy nghĩ",
+    "examples": [
+      "将来について考える。(Suy nghĩ về tương lai.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "消える",
+    "front_phonetic": "きえる",
+    "back": "Biến mất",
+    "examples": [
+      "電気が消える。(Điện bị tắt / biến mất.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "着替える",
+    "front_phonetic": "きがえる",
+    "back": "Thay quần áo",
+    "examples": [
+      "服を着替える。(Thay quần áo.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "聞こえる",
+    "front_phonetic": "きこえる",
+    "back": "Nghe thấy",
+    "examples": [
+      "音楽が聞こえる。(Nghe thấy âm nhạc.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "決める",
+    "front_phonetic": "きめる",
+    "back": "Quyết định",
+    "examples": [
+      "旅行の日を決める。(Quyết định ngày đi du lịch.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "気を付ける",
+    "front_phonetic": "きをつける",
+    "back": "Chú ý",
+    "examples": [
+      "車に気を付ける。(Chú ý xe ô tô.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "比べる",
+    "front_phonetic": "くらべる",
+    "back": "So sánh",
+    "examples": [
+      "二つの車を比べる。(So sánh hai chiếc xe ô tô.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "くれる",
+    "front_phonetic": "くれる",
+    "back": "Cho ( tôi)",
+    "examples": [
+      "友達が本をくれる。(Bạn tôi cho tôi sách.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "壊れる",
+    "front_phonetic": "こわれる",
+    "back": "Hỏng",
+    "examples": [
+      "パソコンが壊れる。(Máy tính bị hỏng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "知らせる",
+    "front_phonetic": "しらせる",
+    "back": "Thông báo",
+    "examples": [
+      "ニュースを知らせる。(Thông báo tin tức.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "調べる",
+    "front_phonetic": "しらべる",
+    "back": "Tìm hiểu, điều tra",
+    "examples": [
+      "意味を調べる。(Tìm hiểu ý nghĩa.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  }
+]

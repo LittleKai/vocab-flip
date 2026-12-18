@@ -1,0 +1,504 @@
+{
+  "name": "Từ Vựng HSK 1 Cốt Lõi - Tiếng Trung Sơ Cấp",
+  "description": "Trọn bộ từ vựng HSK 1 căn bản dành cho người mới bắt đầu học tiếng Trung, kèm phiên âm Pinyin, âm Hán Việt và ví dụ dễ hiểu.",
+  "language_pair": "zh-vi",
+  "category_id": "hsk_1",
+  "tags": [
+    "hsk",
+    "hsk1",
+    "beginner",
+    "chinese"
+  ],
+  "image_path": "",
+  "front_fields": [
+    "word",
+    "phonetic"
+  ],
+  "back_fields": [
+    "meaning",
+    "example"
+  ],
+  "image_display_mode": "none",
+  "cards": [
+    {
+      "front": "爱",
+      "front_phonetic": "ài",
+      "back": "yêu, thích [Ái] (v)",
+      "examples": "我爱你。 (Tôi yêu bạn.)"
+    },
+    {
+      "front": "八",
+      "front_phonetic": "bā",
+      "back": "tám, số 8 [Bát] (num)",
+      "examples": "八个人。 (Tám người.)"
+    },
+    {
+      "front": "爸爸",
+      "front_phonetic": "bàba",
+      "back": "bố, ba [Ba Ba] (n)",
+      "examples": "我爸爸是医生。 (Bố tôi là bác sĩ.)"
+    },
+    {
+      "front": "杯子",
+      "front_phonetic": "bēizi",
+      "back": "cái cốc, ly [Bôi Tử] (n)",
+      "examples": "这是一个杯子。 (Đây là một cái cốc.)"
+    },
+    {
+      "front": "北京",
+      "front_phonetic": "Běijīng",
+      "back": "Bắc Kinh [Bắc Kinh] (n)",
+      "examples": "我去北京。 (Tôi đi Bắc Kinh.)"
+    },
+    {
+      "front": "本",
+      "front_phonetic": "běn",
+      "back": "quyển, cuốn (lượng từ cho sách) [Bản] (m)",
+      "examples": "一本书。 (Một quyển sách.)"
+    },
+    {
+      "front": "不客气",
+      "front_phonetic": "bú kèqi",
+      "back": "đừng khách sáo, không có gì [Bất Khách Khí] (phrase)",
+      "examples": "谢谢！- 不客气。 (Cảm ơn! - Không có gì.)"
+    },
+    {
+      "front": "不",
+      "front_phonetic": "bù",
+      "back": "không [Bất] (adv)",
+      "examples": "我不是老师。 (Tôi không phải là giáo viên.)"
+    },
+    {
+      "front": "菜",
+      "front_phonetic": "cài",
+      "back": "rau, món ăn [Thái] (n)",
+      "examples": "我喜欢吃中国菜。 (Tôi thích ăn món ăn Trung Quốc.)"
+    },
+    {
+      "front": "茶",
+      "front_phonetic": "chá",
+      "back": "trà [Trà] (n)",
+      "examples": "请喝茶。 (Mời uống trà.)"
+    },
+    {
+      "front": "吃",
+      "front_phonetic": "chī",
+      "back": "ăn [Cật] (v)",
+      "examples": "吃饭。 (Ăn cơm.)"
+    },
+    {
+      "front": "出租车",
+      "front_phonetic": "chūzūchē",
+      "back": "xe taxi [Xuất Tô Xa] (n)",
+      "examples": "我们坐出租车去。 (Chúng ta đi bằng xe taxi.)"
+    },
+    {
+      "front": "打电话",
+      "front_phonetic": "dǎ diànhuà",
+      "back": "gọi điện thoại [Đả Điện Thoại] (v)",
+      "examples": "他在打电话。 (Anh ấy đang gọi điện thoại.)"
+    },
+    {
+      "front": "大",
+      "front_phonetic": "dà",
+      "back": "to, lớn [Đại] (adj)",
+      "examples": "这个苹果很大。 (Quả táo này rất to.)"
+    },
+    {
+      "front": "的",
+      "front_phonetic": "de",
+      "back": "của (trợ từ sở hữu) [Đích] (part)",
+      "examples": "这是我的书。 (Đây là sách của tôi.)"
+    },
+    {
+      "front": "点",
+      "front_phonetic": "diǎn",
+      "back": "giờ (chỉ thời gian) [Điểm] (n)",
+      "examples": "现在是八点。 (Bây giờ là 8 giờ.)"
+    },
+    {
+      "front": "电脑",
+      "front_phonetic": "diànnǎo",
+      "back": "máy tính [Điện Não] (n)",
+      "examples": "我买了一个电脑。 (Tôi đã mua một chiếc máy tính.)"
+    },
+    {
+      "front": "电视",
+      "front_phonetic": "diànshì",
+      "back": "tivi [Điện Thị] (n)",
+      "examples": "我看电视。 (Tôi xem tivi.)"
+    },
+    {
+      "front": "电影",
+      "front_phonetic": "diànyǐng",
+      "back": "phim [Điện Ảnh] (n)",
+      "examples": "我们去看电影。 (Chúng ta đi xem phim.)"
+    },
+    {
+      "front": "东西",
+      "front_phonetic": "dōngxi",
+      "back": "đồ vật, thứ [Đông Tây] (n)",
+      "examples": "我买了一些东西。 (Tôi đã mua một vài món đồ.)"
+    },
+    {
+      "front": "都",
+      "front_phonetic": "dōu",
+      "back": "đều [Đô] (adv)",
+      "examples": "我们都是学生。 (Chúng tôi đều là học sinh.)"
+    },
+    {
+      "front": "读",
+      "front_phonetic": "dú",
+      "back": "đọc [Độc] (v)",
+      "examples": "读书。 (Đọc sách.)"
+    },
+    {
+      "front": "对不起",
+      "front_phonetic": "duìbuqǐ",
+      "back": "xin lỗi [Đối Bất Khởi] (phrase)",
+      "examples": "对不起。- 没关系。 (Xin lỗi. - Không sao.)"
+    },
+    {
+      "front": "多",
+      "front_phonetic": "duō",
+      "back": "nhiều [Đa] (adj)",
+      "examples": "这里有很多人。 (Ở đây có rất nhiều người.)"
+    },
+    {
+      "front": "多少",
+      "front_phonetic": "duōshao",
+      "back": "bao nhiêu [Đa Thiểu] (pron)",
+      "examples": "多少钱？ (Bao nhiêu tiền?)"
+    },
+    {
+      "front": "儿子",
+      "front_phonetic": "érzi",
+      "back": "con trai [Nhi Tử] (n)",
+      "examples": "我儿子三岁了。 (Con trai tôi 3 tuổi rồi.)"
+    },
+    {
+      "front": "二",
+      "front_phonetic": "èr",
+      "back": "hai, số 2 [Nhị] (num)",
+      "examples": "两个人。 (Hai người.)"
+    },
+    {
+      "front": "饭馆",
+      "front_phonetic": "fànguǎn",
+      "back": "quán ăn, nhà hàng [Phạn Quán] (n)",
+      "examples": "我们在饭馆吃饭。 (Chúng tôi ăn cơm ở quán ăn.)"
+    },
+    {
+      "front": "飞机",
+      "front_phonetic": "fēijī",
+      "back": "máy bay [Phi Cơ] (n)",
+      "examples": "坐飞机去北京。 (Ngồi máy bay đi Bắc Kinh.)"
+    },
+    {
+      "front": "分钟",
+      "front_phonetic": "fēnzhōng",
+      "back": "phút [Phân Chung] (n)",
+      "examples": "等我五分钟。 (Đợi tôi 5 phút.)"
+    },
+    {
+      "front": "高兴",
+      "front_phonetic": "gāoxìng",
+      "back": "vui vẻ [Cao Hứng] (adj)",
+      "examples": "认识你很高兴。 (Rất vui được gặp bạn.)"
+    },
+    {
+      "front": "个",
+      "front_phonetic": "gè",
+      "back": "cái, chiếc (lượng từ chung) [Cá] (m)",
+      "examples": "一个人。 (Một người.)"
+    },
+    {
+      "front": "工作",
+      "front_phonetic": "gōngzuò",
+      "back": "công việc, làm việc [Công Tác] (n/v)",
+      "examples": "我喜欢我的工作。 (Tôi thích công việc của mình.)"
+    },
+    {
+      "front": "狗",
+      "front_phonetic": "gǒu",
+      "back": "con chó [Cẩu] (n)",
+      "examples": "我家有一只狗。 (Nhà tôi có một con chó.)"
+    },
+    {
+      "front": "汉语",
+      "front_phonetic": "Hànyǔ",
+      "back": "tiếng Hán, tiếng Trung [Hán Ngữ] (n)",
+      "examples": "他学习汉语。 (Anh ấy học tiếng Hán.)"
+    },
+    {
+      "front": "好",
+      "front_phonetic": "hǎo",
+      "back": "tốt, khỏe [Hảo] (adj)",
+      "examples": "你好！ (Chào bạn!)"
+    },
+    {
+      "front": "号",
+      "front_phonetic": "hào",
+      "back": "ngày (trong tháng), số [Hiệu] (n)",
+      "examples": "今天是五号。 (Hôm nay là ngày 5.)"
+    },
+    {
+      "front": "喝",
+      "front_phonetic": "hē",
+      "back": "uống [Hát] (v)",
+      "examples": "喝水。 (Uống nước.)"
+    },
+    {
+      "front": "和",
+      "front_phonetic": "hé",
+      "back": "và, cùng [Hòa] (conj)",
+      "examples": "我和你。 (Tôi và bạn.)"
+    },
+    {
+      "front": "很",
+      "front_phonetic": "hěn",
+      "back": "rất [Khẩn] (adv)",
+      "examples": "很好。 (Rất tốt.)"
+    },
+    {
+      "front": "后面",
+      "front_phonetic": "hòumiàn",
+      "back": "phía sau [Hậu Diện] (n)",
+      "examples": "在学校后面。 (Ở phía sau trường học.)"
+    },
+    {
+      "front": "回",
+      "front_phonetic": "huí",
+      "back": "về, quay lại [Hồi] (v)",
+      "examples": "回家。 (Về nhà.)"
+    },
+    {
+      "front": "会",
+      "front_phonetic": "huì",
+      "back": "biết (kỹ năng), sẽ [Hội] (v)",
+      "examples": "我会说汉语。 (Tôi biết nói tiếng Hán.)"
+    },
+    {
+      "front": "几",
+      "front_phonetic": "jǐ",
+      "back": "mấy, vài [Kỉ] (pron)",
+      "examples": "你有几个苹果？ (Bạn có mấy quả táo?)"
+    },
+    {
+      "front": "家",
+      "front_phonetic": "jiā",
+      "back": "nhà, gia đình [Gia] (n)",
+      "examples": "我回家了。 (Tôi về nhà rồi.)"
+    },
+    {
+      "front": "叫",
+      "front_phonetic": "jiào",
+      "back": "gọi, tên là [Khiếu] (v)",
+      "examples": "我叫明。 (Tôi tên là Minh.)"
+    },
+    {
+      "front": "今天",
+      "front_phonetic": "jīntiān",
+      "back": "hôm nay [Kim Thiên] (n)",
+      "examples": "今天天气很好。 (Hôm nay thời tiết rất tốt.)"
+    },
+    {
+      "front": "九",
+      "front_phonetic": "jiǔ",
+      "back": "chín, số 9 [Cửu] (num)",
+      "examples": "九个人。 (Chín người.)"
+    },
+    {
+      "front": "开",
+      "front_phonetic": "kāi",
+      "back": "mở, lái (xe) [Khai] (v)",
+      "examples": "开车去。 (Lái xe đi.)"
+    },
+    {
+      "front": "看",
+      "front_phonetic": "kàn",
+      "back": "nhìn, xem, đọc [Khán] (v)",
+      "examples": "看书。 (Đọc sách.)"
+    },
+    {
+      "front": "看见",
+      "front_phonetic": "kànjiàn",
+      "back": "nhìn thấy [Khán Kiến] (v)",
+      "examples": "我看见他了。 (Tôi nhìn thấy anh ấy rồi.)"
+    },
+    {
+      "front": "块",
+      "front_phonetic": "kuài",
+      "back": "đồng (tiền), cục, viên [Khối] (m)",
+      "examples": "十块钱。 (Mười đồng.)"
+    },
+    {
+      "front": "来",
+      "front_phonetic": "lái",
+      "back": "đến [Lai] (v)",
+      "examples": "他明天来。 (Ngày mai anh ấy đến.)"
+    },
+    {
+      "front": "老师",
+      "front_phonetic": "lǎoshī",
+      "back": "giáo viên [Lão Sư] (n)",
+      "examples": "她是老师。 (Cô ấy là giáo viên.)"
+    },
+    {
+      "front": "了",
+      "front_phonetic": "le",
+      "back": "rồi (trợ từ) [Liễu] (part)",
+      "examples": "我吃了。 (Tôi ăn rồi.)"
+    },
+    {
+      "front": "冷",
+      "front_phonetic": "lěng",
+      "back": "lạnh [Lãnh] (adj)",
+      "examples": "今天很冷。 (Hôm nay rất lạnh.)"
+    },
+    {
+      "front": "里",
+      "front_phonetic": "lǐ",
+      "back": "trong, bên trong [Lý] (n)",
+      "examples": "在杯子里。 (Ở trong cốc.)"
+    },
+    {
+      "front": "零",
+      "front_phonetic": "líng",
+      "back": "số 0 [Linh] (num)",
+      "examples": "二零二四年。 (Năm 2024.)"
+    },
+    {
+      "front": "六",
+      "front_phonetic": "liù",
+      "back": "sáu, số 6 [Lục] (num)",
+      "examples": "六个月。 (Sáu tháng.)"
+    },
+    {
+      "front": "妈妈",
+      "front_phonetic": "māma",
+      "back": "mẹ, má [Ma Ma] (n)",
+      "examples": "我妈妈是老师。 (Mẹ tôi là giáo viên.)"
+    },
+    {
+      "front": "吗",
+      "front_phonetic": "ma",
+      "back": "không (từ để hỏi) [Ma] (part)",
+      "examples": "你好吗？ (Bạn khỏe không?)"
+    },
+    {
+      "front": "买",
+      "front_phonetic": "mǎi",
+      "back": "mua [Mãi] (v)",
+      "examples": "我想买书。 (Tôi muốn mua sách.)"
+    },
+    {
+      "front": "猫",
+      "front_phonetic": "māo",
+      "back": "con mèo [Miêu] (n)",
+      "examples": "这是一只猫。 (Đây là một con mèo.)"
+    },
+    {
+      "front": "没",
+      "front_phonetic": "méi",
+      "back": "không, chưa [Một] (adv)",
+      "examples": "我没钱。 (Tôi không có tiền.)"
+    },
+    {
+      "front": "没关系",
+      "front_phonetic": "méi guānxi",
+      "back": "không sao, không có gì [Một Quan Hệ] (phrase)",
+      "examples": "对不起！- 没关系。 (Xin lỗi! - Không sao.)"
+    },
+    {
+      "front": "明天",
+      "front_phonetic": "míngtiān",
+      "back": "ngày mai [Minh Thiên] (n)",
+      "examples": "明天见。 (Ngày mai gặp lại.)"
+    },
+    {
+      "front": "名字",
+      "front_phonetic": "míngzi",
+      "back": "tên [Danh Tự] (n)",
+      "examples": "你叫什么名字？ (Bạn tên là gì?)"
+    },
+    {
+      "front": "哪",
+      "front_phonetic": "nǎ",
+      "back": "nào [Nạ] (pron)",
+      "examples": "你是哪国人？ (Bạn là người nước nào?)"
+    },
+    {
+      "front": "哪儿",
+      "front_phonetic": "nǎr",
+      "back": "ở đâu [Nạ Nhi] (pron)",
+      "examples": "你在哪儿？ (Bạn ở đâu?)"
+    },
+    {
+      "front": "那",
+      "front_phonetic": "nà",
+      "back": "kia, đó [Na] (pron)",
+      "examples": "那是什么？ (Đó là cái gì?)"
+    },
+    {
+      "front": "呢",
+      "front_phonetic": "ne",
+      "back": "nhỉ, thế (trợ từ) [Ni] (part)",
+      "examples": "我很好，你呢？ (Tôi rất tốt, còn bạn thì sao?)"
+    },
+    {
+      "front": "能",
+      "front_phonetic": "néng",
+      "back": "có thể [Năng] (v)",
+      "examples": "我能坐这里吗？ (Tôi có thể ngồi đây không?)"
+    },
+    {
+      "front": "你",
+      "front_phonetic": "nǐ",
+      "back": "bạn, anh, chị [Nhĩ] (pron)",
+      "examples": "你喜欢吃什么？ (Bạn thích ăn gì?)"
+    },
+    {
+      "front": "年",
+      "front_phonetic": "nián",
+      "back": "năm [Niên] (n)",
+      "examples": "今年是哪一年？ (Năm nay là năm nào?)"
+    },
+    {
+      "front": "女儿",
+      "front_phonetic": "nǚ'ér",
+      "back": "con gái [Nữ Nhi] (n)",
+      "examples": "她是我女儿。 (Cô ấy là con gái tôi.)"
+    },
+    {
+      "front": "朋友",
+      "front_phonetic": "péngyou",
+      "back": "bạn bè [Bằng Hữu] (n)",
+      "examples": "他是我的好朋友。 (Anh ấy là bạn tốt của tôi.)"
+    },
+    {
+      "front": "漂亮",
+      "front_phonetic": "piàoliang",
+      "back": "đẹp, xinh đẹp [Phiêu Lượng] (adj)",
+      "examples": "这件衣服很漂亮。 (Bộ quần áo này rất đẹp.)"
+    },
+    {
+      "front": "苹果",
+      "front_phonetic": "píngguǒ",
+      "back": "quả táo [Bình Quả] (n)",
+      "examples": "我喜欢吃苹果。 (Tôi thích ăn táo.)"
+    },
+    {
+      "front": "七",
+      "front_phonetic": "qī",
+      "back": "bảy, số 7 [Thất] (num)",
+      "examples": "七天。 (Bảy ngày.)"
+    },
+    {
+      "front": "钱",
+      "front_phonetic": "qián",
+      "back": "tiền [Tiền] (n)",
+      "examples": "多少钱？ (Bao nhiêu tiền?)"
+    }
+  ]
+}

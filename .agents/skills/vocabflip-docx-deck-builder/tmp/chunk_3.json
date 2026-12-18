@@ -1,0 +1,362 @@
+[
+  {
+    "front": "おまつり",
+    "front_phonetic": "Thế vận hội",
+    "back": "お祭り",
+    "tag": "noun"
+  },
+  {
+    "front": "はなびたいかい",
+    "front_phonetic": "Lễ hội",
+    "back": "花火大会",
+    "tag": "noun"
+  },
+  {
+    "front": "クリスマス",
+    "front_phonetic": "Lễ hội pháo hoa",
+    "back": "–",
+    "tag": "noun"
+  },
+  {
+    "front": "> >Mách bạn Bộ tài liệu Danh từ N4 Độc Quyền của RIKI",
+    "front_phonetic": "Giáng sinh",
+    "back": "TIPS nhơ và sử dụng danh từ hiệu quả",
+    "tag": "noun"
+  },
+  {
+    "front": "開く",
+    "front_phonetic": "あく",
+    "back": "Mở",
+    "tag": "verb"
+  },
+  {
+    "front": "編む",
+    "front_phonetic": "あむ",
+    "back": "Đan ( len…)",
+    "tag": "verb"
+  },
+  {
+    "front": "謝る",
+    "front_phonetic": "あやまる",
+    "back": "Xin lỗi",
+    "tag": "verb"
+  },
+  {
+    "front": "歩く",
+    "front_phonetic": "あるく",
+    "back": "Đi bộ",
+    "tag": "verb"
+  },
+  {
+    "front": "急ぐ",
+    "front_phonetic": "いそぐ",
+    "back": "Vội, gấp",
+    "tag": "verb"
+  },
+  {
+    "front": "動く",
+    "front_phonetic": "うごく",
+    "back": "Chuyển động",
+    "tag": "verb"
+  },
+  {
+    "front": "嘘をつく",
+    "front_phonetic": "うそをつく",
+    "back": "Nói dối",
+    "tag": "verb"
+  },
+  {
+    "front": "歌う",
+    "front_phonetic": "うたう",
+    "back": "Hát",
+    "tag": "verb"
+  },
+  {
+    "front": "打つ",
+    "front_phonetic": "うつ",
+    "back": "Đánh, tiêm, gõ( bàn phím)",
+    "tag": "verb"
+  },
+  {
+    "front": "写す",
+    "front_phonetic": "うつす",
+    "back": "Chụp, chiếu",
+    "tag": "verb"
+  },
+  {
+    "front": "売る",
+    "front_phonetic": "うる",
+    "back": "bán",
+    "tag": "verb"
+  },
+  {
+    "front": "選ぶ",
+    "front_phonetic": "えらぶ",
+    "back": "Chọn",
+    "tag": "verb"
+  },
+  {
+    "front": "置く",
+    "front_phonetic": "おく",
+    "back": "Đặt, để",
+    "tag": "verb"
+  },
+  {
+    "front": "送る",
+    "front_phonetic": "おくる",
+    "back": "Gửi",
+    "tag": "verb"
+  },
+  {
+    "front": "起こす",
+    "front_phonetic": "おこす",
+    "back": "Đánh thức",
+    "tag": "verb"
+  },
+  {
+    "front": "怒る",
+    "front_phonetic": "おこる",
+    "back": "Tức giận",
+    "tag": "verb"
+  },
+  {
+    "front": "押す",
+    "front_phonetic": "おす",
+    "back": "Bấm, ấn",
+    "tag": "verb"
+  },
+  {
+    "front": "お世話になる",
+    "front_phonetic": "おせわになる",
+    "back": "Chăm sóc, giúp đỡ",
+    "tag": "verb"
+  },
+  {
+    "front": "落ち込む",
+    "front_phonetic": "おちこむ",
+    "back": "Buồn bã, suy sụp",
+    "tag": "verb"
+  },
+  {
+    "front": "落とす",
+    "front_phonetic": "おとす",
+    "back": "Làm rơi",
+    "tag": "verb"
+  },
+  {
+    "front": "踊る",
+    "front_phonetic": "おどる",
+    "back": "Nhảy, múa",
+    "tag": "verb"
+  },
+  {
+    "front": "下ろす",
+    "front_phonetic": "おろす",
+    "back": "Lấy xuống, rút",
+    "tag": "verb"
+  },
+  {
+    "front": "描く",
+    "front_phonetic": "かく",
+    "back": "Vẽ",
+    "tag": "verb"
+  },
+  {
+    "front": "飾る",
+    "front_phonetic": "かざる",
+    "back": "Trang trí",
+    "tag": "verb"
+  },
+  {
+    "front": "風邪を引く",
+    "front_phonetic": "かぜをひく",
+    "back": "Bị cảm",
+    "tag": "verb"
+  },
+  {
+    "front": "勝つ",
+    "front_phonetic": "かつ",
+    "back": "Thắng",
+    "tag": "verb"
+  },
+  {
+    "front": "噛む",
+    "front_phonetic": "かむ",
+    "back": "Cắn,nhai",
+    "tag": "verb"
+  },
+  {
+    "front": "変わる",
+    "front_phonetic": "かわる",
+    "back": "Thay đổi",
+    "tag": "verb"
+  },
+  {
+    "front": "頑張る",
+    "front_phonetic": "がんばる",
+    "back": "Cố gắng",
+    "tag": "verb"
+  },
+  {
+    "front": "気がつく / 気づく",
+    "front_phonetic": "きがつく / きづく",
+    "back": "Để ý, phát hiện ra",
+    "tag": "verb"
+  },
+  {
+    "front": "決まる",
+    "front_phonetic": "きまる",
+    "back": "Được quyết định",
+    "tag": "verb"
+  },
+  {
+    "front": "蹴る",
+    "front_phonetic": "ける",
+    "back": "Đá, đạp",
+    "tag": "verb"
+  },
+  {
+    "front": "困る",
+    "front_phonetic": "こまる",
+    "back": "Rắc rối, khó xử",
+    "tag": "verb"
+  },
+  {
+    "front": "込む",
+    "front_phonetic": "こむ",
+    "back": "Đông , tắc",
+    "tag": "verb"
+  },
+  {
+    "front": "壊す",
+    "front_phonetic": "こわす",
+    "back": "Làm hỏng",
+    "tag": "verb"
+  },
+  {
+    "front": "探す",
+    "front_phonetic": "さがす",
+    "back": "Tìm kiếm",
+    "tag": "verb"
+  },
+  {
+    "front": "咲く",
+    "front_phonetic": "さく",
+    "back": "Nở",
+    "tag": "verb"
+  },
+  {
+    "front": "誘う",
+    "front_phonetic": "さそう",
+    "back": "Mời, rủ",
+    "tag": "verb"
+  },
+  {
+    "front": "騒ぐ",
+    "front_phonetic": "さわぐ",
+    "back": "Làm ồn",
+    "tag": "verb"
+  },
+  {
+    "front": "触る",
+    "front_phonetic": "さわる",
+    "back": "Sờ, chạm",
+    "tag": "verb"
+  },
+  {
+    "front": "叱る",
+    "front_phonetic": "しかる",
+    "back": "Mắng",
+    "tag": "verb"
+  },
+  {
+    "front": "閉まる",
+    "front_phonetic": "しまる",
+    "back": "Đóng( tự động từ)",
+    "tag": "verb"
+  },
+  {
+    "front": "進む",
+    "front_phonetic": "すすむ",
+    "back": "Tiến lên, tiến triển",
+    "tag": "verb"
+  },
+  {
+    "front": "滑る",
+    "front_phonetic": "すべる",
+    "back": "Trơn, trượt",
+    "tag": "verb"
+  },
+  {
+    "front": "助かる",
+    "front_phonetic": "たすかる",
+    "back": "May quá, được giúp",
+    "tag": "verb"
+  },
+  {
+    "front": "楽しむ",
+    "front_phonetic": "たのしむ",
+    "back": "Vui",
+    "tag": "verb"
+  },
+  {
+    "front": "頼む",
+    "front_phonetic": "たのむ",
+    "back": "Nhờ vả",
+    "tag": "verb"
+  },
+  {
+    "front": "出す",
+    "front_phonetic": "だす",
+    "back": "Lấy ra, nộp",
+    "tag": "verb"
+  },
+  {
+    "front": "捕まる",
+    "front_phonetic": "つかまる",
+    "back": "Bắt, tóm, nắm vào, giữ lấy",
+    "tag": "verb"
+  },
+  {
+    "front": "付き合う",
+    "front_phonetic": "つきあう",
+    "back": "Hẹn hò",
+    "tag": "verb"
+  },
+  {
+    "front": "着く",
+    "front_phonetic": "つく",
+    "back": "Đến",
+    "tag": "verb"
+  },
+  {
+    "front": "包む",
+    "front_phonetic": "つつむ",
+    "back": "Bọc, gói",
+    "tag": "verb"
+  },
+  {
+    "front": "釣る",
+    "front_phonetic": "つる",
+    "back": "Câu cá",
+    "tag": "verb"
+  },
+  {
+    "front": "連れて行く",
+    "front_phonetic": "つれていく",
+    "back": "Dẫn đi",
+    "tag": "verb"
+  },
+  {
+    "front": "手伝う",
+    "front_phonetic": "てつだう",
+    "back": "Giúp",
+    "tag": "verb"
+  },
+  {
+    "front": "飛ぶ",
+    "front_phonetic": "とぶ",
+    "back": "Bay",
+    "tag": "verb"
+  }
+]

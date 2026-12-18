@@ -1,0 +1,362 @@
+[
+  {
+    "front": "Đồ uống",
+    "front_phonetic": "飲み物",
+    "back": "りょうり",
+    "tag": "noun"
+  },
+  {
+    "front": "Món ăn, nấu ăn",
+    "front_phonetic": "料理",
+    "back": "やさい",
+    "tag": "noun"
+  },
+  {
+    "front": "Rau",
+    "front_phonetic": "野菜",
+    "back": "たまねぎ",
+    "tag": "noun"
+  },
+  {
+    "front": "Hành lá",
+    "front_phonetic": "玉ねぎ",
+    "back": "にんじん",
+    "tag": "noun"
+  },
+  {
+    "front": "Cà rốt",
+    "front_phonetic": "人参",
+    "back": "なす",
+    "tag": "noun"
+  },
+  {
+    "front": "Cà",
+    "front_phonetic": "茄子",
+    "back": "こめ",
+    "tag": "noun"
+  },
+  {
+    "front": "Cơm, gạo",
+    "front_phonetic": "米",
+    "back": "ちょうしょく",
+    "tag": "noun"
+  },
+  {
+    "front": "Ăn sáng",
+    "front_phonetic": "朝食",
+    "back": "ちゅうしょく",
+    "tag": "noun"
+  },
+  {
+    "front": "Ăn trưa",
+    "front_phonetic": "昼食",
+    "back": "ゆうしょく",
+    "tag": "noun"
+  },
+  {
+    "front": "Ăn tối",
+    "front_phonetic": "夕食",
+    "back": "にく",
+    "tag": "noun"
+  },
+  {
+    "front": "Thịt",
+    "front_phonetic": "肉",
+    "back": "ぎゅうにく",
+    "tag": "noun"
+  },
+  {
+    "front": "Thịt bò",
+    "front_phonetic": "牛肉",
+    "back": "ぶたにく",
+    "tag": "noun"
+  },
+  {
+    "front": "Thịt lợn",
+    "front_phonetic": "豚肉",
+    "back": "とりにく",
+    "tag": "noun"
+  },
+  {
+    "front": "Thịt gà",
+    "front_phonetic": "鶏肉",
+    "back": "スープ",
+    "tag": "noun"
+  },
+  {
+    "front": "Súp",
+    "front_phonetic": "–",
+    "back": "サンドイッチ",
+    "tag": "noun"
+  },
+  {
+    "front": "Bánh sandwich",
+    "front_phonetic": "–",
+    "back": "サラダ",
+    "tag": "noun"
+  },
+  {
+    "front": "Salad",
+    "front_phonetic": "–",
+    "back": "ケーキ",
+    "tag": "noun"
+  },
+  {
+    "front": "Bánh ngọt",
+    "front_phonetic": "–",
+    "back": "おゆ",
+    "tag": "noun"
+  },
+  {
+    "front": "Nước nóng",
+    "front_phonetic": "お湯",
+    "back": "わしょく",
+    "tag": "noun"
+  },
+  {
+    "front": "Món ăn Nhật",
+    "front_phonetic": "–",
+    "back": "ようしょく",
+    "tag": "noun"
+  },
+  {
+    "front": "Món ăn kiểu Tây",
+    "front_phonetic": "洋食",
+    "back": "のりもの",
+    "tag": "noun"
+  },
+  {
+    "front": "Phương tiện đi lại",
+    "front_phonetic": "乗り物",
+    "back": "ふね",
+    "tag": "noun"
+  },
+  {
+    "front": "Thuyền, tàu thủy",
+    "front_phonetic": "船",
+    "back": "きゅうきゅうしゃ",
+    "tag": "noun"
+  },
+  {
+    "front": "Xe cấp cứu",
+    "front_phonetic": "救急車",
+    "back": "しょうぼうしゃ",
+    "tag": "noun"
+  },
+  {
+    "front": "Xe cứu hỏa",
+    "front_phonetic": "消防車",
+    "back": "しんかんせん",
+    "tag": "noun"
+  },
+  {
+    "front": "Shinkansen",
+    "front_phonetic": "新幹線",
+    "back": "ふつう（でんしゃ）",
+    "tag": "noun"
+  },
+  {
+    "front": "Tàu thường",
+    "front_phonetic": "普通（電車）",
+    "back": "きゅうこう（でんしゃ）",
+    "tag": "noun"
+  },
+  {
+    "front": "Tàu tốc hành",
+    "front_phonetic": "急行（電車）",
+    "back": "とっきゅう（でんしゃ）",
+    "tag": "noun"
+  },
+  {
+    "front": "Tàu tốc hành đặc biệt",
+    "front_phonetic": "特急（電車）",
+    "back": "ちかてつ",
+    "tag": "noun"
+  },
+  {
+    "front": "Tàu điện ngầm",
+    "front_phonetic": "地下鉄",
+    "back": "しんごう",
+    "tag": "noun"
+  },
+  {
+    "front": "Đèn tín hiệu",
+    "front_phonetic": "信号",
+    "back": "どうろ",
+    "tag": "noun"
+  },
+  {
+    "front": "Đường xá",
+    "front_phonetic": "道路",
+    "back": "こうつう",
+    "tag": "noun"
+  },
+  {
+    "front": "Giao thông",
+    "front_phonetic": "交通",
+    "back": "こうつうじゅうたい",
+    "tag": "noun"
+  },
+  {
+    "front": "Tắc đường",
+    "front_phonetic": "交通渋滞",
+    "back": "こうじちゅう",
+    "tag": "noun"
+  },
+  {
+    "front": "Đang thi công",
+    "front_phonetic": "工事中",
+    "back": "ふく",
+    "tag": "noun"
+  },
+  {
+    "front": "Quần áo",
+    "front_phonetic": "服",
+    "back": "ようふく",
+    "tag": "noun"
+  },
+  {
+    "front": "Quần áo kiểu tây",
+    "front_phonetic": "洋服",
+    "back": "わふく",
+    "tag": "noun"
+  },
+  {
+    "front": "Quần áo kiểu Nhật",
+    "front_phonetic": "和服",
+    "back": "コート",
+    "tag": "noun"
+  },
+  {
+    "front": "Áo khoác",
+    "front_phonetic": "–",
+    "back": "スカート",
+    "tag": "noun"
+  },
+  {
+    "front": "Váy ngắn",
+    "front_phonetic": "–",
+    "back": "セーター",
+    "tag": "noun"
+  },
+  {
+    "front": "Áo len",
+    "front_phonetic": "–",
+    "back": "マフラー",
+    "tag": "noun"
+  },
+  {
+    "front": "Khăn quàng cổ",
+    "front_phonetic": "–",
+    "back": "ぼうし",
+    "tag": "noun"
+  },
+  {
+    "front": "Mũ",
+    "front_phonetic": "帽子",
+    "back": "スーツ",
+    "tag": "noun"
+  },
+  {
+    "front": "Áo vest",
+    "front_phonetic": "–",
+    "back": "ドレス",
+    "tag": "noun"
+  },
+  {
+    "front": "Váy",
+    "front_phonetic": "–",
+    "back": "ゆびわ",
+    "tag": "noun"
+  },
+  {
+    "front": "Nhẫn",
+    "front_phonetic": "指輪",
+    "back": "てぶくろ",
+    "tag": "noun"
+  },
+  {
+    "front": "Gang tay",
+    "front_phonetic": "手袋",
+    "back": "うわぎ/ジャケット",
+    "tag": "noun"
+  },
+  {
+    "front": "Áo khoác",
+    "front_phonetic": "上着",
+    "back": "したぎ",
+    "tag": "noun"
+  },
+  {
+    "front": "Quần áo lót",
+    "front_phonetic": "下着",
+    "back": "ネクタイ",
+    "tag": "noun"
+  },
+  {
+    "front": "Cà vạt",
+    "front_phonetic": "–",
+    "back": "ズボン",
+    "tag": "noun"
+  },
+  {
+    "front": "Quần",
+    "front_phonetic": "–",
+    "back": "ブーツ",
+    "tag": "noun"
+  },
+  {
+    "front": "Ủng, giày đi mưa",
+    "front_phonetic": "–",
+    "back": "スニーカー",
+    "tag": "noun"
+  },
+  {
+    "front": "Giày thể thao",
+    "front_phonetic": "–",
+    "back": "ハイヒール",
+    "tag": "noun"
+  },
+  {
+    "front": "Giày cao gót",
+    "front_phonetic": "–",
+    "back": "サンダル",
+    "tag": "noun"
+  },
+  {
+    "front": "Sandal",
+    "front_phonetic": "–",
+    "back": "くつした",
+    "tag": "noun"
+  },
+  {
+    "front": "Tất",
+    "front_phonetic": "靴下",
+    "back": "ポケット",
+    "tag": "noun"
+  },
+  {
+    "front": "Túi áo, túi quần",
+    "front_phonetic": "–",
+    "back": "アクセサリー",
+    "tag": "noun"
+  },
+  {
+    "front": "Trang sức, phụ kiện",
+    "front_phonetic": "–",
+    "back": "めがね",
+    "tag": "noun"
+  },
+  {
+    "front": "Kính",
+    "front_phonetic": "眼鏡",
+    "back": "きた",
+    "tag": "noun"
+  },
+  {
+    "front": "Phía Bắc",
+    "front_phonetic": "北",
+    "back": "みなみ",
+    "tag": "noun"
+  }
+]

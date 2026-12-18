@@ -1,0 +1,282 @@
+[
+  {
+    "front": "日",
+    "front_phonetic": "ニチ, ジツ / ひ, -び, -か",
+    "back": "ngày, mặt trời",
+    "examples": ["今日はいい天気です。 (Hôm nay thời tiết đẹp.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "一",
+    "front_phonetic": "イチ / ひと(つ)",
+    "back": "một",
+    "examples": ["りんごを一つください。 (Cho tôi một quả táo.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "国",
+    "front_phonetic": "コク / くに",
+    "back": "đất nước, quốc qia",
+    "examples": ["あなたのお国はどこですか。 (Đất nước của bạn ở đâu?)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "人",
+    "front_phonetic": "ジン、 ニン / ひと",
+    "back": "người",
+    "examples": ["あそこに人がいます。 (Ở đằng kia có người.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "年",
+    "front_phonetic": "ネン / とし",
+    "back": "năm, tuổi",
+    "examples": ["私は今年二十歳です。 (Năm nay tôi 20 tuổi.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "大",
+    "front_phonetic": "ダイ、 タイ / おお(きい)",
+    "back": "to, lớn",
+    "examples": ["大きい犬がいます。 (Có một con chó lớn.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "十",
+    "front_phonetic": "ジュウ / とお、 と",
+    "back": "mười, 10",
+    "examples": ["机の上にペンが十本あります。 (Trên bàn có 10 cái bút.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "二",
+    "front_phonetic": "ニ、 ジ / ふた(つ)、 ふたたび",
+    "back": "hai, 2",
+    "examples": ["妹が二人います。 (Tôi có hai người em gái.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "本",
+    "front_phonetic": "ホン / もと",
+    "back": "sách, nguồn gốc, nguyên bản, bản chất",
+    "examples": ["これは私の本です。 (Đây là sách của tôi.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "中",
+    "front_phonetic": "チュウ / なか、 うち、 あた(る)",
+    "back": "bên trong, trung tâm",
+    "examples": ["かばんの中に本があります。 (Có quyển sách trong cặp.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "長",
+    "front_phonetic": "チョウ / なが(い)、 おさ",
+    "back": "dài, lâu",
+    "examples": ["この川は長いです。 (Con sông này dài.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "出",
+    "front_phonetic": "シュツ、 スイ / で(る)、 だ(す)、 い(でる)",
+    "back": "sự chảy ra, thoát ra",
+    "examples": ["部屋を出ます。 (Tôi rời khỏi phòng.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "三",
+    "front_phonetic": "サン / み(つ)",
+    "back": "ba, 3",
+    "examples": ["三時に会いましょう。 (Hãy gặp nhau lúc 3 giờ.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "時",
+    "front_phonetic": "ジ / とき、 -どき",
+    "back": "thời gian, lúc",
+    "examples": ["今、何時ですか。 (Bây giờ là mấy giờ?)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "行",
+    "front_phonetic": "コウ、 ギョウ、 アン / い(く)、 ゆ(く)、 おこな(う)",
+    "back": "đi, hành trình, thực hiện, dòng, hàng",
+    "examples": ["明日、学校に行きます。 (Ngày mai tôi sẽ đi học.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "見",
+    "front_phonetic": "ケン / み(る)、 み(せる)",
+    "back": "gặp, thấy",
+    "examples": ["テレビを見ます。 (Tôi xem ti vi.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "今",
+    "front_phonetic": "コン、 キン / いま",
+    "back": "nay, bây giờ",
+    "examples": ["今、忙しいです。 (Bây giờ tôi đang bận.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "月",
+    "front_phonetic": "ゲツ、 ガツ / つき",
+    "back": "tháng, mặt trăng",
+    "examples": ["月がきれいです。 (Mặt trăng đẹp quá.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "分",
+    "front_phonetic": "ブン、 フン、 ブ / わ(ける)",
+    "back": "phần, phút, phân chia, hiểu",
+    "examples": ["５分休みましょう。 (Hãy nghỉ 5 phút.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "後",
+    "front_phonetic": "ゴ、 コウ / のち、 うし(ろ)、 あと",
+    "back": "sau, phía sau",
+    "examples": ["授業の後で、図書館へ行きます。 (Sau buổi học tôi sẽ đến thư viện.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "前",
+    "front_phonetic": "ゼン / まえ",
+    "back": "trước, phía trước",
+    "examples": ["駅の前にスーパーがあります。 (Trước nhà ga có siêu thị.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "生",
+    "front_phonetic": "セイ、 ショウ / い(きる)、 う(む)、 お(う)、 は(える)、 なま",
+    "back": "sống, sinh đẻ",
+    "examples": ["私は学生です。 (Tôi là học sinh.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "五",
+    "front_phonetic": "ゴ / いつ(つ)",
+    "back": "năm, 5",
+    "examples": ["五時に起きます。 (Tôi thức dậy lúc 5 giờ.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "間",
+    "front_phonetic": "カン、 ケン / あいだ、 ま、 あい",
+    "back": "khoảng không gian",
+    "examples": ["AとBの間にあります。 (Nó nằm giữa A và B.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "上",
+    "front_phonetic": "ジョウ、 ショウ、 シャン / うえ、 うわ-、 かみ、 あ(げる)、 のぼ(る)、 たてまつ(る)",
+    "back": "đi lên, ở phía trên",
+    "examples": ["机の上にパソコンがあります。 (Có máy tính ở trên bàn.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "東",
+    "front_phonetic": "トウ / ひがし",
+    "back": "phía đông, phía đông",
+    "examples": ["太陽は東から昇ります。 (Mặt trời mọc từ hướng đông.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "四",
+    "front_phonetic": "シ / よ(つ)、 よん",
+    "back": "bốn, 4",
+    "examples": ["四月に日本へ行きます。 (Tôi sẽ đi Nhật vào tháng tư.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "金",
+    "front_phonetic": "キン、 コン、 ゴン / かね、 かな-、 -がね",
+    "back": "vàng, tiền",
+    "examples": ["金曜日にお酒を飲みます。 (Tôi uống rượu vào thứ sáu.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "九",
+    "front_phonetic": "キュウ、 ク / ここの(つ)",
+    "back": "chín, 9",
+    "examples": ["毎日九時に寝ます。 (Tôi ngủ lúc 9 giờ mỗi ngày.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "入",
+    "front_phonetic": "ニュウ / い(る)、はい(る)",
+    "back": "vào trong",
+    "examples": ["部屋に入ります。 (Tôi vào phòng.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "学",
+    "front_phonetic": "ガク / まな(ぶ)",
+    "back": "học hành",
+    "examples": ["大学で日本語を勉強します。 (Tôi học tiếng Nhật ở trường đại học.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "高",
+    "front_phonetic": "コウ / たか(い)",
+    "back": "cao, đắt tiền",
+    "examples": ["この時計は高いです。 (Cái đồng hồ này đắt.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "円",
+    "front_phonetic": "エン / まる(い)",
+    "back": "đồng yên, tròn.",
+    "examples": ["百円を貸してください。 (Cho tôi vay 100 yên.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "子",
+    "front_phonetic": "シ、 ス、 ツ / こ、 ね",
+    "back": "con, đứa trẻ",
+    "examples": ["公園で子供が遊んでいます。 (Trẻ em đang chơi trong công viên.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "外",
+    "front_phonetic": "ガイ、 ゲ / そと、 ほか、 はず(す)、 と-",
+    "back": "bên ngoài",
+    "examples": ["外は寒いです。 (Bên ngoài trời lạnh.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "八",
+    "front_phonetic": "ハチ / や(つ)、 よう",
+    "back": "tám, 8",
+    "examples": ["八時に家を出ます。 (Tôi rời khỏi nhà lúc 8 giờ.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "六",
+    "front_phonetic": "ロク / む(つ)、 むい",
+    "back": "sáu, 6",
+    "examples": ["毎朝六時に起きます。 (Mỗi sáng tôi thức dậy lúc 6 giờ.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "下",
+    "front_phonetic": "カ、 ゲ / した、 しも、 もと、 さ(げる)、 くだ(る)、 お(ろす)",
+    "back": "đi xuống, ở bên dưới",
+    "examples": ["机の下に猫がいます。 (Dưới bàn có con mèo.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "来",
+    "front_phonetic": "ライ、 タイ / く.る、 きた.る、 き、 こ",
+    "back": "đến, đến nơi",
+    "examples": ["来週、友達が来ます。 (Tuần sau bạn tôi sẽ đến.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  },
+  {
+    "front": "気",
+    "front_phonetic": "キ、 ケ / いき",
+    "back": "khí, hơi, tinh thần",
+    "examples": ["今日は天気がいいです。 (Hôm nay thời tiết đẹp.)"],
+    "tags": ["jlpt-n5", "kanji"]
+  }
+]

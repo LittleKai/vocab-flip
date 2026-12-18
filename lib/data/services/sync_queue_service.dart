@@ -121,9 +121,16 @@ class SyncQueueService {
     int batchCount = 0;
 
     try {
+      final existingQuarantined = await _syncQueueDao.getQuarantinedItems();
+      for (final q in existingQuarantined) {
+        blockedEntityIds.add(q.entityId);
+      }
+
       while (batchCount < _maxBatchesPerDrain) {
-        final pendingItems =
-            await _syncQueueDao.getPendingItems(limit: _batchSize);
+        final pendingItems = await _syncQueueDao.getPendingItems(
+          limit: _batchSize,
+          excludeIds: skippedItemIds,
+        );
         if (AlphaAuthSession().userId != owner) {
           stoppedByAccountSwitch = true;
           break;
@@ -155,6 +162,7 @@ class SyncQueueService {
               (parentDeckId != null &&
                   parentDeckId.isNotEmpty &&
                   blockedEntityIds.contains(parentDeckId))) {
+            blockedEntityIds.add(item.entityId);
             skippedItemIds.add(item.id);
             blockedSkippedItemIds.add(item.id);
             continue;
@@ -407,6 +415,7 @@ class SyncQueueService {
       if (value == '' &&
           const {
             'description',
+            'source_card_id',
             'front_phonetic',
             'example',
             'notes',
@@ -430,6 +439,9 @@ class SyncQueueService {
     return payload.entries.every((entry) {
       final key = entry.key as String;
       if (key == 'created_at' || key == 'updated_at') return true;
+      if (key == 'source_card_id' && !remote.containsKey('source_card_id')) {
+        return true;
+      }
       return remote.containsKey(key) &&
           comparable(key, entry.value) == comparable(key, remote[key]);
     });

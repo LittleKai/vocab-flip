@@ -1,0 +1,722 @@
+[
+  {
+    "front": "（朝）寝坊する",
+    "front_phonetic": "（あさ）ねぼうする",
+    "back": "Ngủ nướng",
+    "examples": [
+      "休みの日はいつも朝寝坊する。(Ngày nghỉ tôi lúc nào cũng ngủ nướng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "迎えに来る",
+    "front_phonetic": "むかえにくる",
+    "back": "Đến đón",
+    "examples": [
+      "駅まで友達が迎えに来てくれた。(Bạn đã đến tận ga để đón tôi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "化粧する",
+    "front_phonetic": "けしょうする",
+    "back": "Trang điểm",
+    "examples": [
+      "毎朝出かける前に化粧します。(Mỗi sáng trước khi ra ngoài tôi đều trang điểm.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "失敗する",
+    "front_phonetic": "しっぱいする",
+    "back": "Thất bại",
+    "examples": [
+      "試験に失敗してしまった。(Tôi đã thất bại trong kỳ thi mất rồi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "我慢する",
+    "front_phonetic": "がまんする",
+    "back": "Chịu đựng, nhẫn nhịn",
+    "examples": [
+      "痛いですが、少し我慢してください。(Tuy đau nhưng hãy chịu đựng một chút nhé.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "世話をする",
+    "front_phonetic": "せわをする",
+    "back": "Chăm sóc, giúp đỡ",
+    "examples": [
+      "両親の世話をするのは子供の義務だ。(Chăm sóc bố mẹ là nghĩa vụ của con cái.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "緊張する",
+    "front_phonetic": "きんちょうする",
+    "back": "Lo lắng, hồi hộp",
+    "examples": [
+      "面接の前はとても緊張しました。(Trước buổi phỏng vấn tôi đã rất hồi hộp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "ダイエットする",
+    "front_phonetic": "ダイエットする",
+    "back": "Giảm cân",
+    "examples": [
+      "夏に向けてダイエットするつもりです。(Tôi định sẽ giảm cân để chuẩn bị cho mùa hè.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "留学する",
+    "front_phonetic": "りゅうがくする",
+    "back": "Du học",
+    "examples": [
+      "来年、日本へ留学する予定です。(Năm sau tôi dự định đi du học Nhật Bản.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "紹介する",
+    "front_phonetic": "しょうかいする",
+    "back": "Giới thiệu",
+    "examples": [
+      "友達に私の兄を紹介しました。(Tôi đã giới thiệu anh trai tôi với bạn bè.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "復習する",
+    "front_phonetic": "ふくしゅうする",
+    "back": "Ôn tập",
+    "examples": [
+      "家に帰ったら、必ず漢字を復習します。(Sau khi về nhà, tôi chắc chắn sẽ ôn tập chữ Kanji.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "嬉しい",
+    "front_phonetic": "うれしい",
+    "back": "Vui",
+    "examples": [
+      "テストに合格して、とても嬉しいです。(Thi đỗ nên tôi rất vui.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "悲しい",
+    "front_phonetic": "かなしい",
+    "back": "Buồn, đau thương",
+    "examples": [
+      "ペットが死んでしまって悲しいです。(Thú cưng chết mất nên tôi rất buồn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "寂しい",
+    "front_phonetic": "さびしい",
+    "back": "Buồn, cô đơn",
+    "examples": [
+      "一人暮らしは時々寂しいです。(Sống một mình thỉnh thoảng cũng buồn tủi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "つまらない",
+    "front_phonetic": "つまらない",
+    "back": "Nhàm chán",
+    "examples": [
+      "この映画はつまらないから、見たくない。(Bộ phim này chán lắm nên tôi không muốn xem.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "すごい",
+    "front_phonetic": "すごい",
+    "back": "Tuyệt vời",
+    "examples": [
+      "彼の日本語は本当にすごいですね。(Tiếng Nhật của anh ấy thật sự rất tuyệt vời nhỉ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "素晴らしい",
+    "front_phonetic": "すばらしい",
+    "back": "Tuyệt vời",
+    "examples": [
+      "富士山の景色は素晴らしいです。(Cảnh sắc của núi Phú Sĩ thật tuyệt vời.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "怖い",
+    "front_phonetic": "こわい",
+    "back": "Sợ",
+    "examples": [
+      "一人で夜道を歩くのは怖いです。(Đi bộ trên đường tối một mình rất đáng sợ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "美味しい",
+    "front_phonetic": "おいしい",
+    "back": "Ngon",
+    "examples": [
+      "母が作ったケーキはとても美味しいです。(Bánh kem mẹ làm rất ngon.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "まずい",
+    "front_phonetic": "まずい",
+    "back": "Dở( món ăn), tệ",
+    "examples": [
+      "この店の料理はまずいですね。(Đồ ăn của quán này dở tệ nhỉ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "深い",
+    "front_phonetic": "ふかい",
+    "back": "Sâu",
+    "examples": [
+      "この川は深いから、泳がないでください。(Con sông này sâu lắm nên đừng bơi nhé.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "浅い",
+    "front_phonetic": "あさい",
+    "back": "Nông, cạn",
+    "examples": [
+      "ここは海が浅いので、子供でも遊べます。(Chỗ này biển nông nên trẻ em cũng có thể chơi được.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "強い",
+    "front_phonetic": "つよい",
+    "back": "Mạnh",
+    "examples": [
+      "今日は風が強いから、気を付けて。(Hôm nay gió mạnh nên hãy cẩn thận nhé.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "弱い",
+    "front_phonetic": "よわい",
+    "back": "Yếu",
+    "examples": [
+      "私はお酒に弱いので、あまり飲めません。(Tôi tửu lượng kém nên không thể uống nhiều.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "硬い",
+    "front_phonetic": "かたい",
+    "back": "Cứng",
+    "examples": [
+      "この肉は硬くて食べられない。(Thịt này dai quá không thể ăn được.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "柔らかい",
+    "front_phonetic": "やわらかい",
+    "back": "Mềm",
+    "examples": [
+      "このパンはとても柔らかくて美味しいです。(Bánh mì này rất mềm và ngon.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "うるさい",
+    "front_phonetic": "うるさい",
+    "back": "Ồn ào",
+    "examples": [
+      "外の工事の音がうるさくて、勉強できない。(Tiếng công trường bên ngoài ồn ào quá không thể học được.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "優しい",
+    "front_phonetic": "やさしい",
+    "back": "Tình cảm, hiền lành",
+    "examples": [
+      "彼女はとても優しくて、親切な人です。(Cô ấy là một người rất hiền lành và tốt bụng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "厳しい",
+    "front_phonetic": "きびしい",
+    "back": "Nghiêm khắc, khó tính",
+    "examples": [
+      "私たちの先生は規則に厳しいです。(Giáo viên của chúng tôi rất nghiêm khắc với nội quy.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "若い",
+    "front_phonetic": "わかい",
+    "back": "Trẻ",
+    "examples": [
+      "彼はまだ若いから、経験が少ない。(Anh ấy vẫn còn trẻ nên ít kinh nghiệm.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "長い",
+    "front_phonetic": "ながい",
+    "back": "Dài",
+    "examples": [
+      "日本は南北に長い国です。(Nhật Bản là một đất nước trải dài từ Bắc xuống Nam.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "短い",
+    "front_phonetic": "みじかい",
+    "back": "Ngắn",
+    "examples": [
+      "冬は昼の時間が短いです。(Vào mùa đông, thời gian ban ngày rất ngắn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "珍しい",
+    "front_phonetic": "めずらしい",
+    "back": "Hiếm",
+    "examples": [
+      "こんな雪が降るのはこの辺りでは珍しい。(Tuyết rơi thế này ở vùng này rất hiếm.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "美しい",
+    "front_phonetic": "うつくしい",
+    "back": "Đẹp",
+    "examples": [
+      "京都には美しいお寺がたくさんあります。(Ở Kyoto có rất nhiều ngôi chùa đẹp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "気持ちがいい",
+    "front_phonetic": "きもちがいい",
+    "back": "Cảm thấy tốt, dễ chịu",
+    "examples": [
+      "今日は天気が良くて、風が気持ちがいい。(Hôm nay thời tiết đẹp, gió thổi rất dễ chịu.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "暖かい",
+    "front_phonetic": "あたたかい",
+    "back": "Ấm áp",
+    "examples": [
+      "春になって、だんだん暖かくなりました。(Mùa xuân đến, trời đã dần trở nên ấm áp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "涼しい",
+    "front_phonetic": "すずしい",
+    "back": "Mát mẻ",
+    "examples": [
+      "秋になると、風が涼しくなります。(Khi mùa thu đến, gió sẽ trở nên mát mẻ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "青い",
+    "front_phonetic": "あおい",
+    "back": "Xanh dương",
+    "examples": [
+      "空がとても青くてきれいです。(Bầu trời rất xanh và đẹp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "赤い",
+    "front_phonetic": "あかい",
+    "back": "Đỏ",
+    "examples": [
+      "このりんごは赤くて美味しそうです。(Quả táo này đỏ và trông có vẻ ngon.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "黒い",
+    "front_phonetic": "くろい",
+    "back": "Đen",
+    "examples": [
+      "彼はいつも黒い服を着ています。(Anh ấy lúc nào cũng mặc quần áo màu đen.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "白い",
+    "front_phonetic": "しろい",
+    "back": "Trắng",
+    "examples": [
+      "冬になると、白い雪が降ります。(Khi mùa đông đến, tuyết trắng sẽ rơi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "明るい",
+    "front_phonetic": "あかるい",
+    "back": "Sáng sủa, vui vẻ",
+    "examples": [
+      "私の部屋は南向きでとても明るいです。(Phòng của tôi hướng nam nên rất sáng sủa.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "暗い",
+    "front_phonetic": "くらい",
+    "back": "Tối",
+    "examples": [
+      "外が暗くなったから、帰りましょう。(Bên ngoài đã tối rồi nên chúng ta về thôi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "重い",
+    "front_phonetic": "おもい",
+    "back": "Nặng",
+    "examples": [
+      "この荷物は重いので、手伝ってください。(Hành lý này nặng nên hãy giúp tôi với.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "軽い",
+    "front_phonetic": "かるい",
+    "back": "Nhẹ",
+    "examples": [
+      "このパソコンはとても軽くて便利です。(Cái máy tính này rất nhẹ và tiện lợi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "近い",
+    "front_phonetic": "ちかい",
+    "back": "Gần",
+    "examples": [
+      "駅から家まで近いです。(Từ nhà đến ga rất gần.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "遠い",
+    "front_phonetic": "とおい",
+    "back": "Xa",
+    "examples": [
+      "学校まで遠いので、自転車で通っています。(Đến trường xa nên tôi đi học bằng xe đạp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "頭がいい",
+    "front_phonetic": "あたまがいい",
+    "back": "Thông minh",
+    "examples": [
+      "彼は頭がいいので、すぐ覚えます。(Anh ấy rất thông minh nên nhớ ngay lập tức.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "正しい",
+    "front_phonetic": "ただしい",
+    "back": "Đúng, chính xác",
+    "examples": [
+      "この答えは正しいですか。(Câu trả lời này có đúng không?)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "楽しい",
+    "front_phonetic": "たのしい",
+    "back": "Vui vẻ",
+    "examples": [
+      "友達と遊ぶのはとても楽しいです。(Chơi cùng bạn bè rất vui.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "広い",
+    "front_phonetic": "ひろい",
+    "back": "Rộng",
+    "examples": [
+      "この公園はとても広くて綺麗です。(Công viên này rất rộng và đẹp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "狭い",
+    "front_phonetic": "せまい",
+    "back": "Hẹp",
+    "examples": [
+      "私の部屋は狭いですが、落ち着きます。(Phòng của tôi tuy hẹp nhưng lại rất thư thái.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "汚い",
+    "front_phonetic": "きたない",
+    "back": "Bẩn",
+    "examples": [
+      "服が汚いから、洗ってください。(Quần áo bẩn rồi nên hãy giặt đi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "羨ましい",
+    "front_phonetic": "うらやましい",
+    "back": "Ghen tị, thèm muốn",
+    "examples": [
+      "彼が新しい車を買ったので、羨ましいです。(Anh ấy đã mua xe mới nên tôi rất ghen tị.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "少ない",
+    "front_phonetic": "すくない",
+    "back": "Ít",
+    "examples": [
+      "今年の冬は雪が少ないです。(Mùa đông năm nay ít tuyết.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "気分が悪い",
+    "front_phonetic": "きぶんがわるい",
+    "back": "Cảm thấy không tốt",
+    "examples": [
+      "バスに酔って、気分が悪くなりました。(Tôi bị say xe buýt nên cảm thấy không khỏe.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "恥ずかしい",
+    "front_phonetic": "はずかしい",
+    "back": "Xấu hổ",
+    "examples": [
+      "みんなの前で転んで、とても恥ずかしかったです。(Bị ngã trước mặt mọi người nên tôi rất xấu hổ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "ひどい",
+    "front_phonetic": "ひどい",
+    "back": "Tồi tệ",
+    "examples": [
+      "今日はひどい雨が降っています。(Hôm nay trời đang mưa rất tồi tệ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "都合が悪い",
+    "front_phonetic": "つごうがわるい",
+    "back": "Không tiện",
+    "examples": [
+      "明日は都合が悪いので、明後日にしませんか。(Ngày mai tôi không tiện, chúng ta để đến ngày mốt nhé?)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  },
+  {
+    "front": "眠い",
+    "front_phonetic": "ねむい",
+    "back": "Buồn ngủ",
+    "examples": [
+      "昨日の夜はあまり寝ていないので、今日は眠いです。(Tối qua tôi không ngủ được nhiều nên hôm nay rất buồn ngủ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "adj-i"
+    ]
+  }
+]

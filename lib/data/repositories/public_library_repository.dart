@@ -319,12 +319,21 @@ class PublicLibraryRepository {
       }
     }
 
-    // Pass 2: Unambiguous legacy fallback (sourceCardId == null) by normalized front
+    // Pass 2: Fallback by normalized front when sourceCardId is missing or stale
+    // (e.g. legacy pre-v15 imports or older backends that regenerated _ids).
+    final publicCardIds = publicFlashcards
+        .map((c) => c.id)
+        .where((id) => id.isNotEmpty)
+        .toSet();
     final localFrontCounts = <String, int>{};
     final legacyLocalByFront = <String, Flashcard>{};
     for (final card in localFlashcards) {
       if (matchedLocalIds.contains(card.id)) continue;
-      if (card.sourceCardId != null && card.sourceCardId!.isNotEmpty) continue;
+      if (card.sourceCardId != null &&
+          card.sourceCardId!.isNotEmpty &&
+          publicCardIds.contains(card.sourceCardId)) {
+        continue;
+      }
       final key = normalizeFront(card.front);
       localFrontCounts[key] = (localFrontCounts[key] ?? 0) + 1;
       legacyLocalByFront[key] = card;
@@ -495,6 +504,7 @@ class PublicLibraryRepository {
     // Convert flashcards to maps with image URLs
     final flashcardMaps = flashcards
         .map((f) => {
+              'card_id': f.sourceCardId ?? f.id,
               'front': f.front,
               'front_phonetic': f.frontPhonetic,
               'back': f.back,
@@ -600,6 +610,7 @@ class PublicLibraryRepository {
 
       flashcardMaps = flashcards
           .map((f) => {
+                'card_id': f.sourceCardId ?? f.id,
                 'front': f.front,
                 'front_phonetic': f.frontPhonetic,
                 'back': f.back,

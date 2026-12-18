@@ -114,6 +114,18 @@ try {
     Set-Content -Path (Join-Path $WebMirror "index.html") -Value "<html>stale</html>" -NoNewline
     & powershell -NoProfile -File $VerifyScriptPath -Targets "web" -WebBuildDir $WebBuild -WebMirrorDir $WebMirror | Out-Null
     if ($LASTEXITCODE -eq 0) { throw "verify-release-artifacts.ps1 should fail on web mirror drift" }
+
+    # Case D: Unsigned APK fails under -StrictSigning (and never reports [OK])
+    $UnsignedApk = Join-Path $ReleaseDir "vocabflip-unsigned.apk"
+    Copy-Item $ZipPath $UnsignedApk -Force
+    $ErrorActionPreference = 'Continue'
+    $UnsignedOut = (& powershell -NoProfile -File $VerifyScriptPath -Targets "android" -ApkPath $UnsignedApk -StrictSigning 2>&1 | ForEach-Object { "$_" }) -join "`n"
+    $UnsignedExit = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+    if ($UnsignedExit -eq 0) { throw "verify-release-artifacts.ps1 must fail on unsigned APK with -StrictSigning" }
+    if ($UnsignedOut -match 'APK signing certificate.*(non-debug|verified)') {
+        throw "verify-release-artifacts.ps1 reported [OK] signing on an unsigned APK"
+    }
 } finally {
     if (Test-Path $TempRoot) {
         Remove-Item $TempRoot -Recurse -Force -ErrorAction SilentlyContinue

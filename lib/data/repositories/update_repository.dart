@@ -129,8 +129,16 @@ class UpdateRepository {
   }
 
   /// Extract the downloaded update
-  Future<String?> extractUpdate(String zipPath) async {
-    return _installService.extractUpdate(zipPath);
+  Future<String?> extractUpdate(
+    String zipPath, {
+    String? expectedSha256,
+    bool requireDigest = true,
+  }) async {
+    return _installService.extractUpdate(
+      zipPath,
+      expectedSha256: expectedSha256,
+      requireDigest: requireDigest,
+    );
   }
 
   /// Verify the update is valid

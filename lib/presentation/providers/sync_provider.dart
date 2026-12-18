@@ -89,6 +89,9 @@ class SyncProvider extends ChangeNotifier {
     try {
       _pendingQueueCount = await _syncQueueService.getPendingCount();
       _quarantinedItems = await _syncQueueService.getQuarantinedItems();
+      if (_pendingQueueCount == 0 && _quarantinedItems.isEmpty) {
+        _lastSyncError = null;
+      }
       notifyListeners();
     } catch (e) {
       debugPrint('Error refreshing sync queue health: $e');
@@ -161,19 +164,21 @@ class SyncProvider extends ChangeNotifier {
   }
 
   /// Check for updates on all imported decks
-  Future<void> checkForUpdates() async {
+  Future<void> checkForUpdates({bool drainQueue = true}) async {
     _state = SyncState.checking;
     _error = null;
     notifyListeners();
 
     try {
       // Opportunistically push offline changes when checking for updates
-      try {
-        final summary = await _syncQueueService.syncPendingItems();
-        _applyDrainSummary(summary);
-        await _reloadQuarantinedItemsQuietly();
-      } catch (e) {
-        debugPrint('SyncQueue push failed during check: $e');
+      if (drainQueue) {
+        try {
+          final summary = await _syncQueueService.syncPendingItems();
+          _applyDrainSummary(summary);
+          await _reloadQuarantinedItemsQuietly();
+        } catch (e) {
+          debugPrint('SyncQueue push failed during check: $e');
+        }
       }
 
       final updates = await _repository.checkForUpdates();

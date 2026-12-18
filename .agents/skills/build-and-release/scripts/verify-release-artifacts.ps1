@@ -287,33 +287,66 @@ if (($TargetList -contains "android") -or ($TargetList -contains "apk") -or $Apk
 
             # Inspect APK signing certificate
             $CertOutput = ""
+            $SignerExitCode = 0
+            $SignerVerified = $false
             $ApkSigner = Find-ApkSigner
             $KeyTool = Get-Command keytool -ErrorAction SilentlyContinue
 
             if ($ApkSigner) {
-                $CertOutput = (& $ApkSigner verify --print-certs $ApkItem.FullName 2>&1) -join "`n"
+                $PrevEap = $ErrorActionPreference
+                $ErrorActionPreference = "Continue"
+                try {
+                    $CertOutput = (& $ApkSigner verify --print-certs $ApkItem.FullName 2>&1 | ForEach-Object { "$_" }) -join "`n"
+                    $SignerExitCode = $LASTEXITCODE
+                } finally {
+                    $ErrorActionPreference = $PrevEap
+                }
                 Write-Host "Signing details (apksigner):" -ForegroundColor Gray
                 Write-Host $CertOutput
+                if ($SignerExitCode -ne 0 -or $CertOutput -match 'DOES NOT VERIFY|ERROR:' -or $CertOutput -notmatch 'Signer #1') {
+                    $Failures += "APK signature verification failed (apksigner exit $SignerExitCode)"
+                    Write-Err "APK signature verification failed (apksigner exit $SignerExitCode)"
+                } else {
+                    $SignerVerified = $true
+                }
             } elseif ($KeyTool) {
-                $CertOutput = (& $KeyTool.Source -printcert -jarfile $ApkItem.FullName 2>&1) -join "`n"
+                $PrevEap = $ErrorActionPreference
+                $ErrorActionPreference = "Continue"
+                try {
+                    $CertOutput = (& $KeyTool.Source -printcert -jarfile $ApkItem.FullName 2>&1 | ForEach-Object { "$_" }) -join "`n"
+                    $SignerExitCode = $LASTEXITCODE
+                } finally {
+                    $ErrorActionPreference = $PrevEap
+                }
                 Write-Host "Signing details (keytool):" -ForegroundColor Gray
                 Write-Host $CertOutput
+                if ($SignerExitCode -ne 0 -or $CertOutput -match 'Not a signed jar file|keytool error' -or $CertOutput -notmatch 'Owner:') {
+                    $Failures += "APK signature verification failed (keytool exit $SignerExitCode)"
+                    Write-Err "APK signature verification failed (keytool exit $SignerExitCode)"
+                } else {
+                    $SignerVerified = $true
+                }
             } else {
                 Write-Warn "Neither apksigner nor keytool found on PATH; APK certificate could not be inspected."
+                if ($StrictSigning) {
+                    $Failures += "Cannot verify APK signature (-StrictSigning enabled): neither apksigner nor keytool found on PATH"
+                }
             }
 
-            if ($CertOutput -match 'CN\s*=\s*Android Debug') {
-                Write-Host ""
-                Write-Host "================================================================" -ForegroundColor Yellow
-                Write-Host " [WARNING] APK IS SIGNED WITH THE ANDROID DEBUG CERTIFICATE!    " -ForegroundColor Yellow
-                Write-Host " Configure release keystore signing before public distribution. " -ForegroundColor Yellow
-                Write-Host "================================================================" -ForegroundColor Yellow
-                Write-Host ""
-                if ($StrictSigning) {
-                    $Failures += "Android APK is signed with Android Debug certificate (-StrictSigning enabled)"
+            if ($SignerVerified) {
+                if ($CertOutput -match 'CN\s*=\s*Android Debug') {
+                    Write-Host ""
+                    Write-Host "================================================================" -ForegroundColor Yellow
+                    Write-Host " [WARNING] APK IS SIGNED WITH THE ANDROID DEBUG CERTIFICATE!    " -ForegroundColor Yellow
+                    Write-Host " Configure release keystore signing before public distribution. " -ForegroundColor Yellow
+                    Write-Host "================================================================" -ForegroundColor Yellow
+                    Write-Host ""
+                    if ($StrictSigning) {
+                        $Failures += "Android APK is signed with Android Debug certificate (-StrictSigning enabled)"
+                    }
+                } else {
+                    Write-Ok "APK signing certificate verified (non-debug)"
                 }
-            } elseif ($CertOutput) {
-                Write-Ok "APK signing certificate is non-debug"
             }
         }
     }

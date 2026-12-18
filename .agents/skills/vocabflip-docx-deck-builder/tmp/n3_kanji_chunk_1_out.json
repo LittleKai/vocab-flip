@@ -1,0 +1,452 @@
+[
+  {
+    "front": "横",
+    "front_phonetic": "おう / よこ",
+    "back": "mặt, bề ngang",
+    "examples": [
+      "横断歩道を渡るときは、左右をよく見てください。(Khi băng qua vạch qua đường, hãy nhìn kỹ trái phải.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "央",
+    "front_phonetic": "おう",
+    "back": "trung tâm",
+    "examples": [
+      "この町の中央には大きな公園があります。(Ở trung tâm thị trấn này có một công viên lớn.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "温",
+    "front_phonetic": "おん / あたた（かい）",
+    "back": "ấm, nhiệt độ",
+    "examples": [
+      "地球の温度が年々上がっている。(Nhiệt độ của Trái Đất đang tăng lên hàng năm.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "化",
+    "front_phonetic": "か、け / ば（ける）",
+    "back": "biến đổi, hóa thành",
+    "examples": [
+      "日本の文化についてもっと知りたいです。(Tôi muốn biết thêm về văn hóa Nhật Bản.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "荷",
+    "front_phonetic": "か / に",
+    "back": "chuyến hàng, hành lý",
+    "examples": [
+      "旅行の荷物を準備するのに時間がかかりました。(Tôi đã mất nhiều thời gian để chuẩn bị hành lý cho chuyến du lịch.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "階",
+    "front_phonetic": "かい",
+    "back": "tầng, thứ bậc, bậc",
+    "examples": [
+      "エレベーターが故障しているので、階段を使ってください。(Vì thang máy đang hỏng, xin vui lòng sử dụng cầu thang bộ.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "感",
+    "front_phonetic": "かん",
+    "back": "cảm giác",
+    "examples": [
+      "いつも手伝ってくれる友達に感謝しています。(Tôi rất biết ơn người bạn lúc nào cũng giúp đỡ tôi.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "岸",
+    "front_phonetic": "がん / きし",
+    "back": "bờ biển",
+    "examples": [
+      "週末は家族と一緒に海岸を散歩しました。(Cuối tuần tôi đã đi dạo trên bờ biển cùng gia đình.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "期",
+    "front_phonetic": "き、ご",
+    "back": "kì, thời gian",
+    "examples": [
+      "試験の期間中は、図書館がとても混みます。(Trong thời gian thi, thư viện rất đông đúc.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "客",
+    "front_phonetic": "きゃく、かく",
+    "back": "khách, khách hàng",
+    "examples": [
+      "このレストランはいつもお客様でいっぱいです。(Nhà hàng này lúc nào cũng đầy khách.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "球",
+    "front_phonetic": "きゅう / たま",
+    "back": "quả cầu, cầu",
+    "examples": [
+      "私たちは地球の環境を守らなければなりません。(Chúng ta phải bảo vệ môi trường của Trái Đất.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "級",
+    "front_phonetic": "きゅう",
+    "back": "cấp độ",
+    "examples": [
+      "彼は高級な車を運転しています。(Anh ấy đang lái một chiếc xe hơi cao cấp.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "橋",
+    "front_phonetic": "きょう / はし",
+    "back": "cái cầu",
+    "examples": [
+      "あの歩道橋を渡って、まっすぐ行くと駅があります。(Băng qua cây cầu vượt dành cho người đi bộ kia, đi thẳng là tới nhà ga.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "局",
+    "front_phonetic": "きょく",
+    "back": "cục",
+    "examples": [
+      "荷物を送るために郵便局へ行きました。(Tôi đã đến bưu điện để gửi hành lý.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "曲",
+    "front_phonetic": "きょく / ま（がる）",
+    "back": "bản nhạc, rẽ/quẹo",
+    "examples": [
+      "あの角を右に曲がると、銀行があります。(Rẽ phải ở góc kia là sẽ thấy ngân hàng.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "苦",
+    "front_phonetic": "く / くる（しい）、にが（い）",
+    "back": "khốn khổ, cay đắng",
+    "examples": [
+      "彼は若い頃にいろいろな苦労をしたそうだ。(Nghe nói hồi trẻ anh ấy đã trải qua nhiều gian khổ.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "具",
+    "front_phonetic": "ぐ",
+    "back": "dụng cụ",
+    "examples": [
+      "新しいアパートに引っ越したので、家具を買いました。(Vì đã chuyển đến căn hộ mới nên tôi đã mua đồ nội thất.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "君",
+    "front_phonetic": "くん / きみ",
+    "back": "quân, cậu/bạn/anh…(ngôi thứ 2)",
+    "examples": [
+      "田中君、今日の会議の資料を作ってくれますか。(Tanaka này, cậu có thể làm tài liệu cho cuộc họp hôm nay giúp tôi không?)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "係",
+    "front_phonetic": "けい / かか（る）、かかり",
+    "back": "có quan hệ, phụ trách",
+    "examples": [
+      "私は彼と全く関係がありません。(Tôi hoàn toàn không có quan hệ gì với anh ta.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "血",
+    "front_phonetic": "けつ / ち",
+    "back": "máu",
+    "examples": [
+      "怪我をして、血がたくさん出ました。(Vì bị thương nên tôi bị chảy rất nhiều máu.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "決",
+    "front_phonetic": "けつ / き（める）",
+    "back": "quyết định",
+    "examples": [
+      "来年、日本へ留学することを決定しました。(Tôi đã quyết định sẽ đi du học Nhật Bản vào năm sau.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "湖",
+    "front_phonetic": "こ / みずうみ",
+    "back": "hồ",
+    "examples": [
+      "富士山の近くには美しい湖があります。(Gần núi Phú Sĩ có một cái hồ rất đẹp.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "庫",
+    "front_phonetic": "こ、く",
+    "back": "nhà kho",
+    "examples": [
+      "牛乳は冷蔵庫に入れておいてください。(Hãy để sữa bò vào trong tủ lạnh nhé.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "向",
+    "front_phonetic": "こう / む（く）",
+    "back": "tiến về, hướng về",
+    "examples": [
+      "駅に向かって歩いていると、雨が降ってきました。(Đang đi bộ hướng về phía nhà ga thì trời đổ mưa.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "幸",
+    "front_phonetic": "こう / さいわ（い）、しあわ（せ）、さち",
+    "back": "may mắn, hạnh phúc",
+    "examples": [
+      "家族みんなが健康でいることが、一番の幸せです。(Mọi người trong gia đình đều khỏe mạnh là niềm hạnh phúc lớn nhất.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "港",
+    "front_phonetic": "こう / みなと",
+    "back": "cảng",
+    "examples": [
+      "明日の朝、空港へ友達を迎えに行きます。(Sáng mai tôi sẽ ra sân bay đón bạn.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "号",
+    "front_phonetic": "ごう",
+    "back": "số, biển hiệu, dấu hiệu",
+    "examples": [
+      "交差点の信号が赤に変わりました。(Đèn giao thông ở ngã tư đã chuyển sang màu đỏ.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "根",
+    "front_phonetic": "こん / ね",
+    "back": "gốc rễ",
+    "examples": [
+      "台風で家の屋根が飛んでしまいました。(Mái nhà đã bị bay mất do cơn bão.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "祭",
+    "front_phonetic": "さい / まつり",
+    "back": "lễ hội",
+    "examples": [
+      "秋には学校で文化祭が開かれます。(Vào mùa thu, lễ hội văn hóa sẽ được tổ chức ở trường.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "皿",
+    "front_phonetic": "さら",
+    "back": "đĩa",
+    "examples": [
+      "食事の前に、テーブルにお皿を並べてください。(Trước bữa ăn, hãy xếp đĩa lên bàn.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "指",
+    "front_phonetic": "し / ゆび、さ（す）",
+    "back": "ngón tay, chỉ (trỏ)",
+    "examples": [
+      "先生の指示に従って行動してください。(Hãy hành động theo sự chỉ thị của giáo viên.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "歯",
+    "front_phonetic": "し / は",
+    "back": "răng",
+    "examples": [
+      "歯が痛いので、午後から歯医者へ行きます。(Vì đau răng nên chiều nay tôi sẽ đi nha sĩ.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "次",
+    "front_phonetic": "じ、し / つぎ、つ（ぐ）",
+    "back": "tiếp theo",
+    "examples": [
+      "次回の会議は来週の水曜日に行われます。(Cuộc họp lần tới sẽ được tổ chức vào thứ Tư tuần sau.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "式",
+    "front_phonetic": "しき",
+    "back": "phong cách, nghi lễ",
+    "examples": [
+      "明日は大学の入学式に出席します。(Ngày mai tôi sẽ tham dự lễ nhập học của trường đại học.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "実",
+    "front_phonetic": "じつ / み、みの（る）",
+    "back": "sự thực, quả",
+    "examples": [
+      "彼の言っていることは事実ではありません。(Những gì anh ta đang nói không phải là sự thật.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "取",
+    "front_phonetic": "しゅ / とる",
+    "back": "lấy đi",
+    "examples": [
+      "運転免許を取得するために、学校に通っています。(Tôi đang đi học để lấy bằng lái xe.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "守",
+    "front_phonetic": "しゅ、す / まも（る）、も（り）",
+    "back": "bảo vệ",
+    "examples": [
+      "交通ルールを守るのは当然のことです。(Việc tuân thủ luật giao thông là điều đương nhiên.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "酒",
+    "front_phonetic": "しゅ / さけ、さか",
+    "back": "rượu",
+    "examples": [
+      "未成年の飲酒は法律で禁止されています。(Việc uống rượu của người chưa thành niên bị pháp luật nghiêm cấm.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "受",
+    "front_phonetic": "じゅ / う（ける）",
+    "back": "nhận",
+    "examples": [
+      "大学を受験するために、毎日遅くまで勉強しています。(Để dự thi vào đại học, ngày nào tôi cũng học đến khuya.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "州",
+    "front_phonetic": "しゅう / す",
+    "back": "bang",
+    "examples": [
+      "来月、仕事で九州へ出張します。(Tháng sau tôi sẽ đi công tác ở Kyushu.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "拾",
+    "front_phonetic": "しゅう、じゅう / ひろ（う）",
+    "back": "nhặt",
+    "examples": [
+      "道で財布を拾ったので、交番に届けました。(Vì nhặt được ví trên đường nên tôi đã giao cho đồn cảnh sát.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "宿",
+    "front_phonetic": "しゅく / やど、やど（る）",
+    "back": "chỗ trọ",
+    "examples": [
+      "今日中にこの宿題を終わらせなければなりません。(Tôi phải làm xong bài tập về nhà này trong ngày hôm nay.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "助",
+    "front_phonetic": "じょ / たす（ける）、すけ",
+    "back": "cứu, giúp đỡ",
+    "examples": [
+      "困っている人を助けるのは良いことです。(Giúp đỡ người đang gặp khó khăn là một việc tốt.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "商",
+    "front_phonetic": "しょう / あきな（う）",
+    "back": "thương mại, buôn bán",
+    "examples": [
+      "この店では、様々な商品を取り扱っています。(Cửa hàng này bán rất nhiều loại sản phẩm khác nhau.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "章",
+    "front_phonetic": "しょう",
+    "back": "chương, hồi (sách), huân chương",
+    "examples": [
+      "彼の書いた文章はとても読みやすいです。(Bài văn anh ấy viết rất dễ đọc.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "勝",
+    "front_phonetic": "しょう / か（つ）、まさ（る）",
+    "back": "thắng, vượt trội",
+    "examples": [
+      "そのチームはサッカーの大会で優勝しました。(Đội đó đã giành chức vô địch trong giải đấu bóng đá.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "消",
+    "front_phonetic": "しょう / け（す）、き（える）",
+    "back": "tắt, tiêu thụ",
+    "examples": [
+      "部屋を出るときは、必ず電気を消してください。(Khi ra khỏi phòng, hãy nhớ tắt điện.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "植",
+    "front_phonetic": "しょく / う（える）、う（わる）",
+    "back": "thực vật, trồng (cây)",
+    "examples": [
+      "庭に新しい植物を植えるつもりです。(Tôi định trồng cây mới trong vườn.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "申",
+    "front_phonetic": "しん / もう（す）",
+    "back": "được gọi là/tên là, báo cáo",
+    "examples": [
+      "ビザの申請には時間がかかります。(Việc xin visa tốn khá nhiều thời gian.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  },
+  {
+    "front": "神",
+    "front_phonetic": "しん、じん / かみ、かん、こう",
+    "back": "chúa, thần, tâm trí",
+    "examples": [
+      "お正月には神社へお参りに行きます。(Vào dịp năm mới, chúng tôi đi lễ ở đền thờ Thần đạo.)"
+    ],
+    "tags": ["jlpt-n3", "kanji"]
+  }
+]

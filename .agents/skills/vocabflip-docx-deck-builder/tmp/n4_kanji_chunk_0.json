@@ -1,0 +1,551 @@
+[
+  {
+    "front": "悪",
+    "front_phonetic": "あく、お / わる（い）",
+    "back": "tồi, xấu",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "暗",
+    "front_phonetic": "あん / くら（い）",
+    "back": "tối",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "医",
+    "front_phonetic": "い",
+    "back": "y (học), y tế",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "意",
+    "front_phonetic": "い",
+    "back": "ý chí, tâm, ý định",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "以",
+    "front_phonetic": "い",
+    "back": "dĩ (làm tiền tố cho các từ như 以外(いがい： ngoài), 以上（いじょう: như trên, 以下(いか: dưới đây) v.v.",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "引",
+    "front_phonetic": "いん / ひ（く）ひ（ける）",
+    "back": "kéo, giảm (giá)",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "院",
+    "front_phonetic": "いん",
+    "back": "viện",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "員",
+    "front_phonetic": "いん",
+    "back": "viên (thành viên)",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "運",
+    "front_phonetic": "うん / はこ（ぶ）",
+    "back": "số phận, vận chuyển, mang/vác",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "英",
+    "front_phonetic": "えい",
+    "back": "Anh (nước Anh), tinh túy, thiên tài",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "映",
+    "front_phonetic": "えい / うつ（す）、へ（える）",
+    "back": "chiếu (phim), chiếu sáng",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "遠",
+    "front_phonetic": "えん / とお（い）",
+    "back": "xa",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "屋",
+    "front_phonetic": "おく / や",
+    "back": "căn phòng",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "音",
+    "front_phonetic": "おん、いん / おと、ね",
+    "back": "âm thanh",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "歌",
+    "front_phonetic": "か / うた、うた（う）",
+    "back": "bài hát, hát",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "夏",
+    "front_phonetic": "か / なつ",
+    "back": "mùa hè",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "家",
+    "front_phonetic": "か、け / いえ、や",
+    "back": "nhà",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "画",
+    "front_phonetic": "が、かく",
+    "back": "hình ảnh, nét (bút)",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "海",
+    "front_phonetic": "かい / うみ",
+    "back": "biển",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "回",
+    "front_phonetic": "かい / まわ（す）",
+    "back": "lần",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "開",
+    "front_phonetic": "かい / あ（ける）、ひら（く）",
+    "back": "mở, phát triển",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "界",
+    "front_phonetic": "かい",
+    "back": "thế giới",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "楽",
+    "front_phonetic": "がく、らく / たの（しい）、たの（しむ）",
+    "back": "nhạc, niềm vui, sự vui vẻ",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "館",
+    "front_phonetic": "かん",
+    "back": "quán, sảnh lớn, tòa nhà",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "漢",
+    "front_phonetic": "かん",
+    "back": "hán",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "寒",
+    "front_phonetic": "かん / さむ（い）",
+    "back": "lạnh",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "顔",
+    "front_phonetic": "がん / かお",
+    "back": "mặt",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "帰",
+    "front_phonetic": "き / かえ（る）、かえ（す）",
+    "back": "về nhà, về",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "起",
+    "front_phonetic": "き / お（きる）、お（こす）",
+    "back": "(ngủ) dậy, gây ra",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "究",
+    "front_phonetic": "きゅう / きわ（める）",
+    "back": "khám phá, tìm hiểu",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "急",
+    "front_phonetic": "きゅう / いそ（ぐ）",
+    "back": "gấp, vội",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "牛",
+    "front_phonetic": "ぎゅう / うし",
+    "back": "con bò",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "去",
+    "front_phonetic": "きょ、こ / さ（る）",
+    "back": "qua (thời gian), rời đi",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "強",
+    "front_phonetic": "きょう、ごう / つよ（い）、つよ（まる）、し（いる）",
+    "back": "mạnh, làm cho mạnh mẽ, ép buộc",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "教",
+    "front_phonetic": "きょう / おし（える）、おそ（わる）",
+    "back": "dạy",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "京",
+    "front_phonetic": "きょう、けい",
+    "back": "thủ đô",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "業",
+    "front_phonetic": "ぎょう、ごう / わざ",
+    "back": "nghiệp, nghề, doanh nghiệp",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "近",
+    "front_phonetic": "きん / ちか（い）",
+    "back": "gần",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "銀",
+    "front_phonetic": "ぎん",
+    "back": "bạc",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "区",
+    "front_phonetic": "く",
+    "back": "quận/ huyện",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "計",
+    "front_phonetic": "けい / はか（る）、はか（らう）",
+    "back": "mưu kế, tính toán, xem xét",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "兄",
+    "front_phonetic": "けい、きょう / あに",
+    "back": "anh trai",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "軽",
+    "front_phonetic": "けい / かる（い）、かろ（やか）",
+    "back": "nhẹ (về trọng lượng)",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "犬",
+    "front_phonetic": "けん / いぬ",
+    "back": "con chó",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "研",
+    "front_phonetic": "けん / と（ぐ）",
+    "back": "mài (dao), vo (gạo)",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "県",
+    "front_phonetic": "けん",
+    "back": "tỉnh, vùng",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "建",
+    "front_phonetic": "けん / た（てる）、た（す）",
+    "back": "xây dựng",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "験",
+    "front_phonetic": "けん",
+    "back": "bài kiểm tra (thi), hiệu lực",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "元",
+    "front_phonetic": "げん、がん / もと",
+    "back": "nguyên nhân, nguồn gốc",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "工",
+    "front_phonetic": "こう、く",
+    "back": "xây dựng",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "広",
+    "front_phonetic": "こう / ひろ（い）、ひろ（げる）",
+    "back": "rộng, mở rộng",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "考",
+    "front_phonetic": "こう / かんが（える）",
+    "back": "suy nghĩ",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "光",
+    "front_phonetic": "こう / ひかり、ひか（る）",
+    "back": "ánh sáng, chiếu sáng",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "好",
+    "front_phonetic": "こう / この（む）、す（く）",
+    "back": "thích",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "合",
+    "front_phonetic": "ごう、が / あ（わせる）、あ（う）",
+    "back": "phù hợp, kết nối",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "黒",
+    "front_phonetic": "こく / くろ（い）、くろ",
+    "back": "đen",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "菜",
+    "front_phonetic": "さい / な",
+    "back": "rau",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "作",
+    "front_phonetic": "さく、さ / つく（る）",
+    "back": "làm, tạo ra, chế tạo",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "産",
+    "front_phonetic": "さん / う（む）、う（まれる）",
+    "back": "sản, sinh ra, sản xuất",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "紙",
+    "front_phonetic": "し / かみ",
+    "back": "giấy",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "思",
+    "front_phonetic": "し / おも（う）",
+    "back": "nghĩ",
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  }
+]

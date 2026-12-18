@@ -1,0 +1,710 @@
+[
+  {
+    "front": "お祭り",
+    "front_phonetic": "おまつり",
+    "back": "Lễ hội",
+    "examples": [
+      "明日、町でお祭りがあります。(Ngày mai, trong thị trấn có lễ hội.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "花火大会",
+    "front_phonetic": "はなびたいかい",
+    "back": "Lễ hội pháo hoa",
+    "examples": [
+      "今年の夏は一緒に花火大会に行きましょう。(Mùa hè năm nay hãy cùng đi lễ hội pháo hoa nhé.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "クリスマス",
+    "front_phonetic": "クリスマス",
+    "back": "Giáng sinh",
+    "examples": [
+      "クリスマスにケーキを食べます。(Vào dịp Giáng sinh, tôi ăn bánh kem.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "開く",
+    "front_phonetic": "あく",
+    "back": "Mở",
+    "examples": [
+      "風でドアが開きました。(Cửa đã mở do gió.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "編む",
+    "front_phonetic": "あむ",
+    "back": "Đan (len...)",
+    "examples": [
+      "母はセーターを編んでくれました。(Mẹ đã đan áo len cho tôi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "謝る",
+    "front_phonetic": "あやまる",
+    "back": "Xin lỗi",
+    "examples": [
+      "遅刻したので、先生に謝りました。(Vì đến muộn nên tôi đã xin lỗi thầy giáo.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "歩く",
+    "front_phonetic": "あるく",
+    "back": "Đi bộ",
+    "examples": [
+      "毎日駅まで歩いて行きます。(Mỗi ngày tôi đều đi bộ đến nhà ga.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "急ぐ",
+    "front_phonetic": "いそぐ",
+    "back": "Vội, gấp",
+    "examples": [
+      "時間がないので、急いでください。(Vì không có thời gian nên hãy nhanh lên.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "動く",
+    "front_phonetic": "うごく",
+    "back": "Chuyển động",
+    "examples": [
+      "この機械は動かないです。(Cái máy này không hoạt động.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "嘘をつく",
+    "front_phonetic": "うそをつく",
+    "back": "Nói dối",
+    "examples": [
+      "友達に嘘をついてはいけません。(Không được nói dối bạn bè.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "歌う",
+    "front_phonetic": "うたう",
+    "back": "Hát",
+    "examples": [
+      "みんなで一緒に歌いましょう。(Mọi người hãy cùng nhau hát nào.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "打つ",
+    "front_phonetic": "うつ",
+    "back": "Đánh, tiêm, gõ",
+    "examples": [
+      "パソコンのキーボードを速く打ちます。(Tôi gõ bàn phím máy tính nhanh.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "写す",
+    "front_phonetic": "うつす",
+    "back": "Chụp, chiếu",
+    "examples": [
+      "黒板の字をノートに写してください。(Hãy chép lại chữ trên bảng đen vào vở.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "売る",
+    "front_phonetic": "うる",
+    "back": "Bán",
+    "examples": [
+      "この店では古い本を売っています。(Cửa hàng này bán sách cũ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "選ぶ",
+    "front_phonetic": "えらぶ",
+    "back": "Chọn",
+    "examples": [
+      "好きな色を選んでください。(Hãy chọn màu mà bạn thích.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "置く",
+    "front_phonetic": "おく",
+    "back": "Đặt, để",
+    "examples": [
+      "かばんは机の上に置いてください。(Hãy để cặp lên trên bàn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "送る",
+    "front_phonetic": "おくる",
+    "back": "Gửi",
+    "examples": [
+      "友達にプレゼントを送りました。(Tôi đã gửi quà cho bạn bè.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "起こす",
+    "front_phonetic": "おこす",
+    "back": "Đánh thức",
+    "examples": [
+      "明日、6時に起こしてください。(Ngày mai hãy đánh thức tôi lúc 6 giờ nhé.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "怒る",
+    "front_phonetic": "おこる",
+    "back": "Tức giận",
+    "examples": [
+      "約束を破ったので、父は怒っています。(Vì tôi thất hứa nên bố đang tức giận.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "押す",
+    "front_phonetic": "おす",
+    "back": "Bấm, ấn",
+    "examples": [
+      "このボタンを押すと、水が出ます。(Hễ ấn nút này thì nước sẽ chảy ra.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "お世話になる",
+    "front_phonetic": "おせわになる",
+    "back": "Được chăm sóc, giúp đỡ",
+    "examples": [
+      "日本にいる間、彼に大変お世話になりました。(Trong lúc ở Nhật, tôi đã được anh ấy giúp đỡ rất nhiều.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "落ち込む",
+    "front_phonetic": "おちこむ",
+    "back": "Buồn bã, suy sụp",
+    "examples": [
+      "試験に落ちて、落ち込んでいます。(Tôi đang buồn vì trượt kỳ thi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "落とす",
+    "front_phonetic": "おとす",
+    "back": "Làm rơi",
+    "examples": [
+      "道で財布を落としてしまいました。(Tôi đã lỡ làm rơi ví trên đường.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "踊る",
+    "front_phonetic": "おどる",
+    "back": "Nhảy, múa",
+    "examples": [
+      "音楽に合わせて楽しく踊りましょう。(Hãy cùng nhảy thật vui theo điệu nhạc nhé.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "下ろす",
+    "front_phonetic": "おろす",
+    "back": "Lấy xuống, rút",
+    "examples": [
+      "銀行でお金を下ろします。(Tôi rút tiền ở ngân hàng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "描く",
+    "front_phonetic": "かく",
+    "back": "Vẽ",
+    "examples": [
+      "きれいな絵を描くのが好きです。(Tôi thích vẽ những bức tranh đẹp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "飾る",
+    "front_phonetic": "かざる",
+    "back": "Trang trí",
+    "examples": [
+      "部屋に花を飾りました。(Tôi đã trang trí hoa trong phòng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "風邪を引く",
+    "front_phonetic": "かぜをひく",
+    "back": "Bị cảm",
+    "examples": [
+      "風邪を引いたので、今日は休みます。(Vì bị cảm nên hôm nay tôi sẽ nghỉ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "勝つ",
+    "front_phonetic": "かつ",
+    "back": "Thắng",
+    "examples": [
+      "私たちのチームが試合に勝ちました。(Đội của chúng tôi đã thắng trận đấu.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "噛む",
+    "front_phonetic": "かむ",
+    "back": "Cắn, nhai",
+    "examples": [
+      "ご飯はよく噛んで食べてください。(Hãy nhai cơm kỹ rồi mới ăn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "変わる",
+    "front_phonetic": "かわる",
+    "back": "Thay đổi",
+    "examples": [
+      "信号の色が変わりました。(Màu của đèn giao thông đã thay đổi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "頑張る",
+    "front_phonetic": "がんばる",
+    "back": "Cố gắng",
+    "examples": [
+      "明日のテスト、頑張ってください。(Bài kiểm tra ngày mai, hãy cố gắng lên nhé.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "気がつく",
+    "front_phonetic": "きがつく",
+    "back": "Để ý, phát hiện ra",
+    "examples": [
+      "間違いに気がつきました。(Tôi đã nhận ra lỗi sai.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "決まる",
+    "front_phonetic": "きまる",
+    "back": "Được quyết định",
+    "examples": [
+      "来週の会議の時間が決まりました。(Thời gian của cuộc họp tuần tới đã được quyết định.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "蹴る",
+    "front_phonetic": "ける",
+    "back": "Đá, đạp",
+    "examples": [
+      "彼はボールを強く蹴りました。(Anh ấy đã đá mạnh vào quả bóng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "困る",
+    "front_phonetic": "こまる",
+    "back": "Rắc rối, khó xử",
+    "examples": [
+      "お金がなくて、とても困っています。(Vì không có tiền nên tôi đang rất khó khăn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "込む",
+    "front_phonetic": "こむ",
+    "back": "Đông, tắc",
+    "examples": [
+      "朝の電車はとても込んでいます。(Chuyến tàu buổi sáng rất đông.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "壊す",
+    "front_phonetic": "こわす",
+    "back": "Làm hỏng",
+    "examples": [
+      "弟がおもちゃを壊しました。(Em trai tôi đã làm hỏng đồ chơi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "探す",
+    "front_phonetic": "さがす",
+    "back": "Tìm kiếm",
+    "examples": [
+      "なくした鍵を探しています。(Tôi đang tìm chiếc chìa khóa đã mất.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "咲く",
+    "front_phonetic": "さく",
+    "back": "Nở",
+    "examples": [
+      "庭にきれいな花が咲きました。(Những bông hoa đẹp đã nở trong vườn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "誘う",
+    "front_phonetic": "さそう",
+    "back": "Mời, rủ",
+    "examples": [
+      "友達を映画に誘いました。(Tôi đã rủ bạn bè đi xem phim.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "騒ぐ",
+    "front_phonetic": "さわぐ",
+    "back": "Làm ồn",
+    "examples": [
+      "教室の中で騒いではいけません。(Không được làm ồn trong phòng học.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "触る",
+    "front_phonetic": "さわる",
+    "back": "Sờ, chạm",
+    "examples": [
+      "その絵に触らないでください。(Xin đừng chạm vào bức tranh đó.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "叱る",
+    "front_phonetic": "しかる",
+    "back": "Mắng",
+    "examples": [
+      "母に叱られました。(Tôi đã bị mẹ mắng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "閉まる",
+    "front_phonetic": "しまる",
+    "back": "Đóng( tự động từ)",
+    "examples": [
+      "夜10時に店が閉まります。(Cửa hàng đóng cửa lúc 10 giờ tối.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "進む",
+    "front_phonetic": "すすむ",
+    "back": "Tiến lên, tiến triển",
+    "examples": [
+      "仕事が順調に進んでいます。(Công việc đang tiến triển thuận lợi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "滑る",
+    "front_phonetic": "すべる",
+    "back": "Trơn, trượt",
+    "examples": [
+      "道が凍っていて滑りやすいです。(Đường bị đóng băng nên dễ trượt.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "助かる",
+    "front_phonetic": "たすかる",
+    "back": "May quá, được giúp",
+    "examples": [
+      "手伝ってもらって、本当に助かりました。(Được bạn giúp đỡ, tôi thực sự đã được cứu nguy.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "楽しむ",
+    "front_phonetic": "たのしむ",
+    "back": "Vui vẻ, tận hưởng",
+    "examples": [
+      "週末はゲームをして楽しみます。(Cuối tuần tôi chơi game để giải trí.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "頼む",
+    "front_phonetic": "たのむ",
+    "back": "Nhờ vả",
+    "examples": [
+      "彼に仕事を頼みました。(Tôi đã nhờ anh ấy làm việc.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "出す",
+    "front_phonetic": "だす",
+    "back": "Lấy ra, nộp",
+    "examples": [
+      "明日までに宿題を出してください。(Hãy nộp bài tập về nhà trước ngày mai.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "捕まる",
+    "front_phonetic": "つかまる",
+    "back": "Bắt, tóm, nắm vào, giữ lấy",
+    "examples": [
+      "電車が揺れるので、しっかり捕まってください。(Vì tàu rung lắc nên hãy bám chặt nhé.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "付き合う",
+    "front_phonetic": "つきあう",
+    "back": "Hẹn hò",
+    "examples": [
+      "彼女と3年前から付き合っています。(Tôi đã hẹn hò với cô ấy từ 3 năm trước.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "着く",
+    "front_phonetic": "つく",
+    "back": "Đến",
+    "examples": [
+      "明日、東京に着きます。(Ngày mai tôi sẽ đến Tokyo.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "包む",
+    "front_phonetic": "つつむ",
+    "back": "Bọc, gói",
+    "examples": [
+      "プレゼントを綺麗な紙で包みました。(Tôi đã gói món quà bằng giấy đẹp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "釣る",
+    "front_phonetic": "つる",
+    "back": "Câu cá",
+    "examples": [
+      "川で大きな魚を釣りました。(Tôi đã câu được một con cá lớn ở sông.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "連れて行く",
+    "front_phonetic": "つれていく",
+    "back": "Dẫn đi",
+    "examples": [
+      "子供を動物園に連れて行きました。(Tôi đã dẫn con đi sở thú.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "手伝う",
+    "front_phonetic": "てつだう",
+    "back": "Giúp",
+    "examples": [
+      "母の料理を手伝います。(Tôi giúp mẹ nấu ăn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  },
+  {
+    "front": "飛ぶ",
+    "front_phonetic": "とぶ",
+    "back": "Bay",
+    "examples": [
+      "空を鳥が飛んでいます。(Chim đang bay trên bầu trời.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "verb"
+    ]
+  }
+]

@@ -1,0 +1,362 @@
+[
+  {
+    "front": "Phía Nam",
+    "front_phonetic": "南",
+    "back": "ひがし",
+    "tag": "noun"
+  },
+  {
+    "front": "Phía Đông",
+    "front_phonetic": "東",
+    "back": "にし",
+    "tag": "noun"
+  },
+  {
+    "front": "Phía Tây",
+    "front_phonetic": "西",
+    "back": "ほくとう",
+    "tag": "noun"
+  },
+  {
+    "front": "Phía Đông Bắc",
+    "front_phonetic": "北東",
+    "back": "ほくせい",
+    "tag": "noun"
+  },
+  {
+    "front": "Phía Tây Bắc",
+    "front_phonetic": "北西",
+    "back": "なんとう",
+    "tag": "noun"
+  },
+  {
+    "front": "Phía Đông Nam",
+    "front_phonetic": "南東",
+    "back": "なんせい",
+    "tag": "noun"
+  },
+  {
+    "front": "Phía Tây Nam",
+    "front_phonetic": "南西",
+    "back": "せかい",
+    "tag": "noun"
+  },
+  {
+    "front": "Thế giới",
+    "front_phonetic": "世界",
+    "back": "アジア",
+    "tag": "noun"
+  },
+  {
+    "front": "Châu Á",
+    "front_phonetic": "–",
+    "back": "ヨーロッパ",
+    "tag": "noun"
+  },
+  {
+    "front": "Châu Âu",
+    "front_phonetic": "–",
+    "back": "きたアメリカ",
+    "tag": "noun"
+  },
+  {
+    "front": "Bắc Mỹ",
+    "front_phonetic": "北アメリカ",
+    "back": "みなみアメリカ",
+    "tag": "noun"
+  },
+  {
+    "front": "Nam Mỹ",
+    "front_phonetic": "南アメリカ",
+    "back": "いろ",
+    "tag": "noun"
+  },
+  {
+    "front": "Màu sắc",
+    "front_phonetic": "色",
+    "back": "あおいろ",
+    "tag": "noun"
+  },
+  {
+    "front": "Màu xanh dương",
+    "front_phonetic": "青色",
+    "back": "あかいろ",
+    "tag": "noun"
+  },
+  {
+    "front": "Màu đỏ",
+    "front_phonetic": "赤色",
+    "back": "くろいろ",
+    "tag": "noun"
+  },
+  {
+    "front": "Màu đen",
+    "front_phonetic": "黒色",
+    "back": "しろいろ",
+    "tag": "noun"
+  },
+  {
+    "front": "Màu trắng",
+    "front_phonetic": "白色",
+    "back": "きいろ",
+    "tag": "noun"
+  },
+  {
+    "front": "Màu vàng",
+    "front_phonetic": "黄色",
+    "back": "ちゃいろ",
+    "tag": "noun"
+  },
+  {
+    "front": "Màu nâu ( màu trà)",
+    "front_phonetic": "茶色",
+    "back": "ぎんいろ",
+    "tag": "noun"
+  },
+  {
+    "front": "Màu bạc",
+    "front_phonetic": "銀色",
+    "back": "びょうき",
+    "tag": "noun"
+  },
+  {
+    "front": "かぜ",
+    "front_phonetic": "Ốm, bệnh",
+    "back": "風邪",
+    "tag": "noun"
+  },
+  {
+    "front": "ねつ",
+    "front_phonetic": "Cảm, cúm",
+    "back": "熱",
+    "tag": "noun"
+  },
+  {
+    "front": "せき",
+    "front_phonetic": "Sốt",
+    "back": "咳",
+    "tag": "noun"
+  },
+  {
+    "front": "けしき",
+    "front_phonetic": "Ho",
+    "back": "景色",
+    "tag": "noun"
+  },
+  {
+    "front": "くうき",
+    "front_phonetic": "Phong cảnh",
+    "back": "空気",
+    "tag": "noun"
+  },
+  {
+    "front": "みずうみ",
+    "front_phonetic": "Không khí",
+    "back": "湖",
+    "tag": "noun"
+  },
+  {
+    "front": "かぜ",
+    "front_phonetic": "Hồ",
+    "back": "風",
+    "tag": "noun"
+  },
+  {
+    "front": "うみ",
+    "front_phonetic": "Gió",
+    "back": "海",
+    "tag": "noun"
+  },
+  {
+    "front": "はやし",
+    "front_phonetic": "Biển",
+    "back": "林",
+    "tag": "noun"
+  },
+  {
+    "front": "もり",
+    "front_phonetic": "Rừng ( thưa)",
+    "back": "森",
+    "tag": "noun"
+  },
+  {
+    "front": "いけ",
+    "front_phonetic": "Rừng (rậm)",
+    "back": "池",
+    "tag": "noun"
+  },
+  {
+    "front": "ひかり",
+    "front_phonetic": "Cái ao",
+    "back": "光",
+    "tag": "noun"
+  },
+  {
+    "front": "おと",
+    "front_phonetic": "Ánh sáng",
+    "back": "音",
+    "tag": "noun"
+  },
+  {
+    "front": "たいよう",
+    "front_phonetic": "Âm thanh",
+    "back": "太陽",
+    "tag": "noun"
+  },
+  {
+    "front": "くも",
+    "front_phonetic": "Mặt trời",
+    "back": "雲",
+    "tag": "noun"
+  },
+  {
+    "front": "きせつ",
+    "front_phonetic": "Mây",
+    "back": "季節",
+    "tag": "noun"
+  },
+  {
+    "front": "てんき",
+    "front_phonetic": "Mùa",
+    "back": "天気",
+    "tag": "noun"
+  },
+  {
+    "front": "てんきよほう",
+    "front_phonetic": "Thời tiết",
+    "back": "天気予報",
+    "tag": "noun"
+  },
+  {
+    "front": "つゆ",
+    "front_phonetic": "Dự báo thời tiết",
+    "back": "梅雨",
+    "tag": "noun"
+  },
+  {
+    "front": "しゅみ",
+    "front_phonetic": "Mùa mưa",
+    "back": "趣味",
+    "tag": "noun"
+  },
+  {
+    "front": "かいもの",
+    "front_phonetic": "Sở thích",
+    "back": "買い物",
+    "tag": "noun"
+  },
+  {
+    "front": "しゃしん",
+    "front_phonetic": "Mua sắm",
+    "back": "写真",
+    "tag": "noun"
+  },
+  {
+    "front": "えいが",
+    "front_phonetic": "Ảnh",
+    "back": "映画",
+    "tag": "noun"
+  },
+  {
+    "front": "りょこう",
+    "front_phonetic": "Phim ( điện ảnh)",
+    "back": "旅行",
+    "tag": "noun"
+  },
+  {
+    "front": "ゲーム",
+    "front_phonetic": "Du lich",
+    "back": "–",
+    "tag": "noun"
+  },
+  {
+    "front": "アニメ",
+    "front_phonetic": "Game",
+    "back": "–",
+    "tag": "noun"
+  },
+  {
+    "front": "まんが",
+    "front_phonetic": "Anime",
+    "back": "漫画",
+    "tag": "noun"
+  },
+  {
+    "front": "テニス",
+    "front_phonetic": "Truyện tranh(Nhật bản)",
+    "back": "Tennis",
+    "tag": "noun"
+  },
+  {
+    "front": "Bóng đá",
+    "front_phonetic": "サッカー",
+    "back": "バスケットボール",
+    "tag": "noun"
+  },
+  {
+    "front": "ゴルフ",
+    "front_phonetic": "Bóng rổ",
+    "back": "Gôn",
+    "tag": "noun"
+  },
+  {
+    "front": "Bóng chày",
+    "front_phonetic": "やきゅう",
+    "back": "たっきゅう",
+    "tag": "noun"
+  },
+  {
+    "front": "どうぶつ",
+    "front_phonetic": "Bóng bàn",
+    "back": "動物",
+    "tag": "noun"
+  },
+  {
+    "front": "こいぬ",
+    "front_phonetic": "Động vật",
+    "back": "子犬",
+    "tag": "noun"
+  },
+  {
+    "front": "こねこ",
+    "front_phonetic": "Chó con",
+    "back": "子猫",
+    "tag": "noun"
+  },
+  {
+    "front": "とり",
+    "front_phonetic": "Mèo con",
+    "back": "鳥",
+    "tag": "noun"
+  },
+  {
+    "front": "ことり",
+    "front_phonetic": "Chim",
+    "back": "小鳥",
+    "tag": "noun"
+  },
+  {
+    "front": "てんらんかい",
+    "front_phonetic": "Chim nhỏ",
+    "back": "展覧会",
+    "tag": "noun"
+  },
+  {
+    "front": "コンサート",
+    "front_phonetic": "Cuộc triển lãm",
+    "back": "–",
+    "tag": "noun"
+  },
+  {
+    "front": "けっこんしき",
+    "front_phonetic": "Buổi hòa nhạc",
+    "back": "結婚式",
+    "tag": "noun"
+  },
+  {
+    "front": "うんどうかい",
+    "front_phonetic": "Lễ kết hôn",
+    "back": "運動会",
+    "tag": "noun"
+  }
+]

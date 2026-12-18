@@ -1,0 +1,344 @@
+[
+  {
+    "front": "小",
+    "front_phonetic": "ショウ / ちい(さい)、 こ-、 お-、 さ-",
+    "back": "nhỏ, ít",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "七",
+    "front_phonetic": "シチ / なな(つ)、 なの",
+    "back": "bảy, 7",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "山",
+    "front_phonetic": "サン、 セン / やま",
+    "back": "núi",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "話",
+    "front_phonetic": "ワ / はな(す)、 はなし",
+    "back": "chuyện, nói chuyện",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "女",
+    "front_phonetic": "ジョ / おんな、 め",
+    "back": "phụ nữ, con gái",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "北",
+    "front_phonetic": "ホク / きた",
+    "back": "phía bắc, phương bắc",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "午",
+    "front_phonetic": "ゴ / うま",
+    "back": "trưa, chiều",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "百",
+    "front_phonetic": "ヒャク、 ビャク / もも",
+    "back": "trăm, 100",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "書",
+    "front_phonetic": "ショ / か(く)",
+    "back": "viết, thư tín",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "先",
+    "front_phonetic": "セン / さき、 ま(ず)",
+    "back": "trước",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "名",
+    "front_phonetic": "メイ、 ミョウ / な",
+    "back": "tên",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "川",
+    "front_phonetic": "セン / かわ",
+    "back": "sông",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "千",
+    "front_phonetic": "セン / ち",
+    "back": "nghìn, 1000",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "聞",
+    "front_phonetic": "ブン、 モン / き(く)",
+    "back": "nghe, hỏi, báo",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "水",
+    "front_phonetic": "スイ / みず",
+    "back": "nước",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "半",
+    "front_phonetic": "ハン / なか(ば)",
+    "back": "một nửa, giữa",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "男",
+    "front_phonetic": "ダン、 ナン / おとこ、 お",
+    "back": "đàn ông, con trai",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "西",
+    "front_phonetic": "セイ、 サイ / にし",
+    "back": "phía tây, phương tây",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "電",
+    "front_phonetic": "デン",
+    "back": "60",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "土",
+    "front_phonetic": "ド、 ト / つち",
+    "back": "đất",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "木",
+    "front_phonetic": "ボク、 モク / き、 こ-",
+    "back": "cây, rừng",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "食",
+    "front_phonetic": "ショク、 ジキ / く(う)、 た(べる)、 は(む)",
+    "back": "ăn, ẩm thực",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "車",
+    "front_phonetic": "シャ / くるま",
+    "back": "ô tô, xe hơi",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "南",
+    "front_phonetic": "ナン、 ナ / みなみ",
+    "back": "phía nam",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "何",
+    "front_phonetic": "カ / なに、 なん",
+    "back": "nào, cái gì",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "万",
+    "front_phonetic": "マン、 バン",
+    "back": "68",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "毎",
+    "front_phonetic": "マイ / ごと(に)",
+    "back": "mỗi, hàng",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "白",
+    "front_phonetic": "ハク、 ビャク / しろ(い)",
+    "back": "bạch",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "天",
+    "front_phonetic": "テン / あまつ",
+    "back": "trời, bầu trời",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "母",
+    "front_phonetic": "ボ / はは、 かあ",
+    "back": "mẹ, má, mẫu thân",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "火",
+    "front_phonetic": "カ / ひ、 -び、 ほ-",
+    "back": "lửa",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "右",
+    "front_phonetic": "ウ、 ユウ / みぎ",
+    "back": "bên phải",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "読",
+    "front_phonetic": "ドク、 トク、 トウ / よ(む)",
+    "back": "đọc",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "友",
+    "front_phonetic": "ユウ / とも",
+    "back": "bạn bè",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "左",
+    "front_phonetic": "サ、 シャ / ひだり",
+    "back": "bên trái, phía bên trái",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "休",
+    "front_phonetic": "キュウ / やす(む)",
+    "back": "nghỉ ngơi, ngày nghỉ",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "父",
+    "front_phonetic": "フ / ちち、 とう",
+    "back": "bố, cha, phụ thân",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  },
+  {
+    "front": "雨",
+    "front_phonetic": "ウ / あめ、 あま",
+    "back": "mưa",
+    "tags": [
+      "jlpt-n5",
+      "kanji"
+    ]
+  }
+]

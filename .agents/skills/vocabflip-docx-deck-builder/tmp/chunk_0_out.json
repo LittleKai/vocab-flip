@@ -1,0 +1,734 @@
+[
+  {
+    "front": "お姉さん",
+    "front_phonetic": "おねえさん",
+    "back": "Chị gái (người khác)",
+    "examples": [
+      "山田さんのお姉さんはきれいです。(Chị gái của anh Yamada rất đẹp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "弟",
+    "front_phonetic": "おとうと",
+    "back": "Em trai (mình)",
+    "examples": [
+      "私の弟は中学生です。(Em trai tôi là học sinh trung học.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "妹",
+    "front_phonetic": "いもうと",
+    "back": "Em gái (mình)",
+    "examples": [
+      "妹はケーキが好きです。(Em gái tôi thích bánh ngọt.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "親",
+    "front_phonetic": "おや",
+    "back": "Bố mẹ",
+    "examples": [
+      "親を大切にしてください。(Hãy trân trọng bố mẹ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "両親",
+    "front_phonetic": "りょうしん",
+    "back": "Bố mẹ",
+    "examples": [
+      "両親は田舎に住んでいます。(Bố mẹ tôi sống ở quê.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "母親",
+    "front_phonetic": "ははおや",
+    "back": "Mẹ",
+    "examples": [
+      "母親は料理が上手です。(Mẹ tôi nấu ăn giỏi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "父親",
+    "front_phonetic": "ちちおや",
+    "back": "Bố",
+    "examples": [
+      "父親は会社員です。(Bố tôi là nhân viên công ty.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "夫",
+    "front_phonetic": "おっと",
+    "back": "Chồng mình",
+    "examples": [
+      "私の夫は医者です。(Chồng tôi là bác sĩ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "ご主人",
+    "front_phonetic": "ごしゅじん",
+    "back": "Chồng người khác",
+    "examples": [
+      "ご主人はお元気ですか。(Chồng của chị có khỏe không?)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "妻",
+    "front_phonetic": "つま",
+    "back": "Vợ (mình)",
+    "examples": [
+      "妻は今、買い物に行っています。(Vợ tôi bây giờ đang đi mua sắm.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "奥さん",
+    "front_phonetic": "おくさん",
+    "back": "Vợ (người khác)",
+    "examples": [
+      "奥さんは先生ですか。(Vợ của anh là giáo viên à?)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "息子",
+    "front_phonetic": "むすこ",
+    "back": "Con trai",
+    "examples": [
+      "息子は来年、大学に入ります。(Con trai tôi năm sau sẽ vào đại học.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "娘",
+    "front_phonetic": "むすめ",
+    "back": "Con gái",
+    "examples": [
+      "娘はピアノを習っています。(Con gái tôi đang học piano.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "伯父",
+    "front_phonetic": "おじ",
+    "back": "Chú, cậu, bác trai",
+    "examples": [
+      "伯父は東京に住んでいます。(Bác trai tôi sống ở Tokyo.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "伯母",
+    "front_phonetic": "おば",
+    "back": "Cô, dì, bác gái",
+    "examples": [
+      "伯母から手紙が来ました。(Có thư từ bác gái gửi đến.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "孫",
+    "front_phonetic": "まご",
+    "back": "Cháu",
+    "examples": [
+      "孫の顔を見るのが楽しみです。(Tôi rất mong chờ được nhìn thấy mặt cháu.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "先輩",
+    "front_phonetic": "せんぱい",
+    "back": "Tiền bối, người đi trước",
+    "examples": [
+      "大学の先輩に会いました。(Tôi đã gặp tiền bối ở đại học.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "後輩",
+    "front_phonetic": "こうはい",
+    "back": "Hậu bối",
+    "examples": [
+      "後輩に仕事を教えました。(Tôi đã chỉ việc cho hậu bối.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "男性",
+    "front_phonetic": "だんせい",
+    "back": "Nam giới",
+    "examples": [
+      "この仕事は男性が多いです。(Công việc này có nhiều nam giới.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "女性",
+    "front_phonetic": "じょせい",
+    "back": "Nữ giới",
+    "examples": [
+      "女性の客が増えました。(Khách hàng nữ đã tăng lên.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "国民",
+    "front_phonetic": "こくみん",
+    "back": "Công dân, nhân dân",
+    "examples": [
+      "国民の生活が良くなりました。(Đời sống của nhân dân đã trở nên tốt hơn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "市民",
+    "front_phonetic": "しみん",
+    "back": "Người dân, thị dân",
+    "examples": [
+      "市民のための公園です。(Đây là công viên dành cho người dân.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "体",
+    "front_phonetic": "からだ",
+    "back": "Cơ thể",
+    "examples": [
+      "体に気をつけてください。(Hãy chú ý giữ gìn sức khỏe nhé.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "頭",
+    "front_phonetic": "あたま",
+    "back": "Đầu",
+    "examples": [
+      "頭が痛いです。(Tôi bị đau đầu.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "顔",
+    "front_phonetic": "かお",
+    "back": "Mặt",
+    "examples": [
+      "顔を洗います。(Tôi rửa mặt.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "髪",
+    "front_phonetic": "かみ",
+    "back": "Tóc",
+    "examples": [
+      "髪を切りました。(Tôi đã cắt tóc.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "髭",
+    "front_phonetic": "ひげ",
+    "back": "Râu",
+    "examples": [
+      "髭を剃ります。(Tôi cạo râu.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "鼻",
+    "front_phonetic": "はな",
+    "back": "Mũi",
+    "examples": [
+      "鼻水が出ます。(Tôi bị sổ mũi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "首",
+    "front_phonetic": "くび",
+    "back": "Cổ",
+    "examples": [
+      "首が痛いです。(Tôi bị đau cổ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "喉",
+    "front_phonetic": "のど",
+    "back": "Họng",
+    "examples": [
+      "喉が渇きました。(Tôi thấy khát nước.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "腕",
+    "front_phonetic": "うで",
+    "back": "Cánh tay, tay nghề",
+    "examples": [
+      "腕が痛いです。(Tôi bị đau cánh tay.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "指",
+    "front_phonetic": "ゆび",
+    "back": "Ngón tay",
+    "examples": [
+      "指を切ってしまいました。(Tôi đã lỡ cắt vào ngón tay.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "胸",
+    "front_phonetic": "むね",
+    "back": "Lồng ngực",
+    "examples": [
+      "胸が苦しいです。(Ngực tôi thấy khó chịu.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "お腹",
+    "front_phonetic": "おなか",
+    "back": "Bụng",
+    "examples": [
+      "お腹が空きました。(Tôi đói bụng rồi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "腰",
+    "front_phonetic": "こし",
+    "back": "Lưng, thắt eo",
+    "examples": [
+      "腰が痛いです。(Tôi bị đau thắt lưng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "お尻",
+    "front_phonetic": "おしり",
+    "back": "Mông",
+    "examples": [
+      "お尻が痛くなりました。(Mông tôi bị đau.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "背中",
+    "front_phonetic": "せなか",
+    "back": "Lưng",
+    "examples": [
+      "背中を流します。(Tôi kỳ lưng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "骨",
+    "front_phonetic": "ほね",
+    "back": "Xương",
+    "examples": [
+      "骨を折りました。(Tôi đã bị gãy xương.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "仕事",
+    "front_phonetic": "しごと",
+    "back": "Công việc",
+    "examples": [
+      "仕事が終わりました。(Công việc đã xong rồi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "社長",
+    "front_phonetic": "しゃちょう",
+    "back": "Giám đốc",
+    "examples": [
+      "社長に挨拶します。(Tôi chào hỏi giám đốc.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "部長",
+    "front_phonetic": "ぶちょう",
+    "back": "Trưởng phòng",
+    "examples": [
+      "部長に相談します。(Tôi thảo luận với trưởng phòng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "課長",
+    "front_phonetic": "かちょう",
+    "back": "Tổ trưởng",
+    "examples": [
+      "課長は会議中です。(Tổ trưởng đang trong cuộc họp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "同僚",
+    "front_phonetic": "どうりょう",
+    "back": "Đồng nghiệp",
+    "examples": [
+      "同僚と飲みに行きます。(Tôi đi uống cùng đồng nghiệp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "歯医者",
+    "front_phonetic": "はいしゃ",
+    "back": "Nha sĩ",
+    "examples": [
+      "歯医者に行きます。(Tôi đi nha sĩ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "警察",
+    "front_phonetic": "けいさつ",
+    "back": "Cảnh sát",
+    "examples": [
+      "警察を呼びます。(Tôi gọi cảnh sát.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "店員",
+    "front_phonetic": "てんいん",
+    "back": "Nhân viên quán",
+    "examples": [
+      "店の店員は親切です。(Nhân viên quán rất tử tế.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "駅員",
+    "front_phonetic": "えきいん",
+    "back": "Nhân viên nhà ga",
+    "examples": [
+      "駅員に道を聞きます。(Tôi hỏi đường nhân viên nhà ga.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "会社員",
+    "front_phonetic": "かいしゃいん",
+    "back": "Nhân viên công ty",
+    "examples": [
+      "私は会社員です。(Tôi là nhân viên công ty.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "銀行員",
+    "front_phonetic": "ぎんこういん",
+    "back": "Nhân viên ngân hàng",
+    "examples": [
+      "彼は銀行員です。(Anh ấy là nhân viên ngân hàng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "運転手",
+    "front_phonetic": "うんてんしゅ",
+    "back": "Người lái xe",
+    "examples": [
+      "タクシーの運転手です。(Tôi là tài xế taxi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "歌手",
+    "front_phonetic": "かしゅ",
+    "back": "Ca sĩ",
+    "examples": [
+      "好きな歌手のコンサートに行きます。(Tôi đi xem concert của ca sĩ tôi thích.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "アルバイト",
+    "front_phonetic": "あるばいと",
+    "back": "Việc làm thêm",
+    "examples": [
+      "コンビニでアルバイトをします。(Tôi làm thêm ở cửa hàng tiện lợi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "面接",
+    "front_phonetic": "めんせつ",
+    "back": "Phỏng vấn",
+    "examples": [
+      "明日、面接があります。(Ngày mai tôi có buổi phỏng vấn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "履歴書",
+    "front_phonetic": "りれきしょ",
+    "back": "Sơ yếu lí lịch",
+    "examples": [
+      "履歴書を書きます。(Tôi viết sơ yếu lý lịch.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "書類",
+    "front_phonetic": "しょるい",
+    "back": "Giấy tờ, tài liệu",
+    "examples": [
+      "会議の書類を準備します。(Tôi chuẩn bị tài liệu cho cuộc họp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "給料",
+    "front_phonetic": "きゅうりょう",
+    "back": "Lương",
+    "examples": [
+      "明日、給料をもらいます。(Ngày mai tôi sẽ nhận lương.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "出張",
+    "front_phonetic": "しゅっちょう",
+    "back": "Công tác",
+    "examples": [
+      "来週、東京へ出張します。(Tuần sau tôi sẽ đi công tác ở Tokyo.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "会議",
+    "front_phonetic": "かいぎ",
+    "back": "Cuộc họp",
+    "examples": [
+      "午後から会議があります。(Từ chiều sẽ có cuộc họp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "貿易",
+    "front_phonetic": "ぼうえき",
+    "back": "Mậu dịch (thương mại)",
+    "examples": [
+      "貿易の仕事をしています。(Tôi đang làm công việc thương mại.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "食べ物",
+    "front_phonetic": "たべもの",
+    "back": "Đồ ăn",
+    "examples": [
+      "美味しい食べ物ですね。(Đồ ăn ngon quá nhỉ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "飲み物",
+    "front_phonetic": "のみもの",
+    "back": "Đồ uống",
+    "examples": [
+      "冷たい飲み物が欲しいです。(Tôi muốn đồ uống lạnh.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  }
+]

@@ -1,0 +1,602 @@
+[
+  {
+    "front": "命",
+    "front_phonetic": "めい、みょう / いのち",
+    "back": "mệnh, mạng sống",
+    "examples": [
+      "命の尊さを教えるべきだ。(Nên dạy về sự quý giá của sinh mệnh.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "面",
+    "front_phonetic": "めん / おも、おもて、つら",
+    "back": "mặt (mặt tốt/mặt xấu v.v)",
+    "examples": [
+      "物事には様々な面がある。(Mọi sự vật đều có nhiều mặt khác nhau.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "役",
+    "front_phonetic": "やく、えき",
+    "back": "nhiệm vụ, vai trò",
+    "examples": [
+      "彼は重要な役割を果たした。(Anh ấy đã đóng một vai trò quan trọng.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "油",
+    "front_phonetic": "ゆ / あぶら",
+    "back": "dầu",
+    "examples": [
+      "フライパンに油を引いてください。(Hãy thoa dầu lên chảo.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "由",
+    "front_phonetic": "ゆ、ゆう、ゆい / よし",
+    "back": "lý do, ý nghĩa, nguyên nhân",
+    "examples": [
+      "遅れた理由を説明してください。(Hãy giải thích lý do bạn đến muộn.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "遊",
+    "front_phonetic": "ゆう、ゆ / あそ（ぶ）",
+    "back": "chơi",
+    "examples": [
+      "週末は遊園地に行きたいです。(Cuối tuần tôi muốn đi khu vui chơi.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "予",
+    "front_phonetic": "よ",
+    "back": "trước",
+    "examples": [
+      "明日は雨の予報です。(Dự báo ngày mai trời sẽ mưa.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "葉",
+    "front_phonetic": "よう / は",
+    "back": "lá",
+    "examples": [
+      "秋になると木の葉が赤くなる。(Khi mùa thu đến, lá cây chuyển sang màu đỏ.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "陽",
+    "front_phonetic": "よう",
+    "back": "mặt trời, tích cực",
+    "examples": [
+      "今日は太陽がまぶしいです。(Hôm nay mặt trời chói chang.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "様",
+    "front_phonetic": "よう / さま",
+    "back": "hình dáng, cách thức/ ngài/bà/cô (cách gọi trang trọng)",
+    "examples": [
+      "皆様のご健康をお祈りします。(Tôi cầu chúc sức khỏe cho tất cả quý vị.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "落",
+    "front_phonetic": "らく / お（ちる）",
+    "back": "rơi, rớt",
+    "examples": [
+      "道に財布を落としてしまった。(Tôi đã làm rơi ví trên đường.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "流",
+    "front_phonetic": "りゅう、る / なが（れる）",
+    "back": "chảy, dòng chảy, xu hướng",
+    "examples": [
+      "この川は水流が速い。(Con sông này có dòng chảy nhanh.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "両",
+    "front_phonetic": "りょう",
+    "back": "cả hai",
+    "examples": [
+      "両親にプレゼントを贈った。(Tôi đã tặng quà cho bố mẹ.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "緑",
+    "front_phonetic": "りょく、ろく / みどり",
+    "back": "màu xanh",
+    "examples": [
+      "春になって緑が美しくなった。(Mùa xuân đến, cây xanh trở nên tươi đẹp.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "礼",
+    "front_phonetic": "れい、らい",
+    "back": "nghĩa lễ",
+    "examples": [
+      "先生に失礼なことを言ってしまった。(Tôi đã nói điều thất lễ với giáo viên.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "列",
+    "front_phonetic": "れつ",
+    "back": "hàng",
+    "examples": [
+      "電車の列に並んで待つ。(Tôi xếp hàng chờ tàu.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "練",
+    "front_phonetic": "れん / ね（る）",
+    "back": "rèn luyện",
+    "examples": [
+      "毎日漢字の練習をしています。(Mỗi ngày tôi đều luyện tập Kanji.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "路",
+    "front_phonetic": "ろ / じ",
+    "back": "đường (xá)",
+    "examples": [
+      "この道路は渋滞しやすい。(Con đường này dễ bị tắc đường.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "和",
+    "front_phonetic": "わ、お / やわ（らぐ）、なご（む）",
+    "back": "hòa, ôn hòa, thuộc Nhật Bản",
+    "examples": [
+      "平和な世界になってほしい。(Tôi mong muốn một thế giới hòa bình.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "愛",
+    "front_phonetic": "あい",
+    "back": "cảm tình, tình yêu",
+    "examples": [
+      "家族への愛情を大切にする。(Tôi trân trọng tình yêu thương dành cho gia đình.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "案",
+    "front_phonetic": "あん",
+    "back": "đề xuất, ý tưởng",
+    "examples": [
+      "新しい事業の案を考える。(Suy nghĩ đề xuất cho dự án kinh doanh mới.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "位",
+    "front_phonetic": "い / くらい",
+    "back": "xếp hạng, vị trí",
+    "examples": [
+      "彼はクラスで1位になった。(Anh ấy đã xếp vị trí số 1 trong lớp.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "衣",
+    "front_phonetic": "い、え / ころも、きぬ",
+    "back": "y phục, vải vóc",
+    "examples": [
+      "衣服をきれいに畳む。(Gấp quần áo gọn gàng.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "囲",
+    "front_phonetic": "い / かこ（む）",
+    "back": "bao vây, bao quanh",
+    "examples": [
+      "テーブルの周りを囲んで座る。(Ngồi bao quanh bàn.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "胃",
+    "front_phonetic": "い",
+    "back": "bụng, dạ dày",
+    "examples": [
+      "胃の調子が少し悪いです。(Tình trạng dạ dày của tôi hơi kém.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "印",
+    "front_phonetic": "いん / しるし",
+    "back": "đánh dấu, in ấn",
+    "examples": [
+      "重要なところに印をつけてください。(Hãy đánh dấu vào những chỗ quan trọng.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "栄",
+    "front_phonetic": "えい / さか（える）、は（える）",
+    "back": "sự phồn vinh, vinh quang",
+    "examples": [
+      "彼女は栄養士の資格を持っている。(Cô ấy có bằng chuyên gia dinh dưỡng.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "塩",
+    "front_phonetic": "えん / しお",
+    "back": "muối",
+    "examples": [
+      "スープに塩を少し入れる。(Cho một chút muối vào súp.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "億",
+    "front_phonetic": "おく",
+    "back": "một trăm triệu",
+    "examples": [
+      "日本の人口は約1億人です。(Dân số Nhật Bản là khoảng 100 triệu người.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "貨",
+    "front_phonetic": "か",
+    "back": "tiền tệ, hàng hóa",
+    "examples": [
+      "この店では外国の硬貨は使えない。(Cửa hàng này không thể dùng tiền xu nước ngoài.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "課",
+    "front_phonetic": "か",
+    "back": "phần, bài học",
+    "examples": [
+      "営業課の山田さんを呼んでください。(Hãy gọi anh Yamada của phòng kinh doanh.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "加",
+    "front_phonetic": "か / くわ（える）",
+    "back": "thêm vào",
+    "examples": [
+      "会議に参加する予定です。(Tôi dự định tham gia cuộc họp.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "果",
+    "front_phonetic": "か / は（たす）",
+    "back": "quả, kết thúc, thành quả",
+    "examples": [
+      "努力の結果、試験に合格した。(Kết quả của sự nỗ lực, tôi đã đỗ kỳ thi.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "械",
+    "front_phonetic": "かい",
+    "back": "máy móc",
+    "examples": [
+      "この機械の使い方がわからない。(Tôi không biết cách sử dụng máy móc này.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "改",
+    "front_phonetic": "かい / あらた（める）",
+    "back": "cải tổ, cải chính",
+    "examples": [
+      "悪い習慣を改める必要がある。(Cần phải sửa đổi những thói quen xấu.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "害",
+    "front_phonetic": "がい",
+    "back": "gây hại",
+    "examples": [
+      "タバコは健康に害を与える。(Thuốc lá gây hại cho sức khỏe.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "各",
+    "front_phonetic": "かく / おのおの",
+    "back": "mỗi, mọi",
+    "examples": [
+      "各部屋にエアコンがあります。(Mỗi phòng đều có máy lạnh.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "覚",
+    "front_phonetic": "かく / おぼ（える）、さ（ます）",
+    "back": "nhớ, cảm nhận",
+    "examples": [
+      "明日の予定をしっかり覚えておく。(Tôi nhớ kỹ lịch trình ngày mai.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "管",
+    "front_phonetic": "かん / くだ",
+    "back": "ống, kèn, quản lý/ quản chế",
+    "examples": [
+      "マンションの管理人に相談する。(Tôi sẽ thảo luận với người quản lý chung cư.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "官",
+    "front_phonetic": "かん",
+    "back": "quan (thuộc về nhà nước)",
+    "examples": [
+      "彼は警察官になりたいそうだ。(Nghe nói anh ấy muốn trở thành cảnh sát.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "完",
+    "front_phonetic": "かん",
+    "back": "hoàn thành",
+    "examples": [
+      "ついに新しい家が完成した。(Cuối cùng ngôi nhà mới đã hoàn thành.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "関",
+    "front_phonetic": "かん / せき、かか（わる）",
+    "back": "quan hệ, liên quan",
+    "examples": [
+      "この問題は私に関係ありません。(Vấn đề này không liên quan đến tôi.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "観",
+    "front_phonetic": "かん / み（る）",
+    "back": "xem, ngắm",
+    "examples": [
+      "週末に映画を観客と一緒に見た。(Cuối tuần tôi đã xem phim cùng với khán giả.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "願",
+    "front_phonetic": "がん / ねが（う）",
+    "back": "cầu nguyện, thỉnh cầu",
+    "examples": [
+      "これからもよろしくお願いします。(Từ nay về sau cũng xin được giúp đỡ.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "器",
+    "front_phonetic": "き / うつわ",
+    "back": "đồ dùng, khí cụ",
+    "examples": [
+      "食事の前に食器を並べる。(Sắp xếp bát đĩa trước bữa ăn.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "季",
+    "front_phonetic": "き",
+    "back": "mùa",
+    "examples": [
+      "日本には四つの季節がある。(Nhật Bản có bốn mùa.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "喜",
+    "front_phonetic": "き / よろこ（ぶ）",
+    "back": "vui",
+    "examples": [
+      "プレゼントをもらって喜ぶ。(Vui mừng vì nhận được quà.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "希",
+    "front_phonetic": "き",
+    "back": "hiếm, mong, hi vọng",
+    "examples": [
+      "平和を希望する人が多い。(Nhiều người hy vọng vào hòa bình.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "機",
+    "front_phonetic": "き / はた",
+    "back": "máy, cơ hội, dịp",
+    "examples": [
+      "飛行機で旅行に行く。(Tôi đi du lịch bằng máy bay.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "議",
+    "front_phonetic": "ぎ",
+    "back": "thảo luận, tranh luận",
+    "examples": [
+      "会議で新しいルールを決めた。(Chúng tôi đã quyết định luật mới trong cuộc họp.)"
+    ],
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  }
+]

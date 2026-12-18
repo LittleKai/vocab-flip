@@ -62,7 +62,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                     ),
                     const SizedBox(height: 24),
                     ReviewForecastChart(
-                      key: ValueKey('forecast_$_refreshTick'),
+                      key: ValueKey('forecast_${authKey}_$_refreshTick'),
                       repository: _analyticsRepository,
                     ),
                     const SizedBox(height: 24),
@@ -407,17 +407,38 @@ class _StatCard extends StatelessWidget {
   }
 }
 
-class _ProgressChart extends StatelessWidget {
+class _ProgressChart extends StatefulWidget {
   final StudyAnalyticsRepository repository;
 
   const _ProgressChart({super.key, required this.repository});
+
+  @override
+  State<_ProgressChart> createState() => _ProgressChartState();
+}
+
+class _ProgressChartState extends State<_ProgressChart> {
+  late Future<List<DailyStudyActivity>> _weeklyActivityFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _weeklyActivityFuture = widget.repository.getWeeklyActivity();
+  }
+
+  @override
+  void didUpdateWidget(covariant _ProgressChart oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.repository != widget.repository) {
+      _weeklyActivityFuture = widget.repository.getWeeklyActivity();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
     return FutureBuilder<List<DailyStudyActivity>>(
-      future: repository.getWeeklyActivity(),
+      future: _weeklyActivityFuture,
       builder: (context, snapshot) {
         final rawData = snapshot.data ?? const <DailyStudyActivity>[];
         final data = rawData.isEmpty

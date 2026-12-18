@@ -1,0 +1,452 @@
+[
+  {
+    "front": "身",
+    "front_phonetic": "しん / み",
+    "back": "thân, bản thân",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "深",
+    "front_phonetic": "しん / ふか（い）、ふか（まる）",
+    "back": "sâu, sâu sắc",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "整",
+    "front_phonetic": "せい / ととの（う）",
+    "back": "soạn, chuẩn bị",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "昔",
+    "front_phonetic": "せき、しゃく / むかし",
+    "back": "ngày xưa",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "全",
+    "front_phonetic": "ぜん / まった（く）、すべ（て）",
+    "back": "toàn bộ, tất cả",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "相",
+    "front_phonetic": "そう、しょう / あい",
+    "back": "giai đoạn, lẫn nhau",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "想",
+    "front_phonetic": "そう、そ",
+    "back": "quan niệm, ý tưởng, suy nghĩ",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "速",
+    "front_phonetic": "そく / はや（い）、すみ（やか）",
+    "back": "nhanh",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "息",
+    "front_phonetic": "そく / いき",
+    "back": "hơi thở",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "打",
+    "front_phonetic": "だ / う（つ）",
+    "back": "đánh",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "対",
+    "front_phonetic": "たい、つい",
+    "back": "đối nghịch, đối chọi",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "第",
+    "front_phonetic": "だい",
+    "back": "thứ (nhất, hai …)",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "炭",
+    "front_phonetic": "たん / すみ",
+    "back": "than",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "談",
+    "front_phonetic": "だん",
+    "back": "nói chuyện, thảo luận",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "柱",
+    "front_phonetic": "ちゅう / はしら",
+    "back": "cột, trụ",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "調",
+    "front_phonetic": "ちょう / しらべ（る）、ととの（う）",
+    "back": "âm (điệu), nghiên cứu",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "追",
+    "front_phonetic": "つい / お（う）",
+    "back": "đuổi, mang nợ nần",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "定",
+    "front_phonetic": "てい / さだ（める）",
+    "back": "xác định, định vị",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "庭",
+    "front_phonetic": "てい / にわ",
+    "back": "sân, vườn",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "底",
+    "front_phonetic": "てい / そこ",
+    "back": "đáy",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "鉄",
+    "front_phonetic": "てつ",
+    "back": "sắt",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "島",
+    "front_phonetic": "とう / しま",
+    "back": "đảo",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "等",
+    "front_phonetic": "とう / ひと（しい）",
+    "back": "bình đẳng, tầng lớp",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "登",
+    "front_phonetic": "とう、と / のぼ（る）",
+    "back": "leo, trèo",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "投",
+    "front_phonetic": "とう / な（げる）",
+    "back": "ném",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "湯",
+    "front_phonetic": "とう / ゆ",
+    "back": "nước sôi",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "童",
+    "front_phonetic": "どう / わらべ",
+    "back": "đứa trẻ, nhi đồng",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "農",
+    "front_phonetic": "のう / のう",
+    "back": "nghề nông",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "波",
+    "front_phonetic": "は / なみ",
+    "back": "sóng",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "配",
+    "front_phonetic": "はい / くば（る）",
+    "back": "phân phát",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "倍",
+    "front_phonetic": "ばい",
+    "back": "lần (gấp mấy lần)",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "箱",
+    "front_phonetic": "はこ",
+    "back": "hộp",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "畑",
+    "front_phonetic": "はた、はたけ",
+    "back": "cánh đồng",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "坂",
+    "front_phonetic": "はん / さか",
+    "back": "dốc",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "板",
+    "front_phonetic": "はん、ばん / いた",
+    "back": "bản, tấm ván",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "反",
+    "front_phonetic": "はん、ほん、たん / そ（る）",
+    "back": "đối, chọi, cong/vênh",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "皮",
+    "front_phonetic": "ひ / かわ",
+    "back": "da",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "悲",
+    "front_phonetic": "ひ / かな（しい）",
+    "back": "buồn",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "美",
+    "front_phonetic": "び / うつく（しい）",
+    "back": "đẹp",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "鼻",
+    "front_phonetic": "び / はな",
+    "back": "mũi",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "筆",
+    "front_phonetic": "ひつ / ふで",
+    "back": "bút (bút lông)",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "氷",
+    "front_phonetic": "ひょう / こおり、ひ",
+    "back": "đá, băng",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "表",
+    "front_phonetic": "ひょう / おもて、あらわ（す）",
+    "back": "bề mặt, biểu hiện ra",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "秒",
+    "front_phonetic": "びょう",
+    "back": "giây",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "負",
+    "front_phonetic": "ふ / ま（ける）、お（う）",
+    "back": "chịu đựng, thua",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "部",
+    "front_phonetic": "ぶ",
+    "back": "phần, bộ phận",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "福",
+    "front_phonetic": "ふく",
+    "back": "phúc (may mắn)",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "平",
+    "front_phonetic": "へい、びょう / たい（ら）、ひら",
+    "back": "phẳng, bình tĩnh",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "返",
+    "front_phonetic": "へん / かえ（す）",
+    "back": "trả lại, trở lại",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  },
+  {
+    "front": "放",
+    "front_phonetic": "ほう / はな（す）、ほう（る）",
+    "back": "thả, buông tay, rời tay",
+    "tags": [
+      "jlpt-n3",
+      "kanji"
+    ]
+  }
+]

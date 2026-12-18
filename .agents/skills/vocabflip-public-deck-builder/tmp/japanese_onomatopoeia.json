@@ -1,0 +1,510 @@
+{
+  "version": "1.0",
+  "exported_at": "2026-09-19T11:46:20.629501Z",
+  "decks": [
+    {
+      "name": "Từ Lấy Tiếng Nhật Giao Tiếp - Onomatopoeia",
+      "description": "Giải mã 60 từ tượng thanh và tượng hình thú vị nhất thường xuyên xuất hiện trong giao tiếp hàng ngày của người Nhật.",
+      "category": "daily",
+      "source_language": "ja",
+      "target_language": "vi",
+      "tags": [
+        "daily",
+        "slang",
+        "onomatopoeia",
+        "conversational"
+      ],
+      "image_path": "",
+      "front_fields": [
+        "word",
+        "phonetic"
+      ],
+      "back_fields": [
+        "meaning",
+        "example"
+      ],
+      "cards": [
+        {
+          "front": "どきどき",
+          "front_phonetic": "どきどき",
+          "back": "hồi hộp, tim đập thình thịch (lo lắng, phấn khích)",
+          "examples": [
+            "面接の前で胸がどきどきしている。"
+          ]
+        },
+        {
+          "front": "わくわく",
+          "front_phonetic": "わくわく",
+          "back": "háo hức, mong đợi (vui mừng)",
+          "examples": [
+            "明日の旅行を考えるとわくわくする。"
+          ]
+        },
+        {
+          "front": "いらいら",
+          "front_phonetic": "いらいら",
+          "back": "sốt ruột, bực bội (khi mọi thứ không như ý)",
+          "examples": [
+            "バスが来なくていらいらする。"
+          ]
+        },
+        {
+          "front": "ほっと",
+          "front_phonetic": "ほっと",
+          "back": "thở phào nhẹ nhõm",
+          "examples": [
+            "無事にテストが終わってほっとした。"
+          ]
+        },
+        {
+          "front": "すっきり",
+          "front_phonetic": "すっきり",
+          "back": "sảng khoái, tỉnh táo (sau khi tắm, dọn dẹp)",
+          "examples": [
+            "シャワーを浴びてすっきりした。"
+          ]
+        },
+        {
+          "front": "がっかり",
+          "front_phonetic": "がっかり",
+          "back": "thất vọng",
+          "examples": [
+            "試合に負けてがっかりした。"
+          ]
+        },
+        {
+          "front": "はらはら",
+          "front_phonetic": "はらはら",
+          "back": "thót tim, lo lắng (sợ điều gì xấu xảy ra)",
+          "examples": [
+            "映画のアクションシーンではらはらした。"
+          ]
+        },
+        {
+          "front": "そわそわ",
+          "front_phonetic": "そわそわ",
+          "back": "đứng ngồi không yên, bồn chồn",
+          "examples": [
+            "テストの結果が気になってそわそわする。"
+          ]
+        },
+        {
+          "front": "もじもじ",
+          "front_phonetic": "もじもじ",
+          "back": "ngượng ngùng, rụt rè",
+          "examples": [
+            "彼は恥ずかしそうにもじもじしている。"
+          ]
+        },
+        {
+          "front": "ぼんやり",
+          "front_phonetic": "ぼんやり",
+          "back": "lơ đãng, mờ nhạt (không tập trung)",
+          "examples": [
+            "授業中、ぼんやりと窓の外を見ていた。"
+          ]
+        },
+        {
+          "front": "にこにこ",
+          "front_phonetic": "にこにこ",
+          "back": "cười mỉm, vui vẻ",
+          "examples": [
+            "彼女はいつもにこにこしている。"
+          ]
+        },
+        {
+          "front": "じろじろ",
+          "front_phonetic": "じろじろ",
+          "back": "nhìn chằm chằm",
+          "examples": [
+            "人の顔をじろじろ見るのは失礼だ。"
+          ]
+        },
+        {
+          "front": "ちらちら",
+          "front_phonetic": "ちらちら",
+          "back": "liếc nhìn, lấp lánh (nhìn trộm hoặc tuyết/đèn nhấp nháy)",
+          "examples": [
+            "時計をちらちら見る。"
+          ]
+        },
+        {
+          "front": "ぺこぺこ",
+          "front_phonetic": "ぺこぺこ",
+          "back": "đói meo, đói cồn cào",
+          "examples": [
+            "朝から何も食べていないので、お腹がぺこぺこだ。"
+          ]
+        },
+        {
+          "front": "からから",
+          "front_phonetic": "からから",
+          "back": "khát khô, khô khốc",
+          "examples": [
+            "喉がからからだ。"
+          ]
+        },
+        {
+          "front": "ぱんぱん",
+          "front_phonetic": "ぱんぱん",
+          "back": "no căng, chật ních",
+          "examples": [
+            "食べ過ぎてお腹がぱんぱんだ。"
+          ]
+        },
+        {
+          "front": "ぐっすり",
+          "front_phonetic": "ぐっすり",
+          "back": "ngủ say, ngủ ngon",
+          "examples": [
+            "昨日は疲れていたので、ぐっすり眠った。"
+          ]
+        },
+        {
+          "front": "うとうと",
+          "front_phonetic": "うとうと",
+          "back": "ngủ gật, mơ màng",
+          "examples": [
+            "テレビを見ながらうとうとしてしまった。"
+          ]
+        },
+        {
+          "front": "ペラペラ",
+          "front_phonetic": "ぺらぺら",
+          "back": "lưu loát, trôi chảy (nói ngoại ngữ)",
+          "examples": [
+            "彼女は英語がペラペラだ。"
+          ]
+        },
+        {
+          "front": "すらすら",
+          "front_phonetic": "すらすら",
+          "back": "trôi chảy, trơn tru (đọc, viết)",
+          "examples": [
+            "難しい漢字をすらすらと書く。"
+          ]
+        },
+        {
+          "front": "ぶつぶつ",
+          "front_phonetic": "ぶつぶつ",
+          "back": "lầm bầm, càu nhàu",
+          "examples": [
+            "彼は一人で何かぶつぶつ言っている。"
+          ]
+        },
+        {
+          "front": "どんどん",
+          "front_phonetic": "どんどん",
+          "back": "nhanh chóng, dồn dập (sự việc tiến triển nhanh)",
+          "examples": [
+            "雪がどんどん降ってきた。"
+          ]
+        },
+        {
+          "front": "ますます",
+          "front_phonetic": "ますます",
+          "back": "ngày càng (hơn nữa)",
+          "examples": [
+            "雨はますます強くなった。"
+          ]
+        },
+        {
+          "front": "ギリギリ",
+          "front_phonetic": "ぎりぎり",
+          "back": "sát nút, vừa kịp",
+          "examples": [
+            "電車にギリギリ間に合った。"
+          ]
+        },
+        {
+          "front": "ばっちり",
+          "front_phonetic": "ばっちり",
+          "back": "hoàn hảo, chuẩn xác",
+          "examples": [
+            "明日の準備はばっちりだ。"
+          ]
+        },
+        {
+          "front": "ぴったり",
+          "front_phonetic": "ぴったり",
+          "back": "vừa vặn, chính xác",
+          "examples": [
+            "この靴は私の足にぴったりだ。"
+          ]
+        },
+        {
+          "front": "うろうろ",
+          "front_phonetic": "うろうろ",
+          "back": "lảng vảng, đi tha thẩn (không có mục đích rõ)",
+          "examples": [
+            "道に迷ってうろうろした。"
+          ]
+        },
+        {
+          "front": "ぶらぶら",
+          "front_phonetic": "ぶらぶら",
+          "back": "đi dạo thong thả, đi dạo vẩn vơ",
+          "examples": [
+            "休日は町をぶらぶらして過ごす。"
+          ]
+        },
+        {
+          "front": "ふらふら",
+          "front_phonetic": "ふらふら",
+          "back": "lảo đảo, choáng váng",
+          "examples": [
+            "熱があって頭がふらふらする。"
+          ]
+        },
+        {
+          "front": "ぐずぐず",
+          "front_phonetic": "ぐずぐず",
+          "back": "lề mề, chần chừ",
+          "examples": [
+            "ぐずぐずしていると遅れるよ。"
+          ]
+        },
+        {
+          "front": "ごろごろ",
+          "front_phonetic": "ごろごろ",
+          "back": "lăn lóc, ầm ầm (ở nhà không làm gì, sấm sét)",
+          "examples": [
+            "休みの日は家でごろごろしている。"
+          ]
+        },
+        {
+          "front": "のんびり",
+          "front_phonetic": "のんびり",
+          "back": "thong thả, thong dong",
+          "examples": [
+            "温泉に入ってのんびりしたい。"
+          ]
+        },
+        {
+          "front": "ゆったり",
+          "front_phonetic": "ゆったり",
+          "back": "thoải mái, rộng rãi",
+          "examples": [
+            "ゆったりした服を着る。"
+          ]
+        },
+        {
+          "front": "きらきら",
+          "front_phonetic": "きらきら",
+          "back": "lấp lánh",
+          "examples": [
+            "星がきらきら光っている。"
+          ]
+        },
+        {
+          "front": "ぴかぴか",
+          "front_phonetic": "ぴかぴか",
+          "back": "sáng bóng",
+          "examples": [
+            "靴をぴかぴかに磨く。"
+          ]
+        },
+        {
+          "front": "ふわふわ",
+          "front_phonetic": "ふわふわ",
+          "back": "mềm mại, xốp",
+          "examples": [
+            "このパンはふわふわして美味しい。"
+          ]
+        },
+        {
+          "front": "もちもち",
+          "front_phonetic": "もちもち",
+          "back": "dẻo, mềm mịn (như bánh mochi)",
+          "examples": [
+            "このうどんはもちもちしている。"
+          ]
+        },
+        {
+          "front": "さくさく",
+          "front_phonetic": "さくさく",
+          "back": "giòn tan, nhanh chóng (bánh kẹo, công việc trôi chảy)",
+          "examples": [
+            "クッキーがさくさくする。"
+          ]
+        },
+        {
+          "front": "カリカリ",
+          "front_phonetic": "かりかり",
+          "back": "giòn rụm (chiên, nướng)",
+          "examples": [
+            "ベーコンをカリカリに焼く。"
+          ]
+        },
+        {
+          "front": "つるつる",
+          "front_phonetic": "つるつる",
+          "back": "trơn tuột, nhẵn nhụi",
+          "examples": [
+            "氷の上はつるつる滑る。"
+          ]
+        },
+        {
+          "front": "ざらざら",
+          "front_phonetic": "ざらざら",
+          "back": "thô ráp, sần sùi",
+          "examples": [
+            "壁がざらざらしている。"
+          ]
+        },
+        {
+          "front": "ぬるぬる",
+          "front_phonetic": "ぬるぬる",
+          "back": "nhớt nháp, trơn trượt",
+          "examples": [
+            "魚の表面がぬるぬるしている。"
+          ]
+        },
+        {
+          "front": "べたべた",
+          "front_phonetic": "べたべた",
+          "back": "dính dính, bám dính",
+          "examples": [
+            "汗でシャツがべたべたする。"
+          ]
+        },
+        {
+          "front": "めちゃくちゃ",
+          "front_phonetic": "めちゃくちゃ",
+          "back": "lộn xộn, cực kỳ (tình trạng hỗn loạn)",
+          "examples": [
+            "部屋の中がめちゃくちゃだ。"
+          ]
+        },
+        {
+          "front": "ごちゃごちゃ",
+          "front_phonetic": "ごちゃごちゃ",
+          "back": "bừa bộn, lộn xộn",
+          "examples": [
+            "机の上がごちゃごちゃしている。"
+          ]
+        },
+        {
+          "front": "ばらばら",
+          "front_phonetic": "ばらばら",
+          "back": "rời rạc, phân tán",
+          "examples": [
+            "みんなの意見がばらばらだ。"
+          ]
+        },
+        {
+          "front": "ぽろぽろ",
+          "front_phonetic": "ぽろぽろ",
+          "back": "thánh thót, từng giọt (rơi nước mắt)",
+          "examples": [
+            "涙がぽろぽろとこぼれた。"
+          ]
+        },
+        {
+          "front": "めろめろ",
+          "front_phonetic": "めろめろ",
+          "back": "say đắm, mê mẩn",
+          "examples": [
+            "彼は新しい恋人にめろめろだ。"
+          ]
+        },
+        {
+          "front": "よれよれ",
+          "front_phonetic": "よれよれ",
+          "back": "nhăn nheo, sờn cũ (quần áo)",
+          "examples": [
+            "このTシャツはもうよれよれだ。"
+          ]
+        },
+        {
+          "front": "ざーざー",
+          "front_phonetic": "ざーざー",
+          "back": "rào rào (mưa rơi)",
+          "examples": [
+            "雨がざーざー降っている。"
+          ]
+        },
+        {
+          "front": "しとしと",
+          "front_phonetic": "しとしと",
+          "back": "lất phất, nhè nhẹ (mưa)",
+          "examples": [
+            "雨がしとしとと降る。"
+          ]
+        },
+        {
+          "front": "ちくちく",
+          "front_phonetic": "ちくちく",
+          "back": "châm chích, nhói (đau, ngứa)",
+          "examples": [
+            "セーターがちくちくする。"
+          ]
+        },
+        {
+          "front": "ずきずき",
+          "front_phonetic": "ずきずき",
+          "back": "đau nhức, nhức nhối (đau đầu, răng)",
+          "examples": [
+            "虫歯がずきずき痛む。"
+          ]
+        },
+        {
+          "front": "ぽかぽか",
+          "front_phonetic": "ぽかぽか",
+          "back": "ấm áp (thời tiết, cơ thể)",
+          "examples": [
+            "太陽が出てぽかぽかしてきた。"
+          ]
+        },
+        {
+          "front": "ぞくぞく",
+          "front_phonetic": "ぞくぞく",
+          "back": "ớn lạnh, rùng mình (sốt, sợ hãi)",
+          "examples": [
+            "風邪を引いたのか、ぞくぞくする。"
+          ]
+        },
+        {
+          "front": "ばんばん",
+          "front_phonetic": "ばんばん",
+          "back": "liên tục, dồn dập",
+          "examples": [
+            "質問をばんばん答える。"
+          ]
+        },
+        {
+          "front": "しんみり",
+          "front_phonetic": "しんみり",
+          "back": "trầm lắng, tĩnh lặng (cảm giác buồn bã, lắng đọng)",
+          "examples": [
+            "映画を見てしんみりした気持ちになった。"
+          ]
+        },
+        {
+          "front": "こっそり",
+          "front_phonetic": "こっそり",
+          "back": "lén lút, vụng trộm",
+          "examples": [
+            "親に隠れてこっそりゲームをする。"
+          ]
+        },
+        {
+          "front": "どっと",
+          "front_phonetic": "どっと",
+          "back": "đột nhiên, ào ạt",
+          "examples": [
+            "仕事が終わってどっと疲れが出た。"
+          ]
+        },
+        {
+          "front": "ぎらぎら",
+          "front_phonetic": "ぎらぎら",
+          "back": "chói chang, gay gắt (mặt trời)",
+          "examples": [
+            "夏の太陽がぎらぎらと照りつける。"
+          ]
+        }
+      ]
+    }
+  ]
+}

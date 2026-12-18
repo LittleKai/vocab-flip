@@ -35,7 +35,7 @@ class _UnwritableInstallService extends UpdateInstallService {
   Future<String?> extractUpdate(
     String zipPath, {
     String? expectedSha256,
-    bool requireDigest = false,
+    bool requireDigest = true,
   }) async {
     return path.dirname(zipPath);
   }
@@ -183,7 +183,7 @@ void main() {
       expect(await service.verifyUpdate(extracted!), isTrue);
     });
 
-    test('fails closed when requireDigest is true and manifest omits sha256',
+    test('fails closed by default when manifest omits sha256',
         () async {
       if (!Platform.isWindows) return;
 
@@ -192,6 +192,9 @@ void main() {
         'vocabflip.exe': 'exe-data',
         'flutter_windows.dll': 'dll-data',
       });
+
+      final defaultResult = await service.extractUpdate(zipFile.path);
+      expect(defaultResult, isNull);
 
       final strictResult = await service.extractUpdate(
         zipFile.path,
@@ -215,8 +218,12 @@ void main() {
         'vocabflip.exe': 'ok',
         '../evil.exe': 'pwned',
       });
+      final digest = sha256.convert(await zipFile.readAsBytes()).toString();
 
-      final extracted = await service.extractUpdate(zipFile.path);
+      final extracted = await service.extractUpdate(
+        zipFile.path,
+        expectedSha256: digest,
+      );
 
       expect(extracted, isNull);
       expect(await File(path.join(subDir.path, 'evil.exe')).exists(), isFalse);
@@ -418,6 +425,40 @@ void main() {
         ),
         throwsArgumentError,
       );
+    });
+
+    test('quotes paths inside parenthesized if blocks so cmd.exe handles Program Files (x86)',
+        () async {
+      final tempDir = await Directory.systemTemp.createTemp('vocabflip_bat_test_');
+      addTearDown(() async {
+        if (await tempDir.exists()) {
+          await tempDir.delete(recursive: true);
+        }
+      });
+
+      final missingSource = path.join(tempDir.path, 'missing_stage');
+      final parenAppDir = path.join(tempDir.path, 'Program Files (x86)', 'VocabFlip');
+      final logPath = path.join(tempDir.path, 'update.log');
+      final script = UpdateInstallService.buildInstallBatchScript(
+        sourceDir: missingSource,
+        appDir: parenAppDir,
+        exePath: path.join(parenAppDir, 'vocabflip_nonexistent.exe'),
+        extractedPath: missingSource,
+        backupDir: path.join(tempDir.path, 'Program Files (x86)', 'VocabFlip_backup_1'),
+        logPath: logPath,
+      );
+
+      expect(script, contains('"%SOURCE_DIR%" >> "%LOG_FILE%"'));
+      expect(script, contains('"%APP_DIR%" >> "%LOG_FILE%"'));
+      expect(script, contains('"%BACKUP_DIR%" >> "%LOG_FILE%"'));
+
+      if (Platform.isWindows) {
+        final batFile = File(path.join(tempDir.path, 'test_update.bat'));
+        await batFile.writeAsString(script);
+        final res = await Process.run('cmd.exe', ['/c', batFile.path]);
+        expect(res.exitCode, 0, reason: 'stderr: ${res.stderr}');
+        expect('${res.stdout}\n${res.stderr}', isNot(contains('unexpected at this time')));
+      }
     });
   });
 }

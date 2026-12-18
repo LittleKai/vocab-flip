@@ -1,0 +1,558 @@
+{
+  "name": "Tiếng Trung Du Lịch & Mua Sắm Thực Tế",
+  "description": "80 mẫu câu bỏ túi giúp bạn tự tin du lịch, mua sắm và mặc cả bằng tiếng Trung như người bản xứ.",
+  "language": "zh",
+  "front_fields": [
+    "word",
+    "phonetic"
+  ],
+  "back_fields": [
+    "meaning",
+    "example"
+  ],
+  "image_display_mode": "none",
+  "image_path": null,
+  "category": "travel",
+  "tags": [
+    "travel",
+    "chinese",
+    "shopping",
+    "conversation"
+  ],
+  "cards": [
+    {
+      "front": "多少钱？",
+      "front_phonetic": "Duōshǎo qián?",
+      "back": "Bao nhiêu tiền? - Dùng để hỏi giá cả.",
+      "examples": "这个多少钱？ (Cái này bao nhiêu tiền?)"
+    },
+    {
+      "front": "太贵了！",
+      "front_phonetic": "Tài guì le!",
+      "back": "Đắt quá! - Câu cửa miệng khi bắt đầu mặc cả.",
+      "examples": "太贵了，便宜一点吧。 (Đắt quá, rẻ một chút đi.)"
+    },
+    {
+      "front": "便宜一点可以吗？",
+      "front_phonetic": "Piányí yīdiǎn kěyǐ ma?",
+      "back": "Rẻ một chút được không?",
+      "examples": "老板，便宜一点可以吗？ (Ông chủ, rẻ chút được không?)"
+    },
+    {
+      "front": "最低多少钱？",
+      "front_phonetic": "Zuìdī duōshǎo qián?",
+      "back": "Giá thấp nhất là bao nhiêu?",
+      "examples": "给个实价，最低多少钱？ (Cho giá thực tế đi, thấp nhất bao nhiêu?)"
+    },
+    {
+      "front": "我不要了。",
+      "front_phonetic": "Wǒ bù yào le.",
+      "back": "Tôi không lấy nữa. - Mẹo bỏ đi để người bán giảm giá.",
+      "examples": "太贵了，我不要了。 (Đắt quá, tôi không mua nữa.)"
+    },
+    {
+      "front": "可以试穿吗？",
+      "front_phonetic": "Kěyǐ shìchuān ma?",
+      "back": "Có thể mặc thử không?",
+      "examples": "这件衣服可以试穿吗？ (Bộ quần áo này có thể thử không?)"
+    },
+    {
+      "front": "有大一点的吗？",
+      "front_phonetic": "Yǒu dà yīdiǎn de ma?",
+      "back": "Có cái lớn hơn chút không?",
+      "examples": "太小了，有大一点的吗？ (Nhỏ quá, có cái to hơn không?)"
+    },
+    {
+      "front": "有小一点的吗？",
+      "front_phonetic": "Yǒu xiǎo yīdiǎn de ma?",
+      "back": "Có cái nhỏ hơn chút không?",
+      "examples": "这件太大了，有小一点的吗？ (Cái này to quá, có cái nhỏ hơn không?)"
+    },
+    {
+      "front": "有没有别的颜色？",
+      "front_phonetic": "Yǒu méiyǒu bié de yánsè?",
+      "back": "Có màu khác không?",
+      "examples": "这个颜色我不喜欢，有没有别的颜色？ (Tôi không thích màu này, có màu khác không?)"
+    },
+    {
+      "front": "我要买这个。",
+      "front_phonetic": "Wǒ yào mǎi zhège.",
+      "back": "Tôi muốn mua cái này.",
+      "examples": "我要买这个，请帮我包起来。 (Tôi mua cái này, phiền bạn gói lại giúp.)"
+    },
+    {
+      "front": "可以刷卡吗？",
+      "front_phonetic": "Kěyǐ shuākǎ ma?",
+      "back": "Có thể quẹt thẻ không?",
+      "examples": "这里可以刷卡吗？ (Ở đây có quẹt thẻ được không?)"
+    },
+    {
+      "front": "我用支付宝/微信。",
+      "front_phonetic": "Wǒ yòng Zhīfùbǎo/Wēixìn.",
+      "back": "Tôi dùng Alipay/WeChat Pay. - Rất phổ biến tại TQ.",
+      "examples": "我扫你吧，我用支付宝。 (Để tôi quét bạn, tôi dùng Alipay.)"
+    },
+    {
+      "front": "给我发票。",
+      "front_phonetic": "Gěi wǒ fāpiào.",
+      "back": "Cho tôi hóa đơn.",
+      "examples": "麻烦给我开张发票。 (Phiền bạn xuất hóa đơn cho tôi.)"
+    },
+    {
+      "front": "包装一下。",
+      "front_phonetic": "Bāozhuāng yīxià.",
+      "back": "Gói lại giúp tôi.",
+      "examples": "这是送人的，请包装一下。 (Cái này tặng người khác, vui lòng gói lại.)"
+    },
+    {
+      "front": "打折吗？",
+      "front_phonetic": "Dǎzhé ma?",
+      "back": "Có giảm giá không?",
+      "examples": "今天有打折吗？ (Hôm nay có giảm giá không?)"
+    },
+    {
+      "front": "买一送一吗？",
+      "front_phonetic": "Mǎi yī sòng yī ma?",
+      "back": "Có mua một tặng một không?",
+      "examples": "这个牌子现在买一送一吗？ (Nhãn hiệu này giờ mua 1 tặng 1 à?)"
+    },
+    {
+      "front": "算便宜点吧。",
+      "front_phonetic": "Suàn piányí diǎn ba.",
+      "back": "Tính rẻ chút đi.",
+      "examples": "我买得多，算便宜点吧。 (Tôi mua nhiều, tính rẻ chút đi.)"
+    },
+    {
+      "front": "能退换吗？",
+      "front_phonetic": "Néng tuìhuàn ma?",
+      "back": "Có thể đổi trả không?",
+      "examples": "如果大小不合适能退换吗？ (Nếu kích cỡ không vừa có được đổi trả không?)"
+    },
+    {
+      "front": "请问，去...怎么走？",
+      "front_phonetic": "Qǐngwèn, qù... zěnme zǒu?",
+      "back": "Xin hỏi, đi đến... đi như thế nào?",
+      "examples": "请问，去地铁站怎么走？ (Xin hỏi đến trạm tàu điện ngầm đi thế nào?)"
+    },
+    {
+      "front": "地铁站在哪里？",
+      "front_phonetic": "Dìtiě zhàn zài nǎlǐ?",
+      "back": "Trạm tàu điện ngầm ở đâu?",
+      "examples": "请问最近的地铁站在哪里？ (Xin hỏi trạm tàu điện gần nhất ở đâu?)"
+    },
+    {
+      "front": "洗手间在哪里？",
+      "front_phonetic": "Xǐshǒujiān zài nǎlǐ?",
+      "back": "Nhà vệ sinh ở đâu?",
+      "examples": "不好意思，洗手间在哪里？ (Xin lỗi, nhà vệ sinh ở đâu?)"
+    },
+    {
+      "front": "一直走。",
+      "front_phonetic": "Yīzhí zǒu.",
+      "back": "Đi thẳng.",
+      "examples": "顺着这条路一直走。 (Cứ đi thẳng theo con đường này.)"
+    },
+    {
+      "front": "向左转 / 向右转。",
+      "front_phonetic": "Xiàng zuǒ zhuǎn / xiàng yòu zhuǎn.",
+      "back": "Rẽ trái / Rẽ phải.",
+      "examples": "到前面的路口向右转。 (Đến ngã tư phía trước thì rẽ phải.)"
+    },
+    {
+      "front": "离这里远吗？",
+      "front_phonetic": "Lí zhèlǐ yuǎn ma?",
+      "back": "Cách đây xa không?",
+      "examples": "故宫离这里远吗？ (Cố Cung cách đây xa không?)"
+    },
+    {
+      "front": "走路要多久？",
+      "front_phonetic": "Zǒulù yào duōjiǔ?",
+      "back": "Đi bộ mất bao lâu?",
+      "examples": "从这里走路要多久？ (Từ đây đi bộ mất bao lâu?)"
+    },
+    {
+      "front": "我在哪里？",
+      "front_phonetic": "Wǒ zài nǎlǐ?",
+      "back": "Tôi đang ở đâu?",
+      "examples": "我迷路了，请问我在哪里？ (Tôi lạc đường rồi, xin hỏi tôi đang ở đâu?)"
+    },
+    {
+      "front": "地图",
+      "front_phonetic": "Dìtú",
+      "back": "Bản đồ",
+      "examples": "你可以给我看地图吗？ (Bạn có thể cho tôi xem bản đồ không?)"
+    },
+    {
+      "front": "请帮我叫一辆出租车。",
+      "front_phonetic": "Qǐng bāng wǒ jiào yī liàng chūzūchē.",
+      "back": "Xin gọi giúp tôi một chiếc taxi.",
+      "examples": "我赶时间，请帮我叫一辆出租车。 (Tôi đang vội, gọi giúp 1 chiếc taxi.)"
+    },
+    {
+      "front": "我要去这个地址。",
+      "front_phonetic": "Wǒ yào qù zhège dìzhǐ.",
+      "back": "Tôi muốn đến địa chỉ này. - Đưa cho tài xế xem.",
+      "examples": "师傅，我要去这个地址。 (Bác tài, tôi muốn đến địa chỉ này.)"
+    },
+    {
+      "front": "到了叫我一声。",
+      "front_phonetic": "Dào le jiào wǒ yī shēng.",
+      "back": "Đến nơi thì gọi tôi một tiếng.",
+      "examples": "师傅，到了叫我一声，谢谢。 (Bác tài, đến nơi gọi tôi với, cảm ơn.)"
+    },
+    {
+      "front": "在这里停。",
+      "front_phonetic": "Zài zhèlǐ tíng.",
+      "back": "Dừng ở đây.",
+      "examples": "就在这里停吧。 (Dừng ngay tại đây đi.)"
+    },
+    {
+      "front": "火车站",
+      "front_phonetic": "Huǒchēzhàn",
+      "back": "Ga tàu hỏa",
+      "examples": "我要去火车站买票。 (Tôi muốn đến ga tàu mua vé.)"
+    },
+    {
+      "front": "飞机场",
+      "front_phonetic": "Fēijīchǎng",
+      "back": "Sân bay",
+      "examples": "去飞机场要多少时间？ (Đến sân bay mất bao lâu?)"
+    },
+    {
+      "front": "迷路了",
+      "front_phonetic": "Mílù le",
+      "back": "Lạc đường rồi",
+      "examples": "我好像迷路了。 (Hình như tôi lạc đường rồi.)"
+    },
+    {
+      "front": "怎么去市中心？",
+      "front_phonetic": "Zěnme qù shì zhōngxīn?",
+      "back": "Làm sao đi đến trung tâm thành phố?",
+      "examples": "请问怎么去市中心？ (Xin hỏi làm sao đến trung tâm thành phố?)"
+    },
+    {
+      "front": "可以带我去吗？",
+      "front_phonetic": "Kěyǐ dài wǒ qù ma?",
+      "back": "Có thể dẫn tôi đi không?",
+      "examples": "我找不到路，可以带我去吗？ (Tôi không tìm thấy đường, có thể dẫn tôi đi không?)"
+    },
+    {
+      "front": "我要订房间。",
+      "front_phonetic": "Wǒ yào dìng fángjiān.",
+      "back": "Tôi muốn đặt phòng.",
+      "examples": "你好，我要订一间双人房。 (Xin chào, tôi muốn đặt một phòng đôi.)"
+    },
+    {
+      "front": "我有预订。",
+      "front_phonetic": "Wǒ yǒu yùdìng.",
+      "back": "Tôi đã đặt trước.",
+      "examples": "我姓阮，我有预订。 (Tôi họ Nguyễn, tôi đã đặt trước.)"
+    },
+    {
+      "front": "这是我的护照。",
+      "front_phonetic": "Zhè shì wǒ de hùzhào.",
+      "back": "Đây là hộ chiếu của tôi.",
+      "examples": "入住办理，这是我的护照。 (Làm thủ tục nhận phòng, đây là hộ chiếu của tôi.)"
+    },
+    {
+      "front": "押金多少？",
+      "front_phonetic": "Yājīn duōshǎo?",
+      "back": "Tiền cọc bao nhiêu?",
+      "examples": "请问押金多少？可以刷卡吗？ (Xin hỏi tiền cọc bao nhiêu? Quẹt thẻ được không?)"
+    },
+    {
+      "front": "什么时候退房？",
+      "front_phonetic": "Shénme shíhòu tuìfáng?",
+      "back": "Khi nào trả phòng?",
+      "examples": "明天什么时候退房？ (Ngày mai lúc mấy giờ trả phòng?)"
+    },
+    {
+      "front": "含早餐吗？",
+      "front_phonetic": "Hán zǎocān ma?",
+      "back": "Có bao gồm bữa sáng không?",
+      "examples": "房费含早餐吗？ (Tiền phòng có gồm bữa sáng không?)"
+    },
+    {
+      "front": "早餐几点开始？",
+      "front_phonetic": "Zǎocān jǐ diǎn kāishǐ?",
+      "back": "Bữa sáng bắt đầu lúc mấy giờ?",
+      "examples": "请问明天的早餐几点开始？ (Xin hỏi sáng mai ăn sáng từ mấy giờ?)"
+    },
+    {
+      "front": "Wi-Fi密码是多少？",
+      "front_phonetic": "Wi-Fi mìmǎ shì duōshǎo?",
+      "back": "Mật khẩu Wi-Fi là gì?",
+      "examples": "你好，房间的Wi-Fi密码是多少？ (Xin chào, mật khẩu wifi phòng là gì?)"
+    },
+    {
+      "front": "空调坏了。",
+      "front_phonetic": "Kōngtiáo huài le.",
+      "back": "Điều hòa hỏng rồi.",
+      "examples": "我房间的空调坏了，请派人来看一下。 (Điều hòa phòng tôi hỏng rồi, cho người lên xem giúp.)"
+    },
+    {
+      "front": "没有热水。",
+      "front_phonetic": "Méiyǒu rèshuǐ.",
+      "back": "Không có nước nóng.",
+      "examples": "洗澡没有热水，怎么办？ (Tắm không có nước nóng, làm sao đây?)"
+    },
+    {
+      "front": "可以给我换一个房间吗？",
+      "front_phonetic": "Kěyǐ gěi wǒ huàn yīgè fángjiān ma?",
+      "back": "Có thể đổi phòng cho tôi không?",
+      "examples": "太吵了，可以给我换一个房间吗？ (Ồn quá, đổi phòng cho tôi được không?)"
+    },
+    {
+      "front": "帮我拿行李。",
+      "front_phonetic": "Bāng wǒ ná xínglǐ.",
+      "back": "Giúp tôi mang hành lý.",
+      "examples": "请帮我把行李拿上去。 (Làm ơn mang hành lý lên giúp tôi.)"
+    },
+    {
+      "front": "退房。",
+      "front_phonetic": "Tuìfáng.",
+      "back": "Trả phòng.",
+      "examples": "你好，我要退房。 (Xin chào, tôi muốn trả phòng.)"
+    },
+    {
+      "front": "可以寄存行李吗？",
+      "front_phonetic": "Kěyǐ jìcún xínglǐ ma?",
+      "back": "Có thể gửi hành lý lại không?",
+      "examples": "我下午再走，可以寄存行李吗？ (Chiều tôi mới đi, có thể gửi hành lý lại không?)"
+    },
+    {
+      "front": "叫醒服务",
+      "front_phonetic": "Jiàoxǐng fúwù",
+      "back": "Dịch vụ báo thức",
+      "examples": "我需要明天早上六点的叫醒服务。 (Tôi cần báo thức lúc 6h sáng mai.)"
+    },
+    {
+      "front": "毛巾",
+      "front_phonetic": "Máojīn",
+      "back": "Khăn tắm",
+      "examples": "请给我换一下毛巾。 (Xin đổi cho tôi khăn tắm.)"
+    },
+    {
+      "front": "房卡",
+      "front_phonetic": "Fángkǎ",
+      "back": "Thẻ phòng",
+      "examples": "我的房卡不见了。 (Thẻ phòng của tôi bị mất rồi.)"
+    },
+    {
+      "front": "服务员，点菜！",
+      "front_phonetic": "Fúwùyuán, diǎncài!",
+      "back": "Phục vụ, gọi món!",
+      "examples": "服务员，麻烦点菜！ (Phục vụ, phiền bạn cho gọi món!)"
+    },
+    {
+      "front": "菜单",
+      "front_phonetic": "Càidān",
+      "back": "Thực đơn",
+      "examples": "请给我看一下菜单。 (Cho tôi xem thực đơn một chút.)"
+    },
+    {
+      "front": "有英文菜单吗？",
+      "front_phonetic": "Yǒu Yīngwén càidān ma?",
+      "back": "Có thực đơn tiếng Anh không?",
+      "examples": "不好意思，有英文菜单吗？ (Xin lỗi, có thực đơn tiếng Anh không?)"
+    },
+    {
+      "front": "有什么推荐的吗？",
+      "front_phonetic": "Yǒu shénme tuījiàn de ma?",
+      "back": "Có món nào gợi ý không?",
+      "examples": "你们店有什么推荐的特色菜吗？ (Quán bạn có món đặc sản nào giới thiệu không?)"
+    },
+    {
+      "front": "我要这个。",
+      "front_phonetic": "Wǒ yào zhège.",
+      "back": "Tôi muốn cái này. - Chỉ vào menu.",
+      "examples": "我要这个，还有这个。 (Tôi lấy món này, và món này nữa.)"
+    },
+    {
+      "front": "不要辣。",
+      "front_phonetic": "Bù yào là.",
+      "back": "Không ăn cay.",
+      "examples": "我吃不了辣，请不要放辣椒。 (Tôi không ăn được cay, vui lòng không cho ớt.)"
+    },
+    {
+      "front": "微辣。",
+      "front_phonetic": "Wēilà.",
+      "back": "Cay ít.",
+      "examples": "这个菜微辣就可以了。 (Món này cay ít là được rồi.)"
+    },
+    {
+      "front": "不要香菜。",
+      "front_phonetic": "Bù yào xiāngcài.",
+      "back": "Không cho rau mùi (ngò rí).",
+      "examples": "我不要香菜，谢谢。 (Tôi không lấy rau mùi, cảm ơn.)"
+    },
+    {
+      "front": "买单！",
+      "front_phonetic": "Mǎidān!",
+      "back": "Thanh toán!",
+      "examples": "服务员，买单！ (Phục vụ, tính tiền!)"
+    },
+    {
+      "front": "打包。",
+      "front_phonetic": "Dǎbāo.",
+      "back": "Gói mang về.",
+      "examples": "这些菜帮我打包，谢谢。 (Mấy món này gói mang về giúp tôi, cảm ơn.)"
+    },
+    {
+      "front": "干杯！",
+      "front_phonetic": "Gānbēi!",
+      "back": "Cạn ly!",
+      "examples": "为了我们的友谊，干杯！ (Vì tình bạn chúng ta, cạn ly!)"
+    },
+    {
+      "front": "好吃！",
+      "front_phonetic": "Hǎochī!",
+      "back": "Ngon!",
+      "examples": "这个真的很好吃！ (Cái này thực sự rất ngon!)"
+    },
+    {
+      "front": "水",
+      "front_phonetic": "Shuǐ",
+      "back": "Nước",
+      "examples": "给我一杯冰水，谢谢。 (Cho tôi một cốc nước đá, cảm ơn.)"
+    },
+    {
+      "front": "米饭",
+      "front_phonetic": "Mǐfàn",
+      "back": "Cơm trắng",
+      "examples": "再来两碗米饭。 (Cho thêm hai bát cơm.)"
+    },
+    {
+      "front": "筷子",
+      "front_phonetic": "Kuàizi",
+      "back": "Đũa",
+      "examples": "麻烦给我一双筷子。 (Phiền bạn lấy giúp tôi đôi đũa.)"
+    },
+    {
+      "front": "买单，一共多少钱？",
+      "front_phonetic": "Mǎidān, yīgòng duōshǎo qián?",
+      "back": "Thanh toán, tổng cộng bao nhiêu tiền?",
+      "examples": "买单，请问一共多少钱？ (Tính tiền, xin hỏi tổng bao nhiêu?)"
+    },
+    {
+      "front": "过敏",
+      "front_phonetic": "Guòmǐn",
+      "back": "Dị ứng",
+      "examples": "我对海鲜过敏。 (Tôi bị dị ứng hải sản.)"
+    },
+    {
+      "front": "少冰",
+      "front_phonetic": "Shǎobīng",
+      "back": "Ít đá",
+      "examples": "我要一杯奶茶，少冰。 (Cho tôi một ly trà sữa, ít đá.)"
+    },
+    {
+      "front": "你好",
+      "front_phonetic": "Nǐ hǎo",
+      "back": "Xin chào",
+      "examples": "你好，很高兴认识你。 (Xin chào, rất vui được biết bạn.)"
+    },
+    {
+      "front": "谢谢",
+      "front_phonetic": "Xièxiè",
+      "back": "Cảm ơn",
+      "examples": "谢谢你的帮助。 (Cảm ơn sự giúp đỡ của bạn.)"
+    },
+    {
+      "front": "不客气",
+      "front_phonetic": "Bù kèqì",
+      "back": "Không có chi",
+      "examples": "谢谢！- 不客气。 (Cảm ơn! - Không có chi.)"
+    },
+    {
+      "front": "对不起",
+      "front_phonetic": "Duìbùqǐ",
+      "back": "Xin lỗi",
+      "examples": "对不起，我迟到了。 (Xin lỗi, tôi đến muộn.)"
+    },
+    {
+      "front": "没关系",
+      "front_phonetic": "Méi guānxì",
+      "back": "Không sao",
+      "examples": "对不起。- 没关系。 (Xin lỗi. - Không sao đâu.)"
+    },
+    {
+      "front": "再见",
+      "front_phonetic": "Zàijiàn",
+      "back": "Tạm biệt",
+      "examples": "明天见，再见！ (Ngày mai gặp nhé, tạm biệt!)"
+    },
+    {
+      "front": "我听不懂。",
+      "front_phonetic": "Wǒ tīng bù dǒng.",
+      "back": "Tôi nghe không hiểu.",
+      "examples": "对不起，我听不懂。 (Xin lỗi, tôi nghe không hiểu.)"
+    },
+    {
+      "front": "你会说英文吗？",
+      "front_phonetic": "Nǐ huì shuō Yīngwén ma?",
+      "back": "Bạn có biết nói tiếng Anh không?",
+      "examples": "请问你会说英文吗？ (Xin hỏi bạn có nói tiếng Anh không?)"
+    },
+    {
+      "front": "请说慢一点。",
+      "front_phonetic": "Qǐng shuō màn yīdiǎn.",
+      "back": "Xin nói chậm một chút.",
+      "examples": "我听不懂，请说慢一点。 (Tôi nghe không hiểu, xin hãy nói chậm lại.)"
+    },
+    {
+      "front": "请写下来。",
+      "front_phonetic": "Qǐng xiě xiàlái.",
+      "back": "Xin hãy viết ra.",
+      "examples": "你可以帮我写下来吗？ (Bạn có thể viết ra giúp tôi không?)"
+    },
+    {
+      "front": "救命！",
+      "front_phonetic": "Jiùmìng!",
+      "back": "Cứu với!",
+      "examples": "救命啊！有人抢劫！ (Cứu với! Có người cướp!)"
+    },
+    {
+      "front": "警察局",
+      "front_phonetic": "Jǐngchájú",
+      "back": "Đồn cảnh sát",
+      "examples": "请问警察局在哪里？ (Xin hỏi đồn cảnh sát ở đâu?)"
+    },
+    {
+      "front": "医院",
+      "front_phonetic": "Yīyuàn",
+      "back": "Bệnh viện",
+      "examples": "我生病了，要去医院。 (Tôi ốm rồi, phải đi bệnh viện.)"
+    },
+    {
+      "front": "小心！",
+      "front_phonetic": "Xiǎoxīn!",
+      "back": "Cẩn thận!",
+      "examples": "小心路滑！ (Cẩn thận đường trơn!)"
+    },
+    {
+      "front": "我需要帮助。",
+      "front_phonetic": "Wǒ xūyào bāngzhù.",
+      "back": "Tôi cần giúp đỡ.",
+      "examples": "对不起，我需要帮助。 (Xin lỗi, tôi cần giúp đỡ.)"
+    },
+    {
+      "front": "中国很美。",
+      "front_phonetic": "Zhōngguó hěn měi.",
+      "back": "Trung Quốc rất đẹp.",
+      "examples": "我觉得中国很美。 (Tôi thấy Trung Quốc rất đẹp.)"
+    },
+    {
+      "front": "早上好",
+      "front_phonetic": "Zǎoshang hǎo",
+      "back": "Chào buổi sáng",
+      "examples": "大家早上好！ (Chào buổi sáng mọi người!)"
+    },
+    {
+      "front": "晚安",
+      "front_phonetic": "Wǎn'ān",
+      "back": "Chúc ngủ ngon",
+      "examples": "太晚了，我要睡了，晚安。 (Muộn quá, tôi phải ngủ đây, ngủ ngon.)"
+    }
+  ]
+}

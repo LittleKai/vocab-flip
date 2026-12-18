@@ -45,6 +45,37 @@ class MongoStudyAnalyticsService {
     });
   }
 
+  Map<String, dynamic> _sessionPayload(StudySession session) {
+    return {
+      'id': session.id,
+      'deck_id': session.deckId,
+      'started_at': session.startedAt.toUtc().toIso8601String(),
+      'ended_at': session.endedAt?.toUtc().toIso8601String(),
+      'cards_studied': session.cardsStudied,
+      'cards_correct': session.cardsCorrect,
+      'cards_incorrect': session.cardsIncorrect,
+      'total_time_seconds': session.totalTimeSeconds,
+    };
+  }
+
+  Map<String, dynamic> _reviewLogPayload(ReviewLog log) {
+    return {
+      'id': log.id,
+      'flashcard_id': log.flashcardId,
+      'session_id': log.sessionId,
+      'reviewed_at': log.reviewedAt.toUtc().toIso8601String(),
+      'quality': log.quality,
+      'response_time_ms': log.responseTimeMs,
+      'easiness_factor_before': log.easinessFactorBefore,
+      'easiness_factor_after': log.easinessFactorAfter,
+      'interval_before': log.intervalBefore,
+      'interval_after': log.intervalAfter,
+      'rating': log.rating,
+      'elapsed_days': log.elapsedDays,
+      'state_before': log.stateBefore,
+    };
+  }
+
   Future<void> insertSession(StudySession session) async {
     final auth = _captureSession();
     if (auth == null) return;
@@ -52,7 +83,7 @@ class MongoStudyAnalyticsService {
     try {
       await _dio.post(
         '/vocab/study-sessions',
-        data: session.toMap(),
+        data: _sessionPayload(session),
         options: _requestOptions(auth),
       );
     } catch (e) {
@@ -69,7 +100,7 @@ class MongoStudyAnalyticsService {
       await _dio.put(
         '/vocab/study-sessions/$sessionId',
         data: {
-          'ended_at': session.endedAt?.toIso8601String(),
+          'ended_at': session.endedAt?.toUtc().toIso8601String(),
           'cards_studied': session.cardsStudied,
           'cards_correct': session.cardsCorrect,
           'cards_incorrect': session.cardsIncorrect,
@@ -77,6 +108,21 @@ class MongoStudyAnalyticsService {
         },
         options: _requestOptions(auth),
       );
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 404 && _isSessionValid(auth)) {
+        try {
+          await _dio.post(
+            '/vocab/study-sessions',
+            data: _sessionPayload(session),
+            options: _requestOptions(auth),
+          );
+          return;
+        } catch (fallbackError) {
+          logVocabApiError('updateSession.fallbackPost', fallbackError);
+          return;
+        }
+      }
+      logVocabApiError('updateSession', e);
     } catch (e) {
       logVocabApiError('updateSession', e);
     }
@@ -89,7 +135,7 @@ class MongoStudyAnalyticsService {
     try {
       await _dio.post(
         '/vocab/review-logs',
-        data: log.toMap(),
+        data: _reviewLogPayload(log),
         options: _requestOptions(auth),
       );
     } catch (e) {
@@ -104,7 +150,7 @@ class MongoStudyAnalyticsService {
     try {
       final response = await _dio.get(
         '/vocab/study-sessions',
-        queryParameters: {'since': start.toIso8601String()},
+        queryParameters: {'since': start.toUtc().toIso8601String()},
         options: _requestOptions(auth),
       );
       if (!_isSessionValid(auth)) return const [];
@@ -124,7 +170,7 @@ class MongoStudyAnalyticsService {
     try {
       final response = await _dio.get(
         '/vocab/review-logs',
-        queryParameters: {'since': start.toIso8601String()},
+        queryParameters: {'since': start.toUtc().toIso8601String()},
         options: _requestOptions(auth),
       );
       if (!_isSessionValid(auth)) return const [];
@@ -144,7 +190,10 @@ class MongoStudyAnalyticsService {
     try {
       final response = await _dio.get(
         '/vocab/analytics/heatmap',
-        queryParameters: {'since': startDate.toIso8601String()},
+        queryParameters: {
+          'since': startDate.toUtc().toIso8601String(),
+          'tz_offset_minutes': DateTime.now().timeZoneOffset.inMinutes,
+        },
         options: _requestOptions(auth),
       );
       if (!_isSessionValid(auth)) return const {};

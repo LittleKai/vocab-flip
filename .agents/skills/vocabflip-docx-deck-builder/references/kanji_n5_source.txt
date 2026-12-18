@@ -1,0 +1,723 @@
+#
+Kanji
+Onyomi
+Kunyomi
+Ý Nghĩa
+1
+日
+nichi, jitsu
+ニチ, ジツ
+
+hi, -bi, -ka
+ひ, -び, -か
+
+ngày, mặt trời
+2
+一
+ichi
+イチ
+
+hito(tsu)
+ひと(つ)
+
+một
+3
+国
+koku
+コク
+
+kuni
+くに
+
+đất nước, quốc qia
+4
+人
+jin, nin
+ジン、 ニン
+
+hito
+ひと
+
+người
+5
+年
+nen
+ネン
+
+toshi
+とし
+
+năm, tuổi
+6
+大
+dai, tai
+ダイ、 タイ
+
+oo(kii)
+おお(きい)
+
+to, lớn
+7
+十
+juu
+ジュウ
+
+tou, to
+とお、 と
+
+mười, 10
+8
+二
+ni, ji
+ニ、 ジ
+
+futa(tsu), futatabi
+ふた(つ)、 ふたたび
+
+hai, 2
+9
+本
+hon
+ホン
+
+moto
+もと
+
+sách, nguồn gốc, nguyên bản, bản chất
+10
+中
+chuu
+チュウ
+
+naka, uchi, ata(ru)
+なか、 うち、 あた(る)
+
+bên trong, trung tâm
+11
+長
+chou
+チョウ
+
+naga(i), osa
+なが(い)、 おさ
+
+dài, lâu
+12
+出
+shutsu, sui
+シュツ、 スイ
+
+de(ru), da(su), i(deru)
+で(る)、 だ(す)、 い(でる)
+
+sự chảy ra, thoát ra
+13
+三
+san
+サン
+
+mi(tsu)
+み(つ)
+
+ba, 3
+14
+時
+ji
+ジ
+
+toki, doki
+とき、 -どき
+
+thời gian, lúc
+15
+行
+kou, gyou, an
+コウ、 ギョウ、 アン
+
+i(ku), yu(ku), okona(u)
+い(く)、 ゆ(く)、 おこな(う)
+
+đi, hành trình, thực hiện, dòng, hàng
+16
+見
+ken
+ケン
+
+mi(ru), mi(seru)
+み(る)、 み(せる)
+
+gặp, thấy
+17
+今
+kon, kin
+コン、 キン
+
+ima
+いま
+
+nay, bây giờ
+18
+月
+getsu, gatsu
+ゲツ、 ガツ
+
+tsuki
+つき
+
+tháng, mặt trăng
+19
+分
+bun, fun, bu
+ブン、 フン、 ブ
+
+wa(keru)
+わ(ける)
+
+phần, phút, phân chia, hiểu
+20
+後
+go, kou
+ゴ、 コウ
+
+nochi, ushi(ro), ato
+のち、 うし(ろ)、 あと
+
+sau, phía sau
+21
+前
+zen
+ゼン
+
+mae
+まえ
+
+trước, phía trước
+22
+生
+sei, shou
+セイ、 ショウ
+
+i(kiru), u(mu), o(u), ha(eru), nama
+い(きる)、 う(む)、 お(う)、 は(える)、 なま
+
+sống, sinh đẻ
+23
+五
+go
+ゴ
+
+itsu(tsu)
+いつ(つ)
+
+năm, 5
+24
+間
+kan, ken
+カン、 ケン
+
+aida, ma, ai
+あいだ、 ま、 あい
+
+khoảng không gian
+25
+上
+jou, shou, shan
+ジョウ、 ショウ、 シャン
+
+ue, uwa, kami, a(geru), nobo(ru), tatematsu(ru)
+うえ、 うわ-、 かみ、 あ(げる)、 のぼ(る)、 たてまつ(る)
+
+đi lên, ở phía trên
+26
+東
+tou
+トウ
+
+higashi
+ひがし
+
+phía đông, phía đông
+27
+四
+shi
+シ
+
+yo(tsu), yon
+よ(つ)、 よん
+
+bốn, 4
+28
+金
+kin, kon, gon
+キン、 コン、 ゴン
+
+kane, kana, gane
+かね、 かな-、 -がね
+
+vàng, tiền
+29
+九
+kyuu, ku
+キュウ、 ク
+
+kokono(tsu)
+ここの(つ)
+
+chín, 9
+30
+入
+nyuu
+ニュウ
+
+i(ru), hai(ru)
+い(る)、はい(る)
+
+vào trong
+31
+学
+gaku
+ガク
+
+mana(bu)
+まな(ぶ)
+
+học hành
+32
+高
+kou
+コウ
+
+taka(i)
+たか(い)
+
+cao, đắt tiền
+33
+円
+en
+エン
+
+maru(i)
+まる(い)
+
+đồng yên, tròn.
+34
+子
+shi, su, tsu
+シ、 ス、 ツ
+
+ko, ne
+こ、 ね
+
+con, đứa trẻ
+35
+外
+gai, ge
+ガイ、 ゲ
+
+soto, hoka, hazu-, to-
+そと、 ほか、 はず(す)、 と-
+
+bên ngoài
+36
+八
+hachi
+ハチ
+
+ya(tsu), you
+や(つ)、 よう
+
+tám, 8
+37
+六
+roku
+ロク
+
+mu(tsu), mui
+む(つ)、 むい
+
+sáu, 6
+38
+下
+ka, ge
+カ、 ゲ
+
+shita, shimo, moto, sa(geru), kuda(ru), o(rosu)
+した、 しも、 もと、 さ(げる)、 くだ(る)、 お(ろす)
+
+đi xuống, ở bên dưới
+39
+来
+rai, tai
+ライ、 タイ
+
+kuru, kitaru, ki, ko
+く.る、 きた.る、 き、 こ
+
+đến, đến nơi
+
+40
+気
+ki, ke
+キ、 ケ
+
+iki
+いき
+
+khí, hơi, tinh thần
+41
+小
+shou
+ショウ
+
+chii(sai), ko-, o-, sa-
+ちい(さい)、 こ-、 お-、 さ-
+
+nhỏ, ít
+42
+七
+shichi
+シチ
+
+nana(tsu), nano
+なな(つ)、 なの
+
+bảy, 7
+43
+山
+san, sen
+サン、 セン
+
+yama
+やま
+
+núi
+44
+話
+wa
+ワ
+
+hana(su), hanashi
+はな(す)、 はなし
+
+chuyện, nói chuyện
+45
+女
+jo
+ジョ
+
+onnna, me
+おんな、 め
+
+phụ nữ, con gái
+46
+北
+hoku
+ホク
+
+kita
+きた
+
+phía bắc, phương bắc
+47
+午
+go
+ゴ
+
+uma
+うま
+
+trưa, chiều
+48
+百
+hyaku, byaku
+ヒャク、 ビャク
+
+momo
+もも
+
+trăm, 100
+49
+書
+sho
+ショ
+
+kaku
+か(く)
+
+viết, thư tín
+50
+先
+sen
+セン
+
+saki, ma(zu)
+さき、 ま(ず)
+
+trước
+51
+名
+mei, myou
+メイ、 ミョウ
+
+na
+な
+
+tên
+52
+川
+sen
+セン
+
+kawa
+かわ
+
+sông
+53
+千
+sen
+セン
+
+chi
+ち
+
+nghìn, 1000
+54
+聞
+bun, mon
+ブン、 モン
+
+ki(ku)
+き(く)
+
+nghe, hỏi, báo
+55
+水
+sui
+スイ
+
+mizu
+みず
+
+nước
+56
+半
+han
+ハン
+
+naka(ba)
+なか(ば)
+
+một nửa, giữa
+57
+男
+dan, nan
+ダン、 ナン
+
+otoko, o
+おとこ、 お
+
+đàn ông, con trai
+58
+西
+sei, sai
+セイ、 サイ
+
+nishi
+にし
+
+phía tây, phương tây
+59
+電
+den
+デン
+
+
+
+điện
+60
+語
+go
+ゴ
+
+kata(ru)
+かた(る)
+
+ngôn ngữ, lời nói
+61
+土
+do, to
+ド、 ト
+
+tsuchi
+つち
+
+đất
+62
+木
+boku, moku
+ボク、 モク
+
+ki, ko
+き、 こ-
+
+cây, rừng
+63
+食
+shoku, jiki
+ショク、 ジキ
+
+k(u), ta(beru), ha(mu)
+く(う)、 た(べる)、 は(む)
+
+ăn, ẩm thực
+64
+車
+sha
+シャ
+
+kuruma
+くるま
+
+ô tô, xe hơi
+65
+南
+nan, na
+ナン、 ナ
+
+minami
+みなみ
+
+phía nam
+66
+何
+ka
+カ
+
+nani, nan
+なに、 なん
+
+nào, cái gì
+67
+万
+man, ban
+マン、 バン
+
+
+
+vạn, mười nghìn
+68
+校
+kou
+コウ
+
+
+
+trường học
+69
+毎
+mai
+マイ
+
+goto(ni)
+ごと(に)
+
+mỗi, hàng
+70
+白
+haku, byaku
+ハク、 ビャク
+
+shiro(i)
+しろ(い)
+
+bạch
+71
+天
+ten
+テン
+
+amatsu, ame, ama
+あまつ
+
+trời, bầu trời
+72
+母
+bo
+ボ
+
+haha, kaa
+はは、 かあ
+
+mẹ, má, mẫu thân
+73
+火
+ka
+カ
+
+hi, bi, ho
+ひ、 -び、 ほ-
+
+lửa
+74
+右
+u, yuu
+ウ、 ユウ
+
+migi
+みぎ
+
+bên phải
+75
+読
+doku, toku, tou
+ドク、 トク、 トウ
+
+yo(mu)
+よ(む)
+
+đọc
+76
+友
+yuu
+ユウ
+
+tomo
+とも
+
+bạn bè
+77
+左
+sa, sha
+サ、 シャ
+
+hidari
+ひだり
+
+bên trái, phía bên trái
+78
+休
+kyuu
+キュウ
+
+yasu(mu)
+やす(む)
+
+nghỉ ngơi, ngày nghỉ
+79
+父
+fu
+フ
+
+chichi, tou
+ちち、 とう
+
+bố, cha, phụ thân
+80
+雨
+u
+ウ
+
+ame, ama
+あめ、 あま
+
+mưa

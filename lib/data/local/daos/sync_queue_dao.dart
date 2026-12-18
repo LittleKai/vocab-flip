@@ -185,6 +185,7 @@ class SyncQueueDao {
   Future<List<SyncQueueItem>> _getItemsForCurrentOwner({
     required bool quarantined,
     int? limit,
+    Set<String>? excludeIds,
   }) async {
     if (kIsWeb) return [];
     final owner = AlphaAuthSession().userId;
@@ -198,6 +199,7 @@ class SyncQueueDao {
       orderBy: 'created_at ASC, rowid ASC',
     );
     final filtered = maps.map(SyncQueueItem.fromMap).where((item) {
+      if (excludeIds != null && excludeIds.contains(item.id)) return false;
       try {
         final payload = jsonDecode(item.payload ?? '{}');
         if (payload is! Map) return false;
@@ -211,8 +213,15 @@ class SyncQueueDao {
     return limit == null ? filtered.toList() : filtered.take(limit).toList();
   }
 
-  Future<List<SyncQueueItem>> getPendingItems({int limit = 100}) =>
-      _getItemsForCurrentOwner(quarantined: false, limit: limit);
+  Future<List<SyncQueueItem>> getPendingItems({
+    int limit = 100,
+    Set<String>? excludeIds,
+  }) =>
+      _getItemsForCurrentOwner(
+        quarantined: false,
+        limit: limit,
+        excludeIds: excludeIds,
+      );
 
   Future<List<SyncQueueItem>> getQuarantinedItems() =>
       _getItemsForCurrentOwner(quarantined: true);

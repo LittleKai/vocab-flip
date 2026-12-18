@@ -1,0 +1,710 @@
+[
+  {
+    "front": "知",
+    "front_phonetic": "ち / し（る）",
+    "back": "biết",
+    "examples": [
+      "私はそのニュースを知っています。(Tôi biết tin tức đó.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "地",
+    "front_phonetic": "ち、じ",
+    "back": "đất",
+    "examples": [
+      "地震の時、机の下に隠れてください。(Khi có động đất, hãy trốn dưới bàn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "池",
+    "front_phonetic": "ち / いけ",
+    "back": "cái ao",
+    "examples": [
+      "公園の池に魚がいます。(Trong ao ở công viên có cá.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "茶",
+    "front_phonetic": "ちゃ、さ",
+    "back": "trà",
+    "examples": [
+      "お茶を飲みながら話しましょう。(Hãy cùng uống trà và nói chuyện.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "着",
+    "front_phonetic": "ちゃく / き（る）、つ（ける）、き（せる）、つ（く）",
+    "back": "đến (nơi), mặc (áo)",
+    "examples": [
+      "明日、新しい服を着ます。(Ngày mai tôi sẽ mặc quần áo mới.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "昼",
+    "front_phonetic": "ちゅう / ひる",
+    "back": "buổi trưa",
+    "examples": [
+      "昼ご飯を一緒に食べませんか。(Bạn có muốn ăn trưa cùng nhau không?)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "注",
+    "front_phonetic": "ちゅう / そそ（ぐ）",
+    "back": "chú ý, lưu ý",
+    "examples": [
+      "車に注意して交差点を渡ってください。(Hãy chú ý ô tô và băng qua ngã tư.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "町",
+    "front_phonetic": "ちょう / まち",
+    "back": "thành phố, thị trấn",
+    "examples": [
+      "この町はとても静かです。(Thị trấn này rất yên tĩnh.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "鳥",
+    "front_phonetic": "ちょう / とり",
+    "back": "con chim",
+    "examples": [
+      "空に白い鳥が飛んでいます。(Có con chim trắng đang bay trên trời.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "朝",
+    "front_phonetic": "ちょう / あさ",
+    "back": "buổi sáng",
+    "examples": [
+      "毎朝、６時に起きます。(Mỗi sáng tôi thức dậy lúc 6 giờ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "通",
+    "front_phonetic": "つう / とお（る）、とお（す）、かよ（う）",
+    "back": "qua, đi qua",
+    "examples": [
+      "毎日、バスで学校に通っています。(Mỗi ngày tôi đi học bằng xe buýt.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "弟",
+    "front_phonetic": "てい / おとうと",
+    "back": "em trai",
+    "examples": [
+      "私の弟は高校生です。(Em trai tôi là học sinh cấp ba.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "低",
+    "front_phonetic": "てい / ひく（い）、ひく（める）、ひく（まる）",
+    "back": "thấp, làm thấp",
+    "examples": [
+      "このカメラは値段が低いです。(Máy ảnh này giá thấp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "転",
+    "front_phonetic": "てん / ころ（ぶ）、ころ（がる）、ころ（げる）、ころ（がす）",
+    "back": "lăn, lật",
+    "examples": [
+      "自転車から転んで、けがをしました。(Tôi bị ngã từ xe đạp và bị thương.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "田",
+    "front_phonetic": "でん / た",
+    "back": "cánh đồng",
+    "examples": [
+      "山田さんは今日休みです。(Anh Yamada hôm nay nghỉ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "都",
+    "front_phonetic": "と、つ / みやこ",
+    "back": "thủ đô",
+    "examples": [
+      "京都は古いお寺が多いです。(Kyoto có nhiều ngôi chùa cổ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "度",
+    "front_phonetic": "ど / たび",
+    "back": "mức độ, lần, độ",
+    "examples": [
+      "今度の週末は海へ行きます。(Cuối tuần này tôi sẽ đi biển.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "答",
+    "front_phonetic": "とう / こた（え）、こた（える）",
+    "back": "trả lời",
+    "examples": [
+      "先生の質問に答えてください。(Hãy trả lời câu hỏi của giáo viên.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "冬",
+    "front_phonetic": "とう / ふゆ",
+    "back": "mùa đông",
+    "examples": [
+      "冬はたくさん雪が降ります。(Mùa đông tuyết rơi nhiều.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "頭",
+    "front_phonetic": "とう、ず / あたま、かしら",
+    "back": "đầu, người đứng đầu",
+    "examples": [
+      "今日は少し頭が痛いです。(Hôm nay tôi hơi đau đầu.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "同",
+    "front_phonetic": "どう / おな（じ）",
+    "back": "giống",
+    "examples": [
+      "私たちはおなじクラスです。(Chúng tôi học cùng lớp.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "動",
+    "front_phonetic": "どう / うご（く）、うご（かす）",
+    "back": "di chuyển, chuyển động",
+    "examples": [
+      "この時計は動いていません。(Đồng hồ này không chạy.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "堂",
+    "front_phonetic": "どう",
+    "back": "phòng, sảnh, đền",
+    "examples": [
+      "食堂で昼ご飯を食べました。(Tôi đã ăn trưa ở nhà ăn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "働",
+    "front_phonetic": "どう / はたら（く）",
+    "back": "làm việc",
+    "examples": [
+      "父は銀行で働いています。(Bố tôi làm việc ở ngân hàng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "特",
+    "front_phonetic": "とく",
+    "back": "đặc biệt",
+    "examples": [
+      "今日は特別な日です。(Hôm nay là một ngày đặc biệt.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "肉",
+    "front_phonetic": "にく",
+    "back": "thịt",
+    "examples": [
+      "スーパーで牛肉を買いました。(Tôi đã mua thịt bò ở siêu thị.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "売",
+    "front_phonetic": "ばい / う（る）、う（れる）",
+    "back": "bán",
+    "examples": [
+      "あの店で安い靴を売っています。(Cửa hàng kia bán giày rẻ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "発",
+    "front_phonetic": "はつ、ほつ",
+    "back": "bắt đầu, xuất",
+    "examples": [
+      "電車は8時に出発します。(Tàu xuất phát lúc 8 giờ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "飯",
+    "front_phonetic": "はん / めし",
+    "back": "bữa ăn, cơm",
+    "examples": [
+      "朝ご飯にパンを食べます。(Tôi ăn bánh mì vào bữa sáng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "病",
+    "front_phonetic": "びょう / や（む）、やまい",
+    "back": "bệnh",
+    "examples": [
+      "病気になったので、病院へ行きます。(Vì bị ốm nên tôi đi bệnh viện.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "品",
+    "front_phonetic": "ひん / しな",
+    "back": "sản phẩm, chất lượng",
+    "examples": [
+      "この店には色々な品物があります。(Cửa hàng này có nhiều loại hàng hóa khác nhau.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "不",
+    "front_phonetic": "ふ、ぶ",
+    "back": "không",
+    "examples": [
+      "このアパートは駅から遠くて不便です。(Căn hộ này xa ga nên bất tiện.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "風",
+    "front_phonetic": "ふう / かぜ",
+    "back": "gió, phong cách",
+    "examples": [
+      "今日は強い風が吹いています。(Hôm nay gió thổi mạnh.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "服",
+    "front_phonetic": "ふく",
+    "back": "quần áo",
+    "examples": [
+      "デパートで洋服を買いました。(Tôi đã mua quần áo tây ở trung tâm thương mại.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "物",
+    "front_phonetic": "ぶつ、もつ / もの",
+    "back": "vật",
+    "examples": [
+      "これは私の忘れ物です。(Đây là đồ bỏ quên của tôi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "文",
+    "front_phonetic": "ぶん、もん / ふみ",
+    "back": "văn",
+    "examples": [
+      "日本語の作文を書きました。(Tôi đã viết bài văn tiếng Nhật.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "別",
+    "front_phonetic": "べつ / わか（れる）",
+    "back": "khác biệt, tách rời",
+    "examples": [
+      "あの二人は先月別れました。(Hai người đó đã chia tay tháng trước.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "勉",
+    "front_phonetic": "べん",
+    "back": "nỗ lực, học",
+    "examples": [
+      "毎日日本語を勉強しています。(Mỗi ngày tôi đều học tiếng Nhật.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "便",
+    "front_phonetic": "べん、びん / たよ（り）",
+    "back": "tiện lợi",
+    "examples": [
+      "地下鉄はとても便利です。(Tàu điện ngầm rất tiện lợi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "歩",
+    "front_phonetic": "ほ、ぶ / ある（く）、あゆ（む）",
+    "back": "đi bộ",
+    "examples": [
+      "駅から家まで歩いて帰ります。(Tôi đi bộ từ ga về nhà.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "方",
+    "front_phonetic": "ほう / かた",
+    "back": "hướng",
+    "examples": [
+      "あの方はどなたですか。(Vị kia là ai vậy?)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "妹",
+    "front_phonetic": "まい / いもうと",
+    "back": "em gái",
+    "examples": [
+      "妹はピアノを弾くのが上手です。(Em gái tôi chơi piano rất giỏi.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "味",
+    "front_phonetic": "み / あじ、あじ（わる）",
+    "back": "nếm, thưởng thức",
+    "examples": [
+      "このスープは味が薄いです。(Món súp này vị nhạt.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "民",
+    "front_phonetic": "みん / たみ",
+    "back": "dân tộc, con người",
+    "examples": [
+      "国民の生活について話します。(Chúng ta nói về cuộc sống của người dân.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "明",
+    "front_phonetic": "めい / あ（かり）、あか（るい）",
+    "back": "sáng, mở mang",
+    "examples": [
+      "明日は晴れるでしょう。(Ngày mai chắc trời sẽ nắng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "門",
+    "front_phonetic": "もん / かど",
+    "back": "cổng",
+    "examples": [
+      "大学の正門で会いましょう。(Hãy gặp nhau ở cổng chính trường đại học.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "問",
+    "front_phonetic": "もん / と（い）、と（う）",
+    "back": "câu hỏi, hỏi",
+    "examples": [
+      "試験の問題は難しかったです。(Câu hỏi trong bài thi rất khó.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "夜",
+    "front_phonetic": "や / よろ、よ～",
+    "back": "đêm",
+    "examples": [
+      "夜遅くまで起きていました。(Tôi đã thức đến khuya.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "野",
+    "front_phonetic": "や / の",
+    "back": "cánh đồng",
+    "examples": [
+      "サラダのために野菜を買いました。(Tôi mua rau để làm salad.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "薬",
+    "front_phonetic": "やく / くすり",
+    "back": "thuốc",
+    "examples": [
+      "風邪を引いたので、薬を飲みました。(Vì bị cảm nên tôi đã uống thuốc.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "有",
+    "front_phonetic": "ゆう、う / あ（る）",
+    "back": "tồn tại, có (sở hữu)",
+    "examples": [
+      "彼は有名な歌手です。(Anh ấy là một ca sĩ nổi tiếng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "曜",
+    "front_phonetic": "よう",
+    "back": "thứ (trong tuần)",
+    "examples": [
+      "今日は何曜日ですか。(Hôm nay là thứ mấy?)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "用",
+    "front_phonetic": "よう / もち（いる）",
+    "back": "dùng, sử dụng",
+    "examples": [
+      "用事があるので、先に帰ります。(Vì có việc bận nên tôi về trước.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "洋",
+    "front_phonetic": "よう",
+    "back": "đại dương, phương tây",
+    "examples": [
+      "デパートで洋服を買いました。(Tôi đã mua quần áo tây ở trung tâm thương mại.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "理",
+    "front_phonetic": "り",
+    "back": "lí do, nguyên lí",
+    "examples": [
+      "カレーの料理を作るのが好きです。(Tôi thích nấu món cà ri.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "旅",
+    "front_phonetic": "りょ / たび",
+    "back": "chuyến đi, du lịch",
+    "examples": [
+      "来月、日本へ旅行に行きます。(Tháng sau tôi sẽ đi du lịch Nhật Bản.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "料",
+    "front_phonetic": "りょう",
+    "back": "nguyên liệu, phí (lệ phí)",
+    "examples": [
+      "料理を作る前に材料を買います。(Trước khi nấu ăn, tôi mua nguyên liệu.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "力",
+    "front_phonetic": "りょく、りき / ちから",
+    "back": "lực, sức mạnh",
+    "examples": [
+      "風の力が強いです。(Sức gió rất mạnh.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  },
+  {
+    "front": "林",
+    "front_phonetic": "りん / はやし",
+    "back": "rừng",
+    "examples": [
+      "林の中に小さな川があります。(Trong rừng có một con sông nhỏ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "kanji"
+    ]
+  }
+]

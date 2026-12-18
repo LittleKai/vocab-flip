@@ -37,7 +37,7 @@ class _SyncNotificationsScreenState extends State<SyncNotificationsScreen> {
       await provider.drainPendingQueue(force: true);
       await provider.refreshQueueHealth();
     }
-    await provider.checkForUpdates();
+    await provider.checkForUpdates(drainQueue: false);
     await provider.loadNotifications();
   }
 

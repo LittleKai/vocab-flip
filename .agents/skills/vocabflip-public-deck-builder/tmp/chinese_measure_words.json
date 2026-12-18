@@ -1,0 +1,389 @@
+{
+  "decks": [
+    {
+      "name": "Lượng Từ Tiếng Trung Thông Dụng",
+      "description": "Làm chủ cách sử dụng 60 lượng từ tiếng Trung phổ biến nhất thông qua các ví dụ ghép danh từ cụ thể.",
+      "source_language": "zh",
+      "target_language": "vi",
+      "category_id": "daily",
+      "tags": [
+        "grammar",
+        "measure-words",
+        "chinese",
+        "daily"
+      ],
+      "image_path": "",
+      "front_fields": [
+        "word",
+        "phonetic"
+      ],
+      "back_fields": [
+        "meaning",
+        "example"
+      ],
+      "image_display_mode": "none",
+      "cards": [
+        {
+          "front": "个",
+          "front_phonetic": "gè",
+          "back": "cái, con, người (lượng từ chung phổ biến nhất)",
+          "examples": "一个人 [yí ge rén - một người]"
+        },
+        {
+          "front": "只",
+          "front_phonetic": "zhī",
+          "back": "con (chỉ động vật nhỏ, hoặc 1 bên của cặp)",
+          "examples": "一只猫 [yì zhī māo - một con mèo]"
+        },
+        {
+          "front": "条",
+          "front_phonetic": "tiáo",
+          "back": "con, dòng, sợi (chỉ vật dài uốn lượn như cá, đường, sông, quần)",
+          "examples": "一条鱼 [yì tiáo yú - một con cá]"
+        },
+        {
+          "front": "张",
+          "front_phonetic": "zhāng",
+          "back": "tấm, bức, tờ, chiếc (vật phẳng, có bề mặt như giấy, bàn, vé)",
+          "examples": "一张桌子 [yì zhāng zhuōzi - một chiếc bàn]"
+        },
+        {
+          "front": "本",
+          "front_phonetic": "běn",
+          "back": "quyển, cuốn (sách, vở, tạp chí, từ điển)",
+          "examples": "一本书 [yì běn shū - một quyển sách]"
+        },
+        {
+          "front": "把",
+          "front_phonetic": "bǎ",
+          "back": "chiếc, cái, nắm (vật có tay cầm như ô, ghế, dao, nắm gạo)",
+          "examples": "一把伞 [yì bǎ sǎn - một chiếc ô]"
+        },
+        {
+          "front": "辆",
+          "front_phonetic": "liàng",
+          "back": "chiếc, cái (xe cộ, ngoại trừ xe lửa)",
+          "examples": "一辆汽车 [yí liàng qìchē - một chiếc ô tô]"
+        },
+        {
+          "front": "件",
+          "front_phonetic": "jiàn",
+          "back": "chiếc, cái, kiện (quần áo phần thân trên, sự việc, hành lý)",
+          "examples": "一件衣服 [yí jiàn yīfu - một chiếc áo]"
+        },
+        {
+          "front": "家",
+          "front_phonetic": "jiā",
+          "back": "nhà, gia (gia đình, doanh nghiệp, cửa hàng)",
+          "examples": "一家公司 [yì jiā gōngsī - một công ty]"
+        },
+        {
+          "front": "间",
+          "front_phonetic": "jiān",
+          "back": "gian, phòng (chỉ không gian, phòng ốc)",
+          "examples": "一间卧室 [yì jiān wòshì - một gian phòng ngủ]"
+        },
+        {
+          "front": "双",
+          "front_phonetic": "shuāng",
+          "back": "đôi, cặp (vật đi theo cặp không thể thiếu như giày, tất, đũa)",
+          "examples": "一双鞋 [yì shuāng xié - một đôi giày]"
+        },
+        {
+          "front": "块",
+          "front_phonetic": "kuài",
+          "back": "cục, hòn, viên, miếng, đồng (vật hình khối, mảnh vụn hoặc tiền tệ)",
+          "examples": "一块蛋糕 [yí kuài dàngāo - một miếng bánh kem]"
+        },
+        {
+          "front": "杯",
+          "front_phonetic": "bēi",
+          "back": "cốc, ly (đồ uống chứa trong cốc/ly)",
+          "examples": "一杯水 [yì bēi shuǐ - một cốc nước]"
+        },
+        {
+          "front": "瓶",
+          "front_phonetic": "píng",
+          "back": "chai, lọ (chất lỏng chứa trong chai/lọ)",
+          "examples": "一瓶啤酒 [yì píng píjiǔ - một chai bia]"
+        },
+        {
+          "front": "碗",
+          "front_phonetic": "wǎn",
+          "back": "bát, chén (đồ ăn chứa trong bát)",
+          "examples": "一碗米饭 [yì wǎn mǐfàn - một bát cơm]"
+        },
+        {
+          "front": "份",
+          "front_phonetic": "fèn",
+          "back": "phần, suất, bản (đồ ăn, công việc, báo chí, quà tặng)",
+          "examples": "一份工作 [yí fèn gōngzuò - một công việc]"
+        },
+        {
+          "front": "节",
+          "front_phonetic": "jié",
+          "back": "tiết, đốt (tiết học, đốt ngón tay, toa tàu, đốt tre)",
+          "examples": "一节课 [yì jié kè - một tiết học]"
+        },
+        {
+          "front": "门",
+          "front_phonetic": "mén",
+          "back": "môn, cỗ (môn học, kỹ năng, pháo đại bác)",
+          "examples": "一门语言 [yì mén yǔyán - một môn ngôn ngữ]"
+        },
+        {
+          "front": "口",
+          "front_phonetic": "kǒu",
+          "back": "người, ngụm, cái (thành viên gia đình, ngụm nước, cái giếng, đồ đan lát nhỏ)",
+          "examples": "四口人 [sì kǒu rén - bốn người trong gia đình]"
+        },
+        {
+          "front": "句",
+          "front_phonetic": "jù",
+          "back": "câu (câu nói, câu thơ)",
+          "examples": "一句话 [yí jù huà - một câu nói]"
+        },
+        {
+          "front": "段",
+          "front_phonetic": "duàn",
+          "back": "đoạn (đoạn đường, đoạn văn, thời gian, một giai đoạn)",
+          "examples": "一段时间 [yí duàn shíjiān - một khoảng thời gian]"
+        },
+        {
+          "front": "首",
+          "front_phonetic": "shǒu",
+          "back": "bài (bài hát, bài thơ)",
+          "examples": "一首歌 [yì shǒu gē - một bài hát]"
+        },
+        {
+          "front": "场",
+          "front_phonetic": "chǎng",
+          "back": "trận, cơn, cuộc (trận mưa, trận đấu, sự kiện, kỳ thi)",
+          "examples": "一场电影 [yì chǎng diànyǐng - một buổi chiếu phim]"
+        },
+        {
+          "front": "次",
+          "front_phonetic": "cì",
+          "back": "lần (tần suất, số lần hành động xảy ra)",
+          "examples": "一次机会 [yí cì jīhuì - một lần cơ hội]"
+        },
+        {
+          "front": "遍",
+          "front_phonetic": "biàn",
+          "back": "lần, lượt (số lần hành động, nhấn mạnh quá trình từ đầu đến cuối)",
+          "examples": "读一遍 [dú yí biàn - đọc một lượt]"
+        },
+        {
+          "front": "下",
+          "front_phonetic": "xià",
+          "back": "cái, nhát (số lượng động tác diễn ra nhanh gọn, ngắn)",
+          "examples": "打一下 [dǎ yí xià - đánh một cái]"
+        },
+        {
+          "front": "趟",
+          "front_phonetic": "tàng",
+          "back": "chuyến (chuyến xe, chuyến tàu, đi lại 1 vòng)",
+          "examples": "去一趟 [qù yí tàng - đi một chuyến]"
+        },
+        {
+          "front": "阵",
+          "front_phonetic": "zhèn",
+          "back": "trận, cơn (hiện tượng tự nhiên, sự việc ngắn ngủi: gió, mưa, tiếng cười)",
+          "examples": "一阵风 [yí zhèn fēng - một cơn gió]"
+        },
+        {
+          "front": "篇",
+          "front_phonetic": "piān",
+          "back": "bài, thiên (bài báo, bài văn, tài liệu)",
+          "examples": "一篇文章 [yì piān wénzhāng - một bài văn]"
+        },
+        {
+          "front": "部",
+          "front_phonetic": "bù",
+          "back": "bộ (phim ảnh, từ điển, máy móc, điện thoại)",
+          "examples": "一部手机 [yí bù shǒujī - một chiếc điện thoại]"
+        },
+        {
+          "front": "群",
+          "front_phonetic": "qún",
+          "back": "bầy, đàn, nhóm (người, động vật, hải đảo)",
+          "examples": "一群羊 [yì qún yáng - một đàn cừu]"
+        },
+        {
+          "front": "批",
+          "front_phonetic": "pī",
+          "back": "lô, nhóm, đợt (hàng hóa, người, văn kiện theo đợt)",
+          "examples": "一批货 [yì pī huò - một lô hàng]"
+        },
+        {
+          "front": "堆",
+          "front_phonetic": "duī",
+          "back": "đống (sự vật gom thành đống, hoặc đám đông người)",
+          "examples": "一堆土 [yì duī tǔ - một đống đất]"
+        },
+        {
+          "front": "束",
+          "front_phonetic": "shù",
+          "back": "bó (hoa, tia sáng được gom lại)",
+          "examples": "一束花 [yí shù huā - một bó hoa]"
+        },
+        {
+          "front": "朵",
+          "front_phonetic": "duǒ",
+          "back": "đóa, bông, đám (hoa, mây)",
+          "examples": "一朵云 [yì duǒ yún - một đám mây]"
+        },
+        {
+          "front": "棵",
+          "front_phonetic": "kē",
+          "back": "cây (thực vật, cây cối, cải bắp)",
+          "examples": "一棵树 [yì kē shù - một cái cây]"
+        },
+        {
+          "front": "粒",
+          "front_phonetic": "lì",
+          "back": "hạt, viên (sự vật rất nhỏ như hạt gạo, hạt dưa, viên thuốc)",
+          "examples": "一粒米 [yí lì mǐ - một hạt gạo]"
+        },
+        {
+          "front": "根",
+          "front_phonetic": "gēn",
+          "back": "sợi, rễ, cọng (vật thon dài, cứng, nhỏ như sợi tóc, que diêm, cây nhang)",
+          "examples": "一根头发 [yì gēn tóufa - một sợi tóc]"
+        },
+        {
+          "front": "座",
+          "front_phonetic": "zuò",
+          "back": "ngọn, tòa (vật to lớn, cố định như đồi núi, tòa nhà, cây cầu)",
+          "examples": "一座山 [yí zuò shān - một ngọn núi]"
+        },
+        {
+          "front": "栋",
+          "front_phonetic": "dòng",
+          "back": "tòa (nhà cửa, cao ốc)",
+          "examples": "一栋楼 [yí dòng lóu - một tòa nhà]"
+        },
+        {
+          "front": "所",
+          "front_phonetic": "suǒ",
+          "back": "ngôi (cơ sở, kiến trúc tập thể như trường học, bệnh viện, nhà vệ sinh)",
+          "examples": "一所学校 [yì suǒ xuéxiào - một ngôi trường]"
+        },
+        {
+          "front": "户",
+          "front_phonetic": "hù",
+          "back": "hộ, nhà (chỉ gia đình, hộ khẩu)",
+          "examples": "一户人家 [yí hù rénjiā - một hộ gia đình]"
+        },
+        {
+          "front": "台",
+          "front_phonetic": "tái",
+          "back": "đài, chiếc (máy móc lớn, thiết bị điện tử, vở kịch)",
+          "examples": "一台电脑 [yì tái diànnǎo - một chiếc máy tính]"
+        },
+        {
+          "front": "架",
+          "front_phonetic": "jià",
+          "back": "chiếc, cỗ (máy bay, thiết bị có giá đỡ như piano, máy ảnh)",
+          "examples": "一架飞机 [yí jià fēijī - một chiếc máy bay]"
+        },
+        {
+          "front": "艘",
+          "front_phonetic": "sōu",
+          "back": "chiếc, con (tàu thuyền có kích cỡ lớn)",
+          "examples": "一艘船 [yì sōu chuán - một con tàu]"
+        },
+        {
+          "front": "支",
+          "front_phonetic": "zhī",
+          "back": "cây, nhánh, điếu, đội (vật thuôn dài có đầu đuôi như bút, súng; hoặc quân đội, bài hát)",
+          "examples": "一支笔 [yì zhī bǐ - một cây bút]"
+        },
+        {
+          "front": "匹",
+          "front_phonetic": "pǐ",
+          "back": "con, súc (dành cho ngựa, la, lạc đà; hoặc cuộn vải lụa)",
+          "examples": "一匹马 [yì pǐ mǎ - một con ngựa]"
+        },
+        {
+          "front": "头",
+          "front_phonetic": "tóu",
+          "back": "con, đầu (động vật to lớn như bò, lợn, voi, sư tử; củ tỏi)",
+          "examples": "一头牛 [yì tóu niú - một con bò]"
+        },
+        {
+          "front": "顶",
+          "front_phonetic": "dǐng",
+          "back": "chiếc, cái (vật có chóp, đỉnh như mũ, lều, kiệu)",
+          "examples": "一顶帽子 [yì dǐng màozi - một chiếc mũ]"
+        },
+        {
+          "front": "副",
+          "front_phonetic": "fù",
+          "back": "bộ, cặp, phó (vật thành bộ/cặp như kính mắt, găng tay, bài lơ khơ, biểu cảm khuôn mặt)",
+          "examples": "一副眼镜 [yí fù yǎnjìng - một cặp kính]"
+        },
+        {
+          "front": "盆",
+          "front_phonetic": "pén",
+          "back": "chậu, thau (chứa đựng trong chậu: hoa, nước, đồ ăn)",
+          "examples": "一盆花 [yì pén huā - một chậu hoa]"
+        },
+        {
+          "front": "盘",
+          "front_phonetic": "pán",
+          "back": "đĩa, mâm, ván (đồ chứa trong đĩa, ván cờ, băng đĩa nhạc)",
+          "examples": "一盘饺子 [yì pán jiǎozi - một đĩa sủi cảo]"
+        },
+        {
+          "front": "盒",
+          "front_phonetic": "hé",
+          "back": "hộp (sự vật đựng trong hộp cứng, nhỏ bé)",
+          "examples": "一盒巧克力 [yì hé qiǎokèlì - một hộp sô cô la]"
+        },
+        {
+          "front": "包",
+          "front_phonetic": "bāo",
+          "back": "bao, gói (vật được bao gói lại như bao thuốc lá, kẹo, đường)",
+          "examples": "一包糖 [yì bāo táng - một gói kẹo]"
+        },
+        {
+          "front": "袋",
+          "front_phonetic": "dài",
+          "back": "túi, bao, bịch (đựng trong túi mềm rỗng)",
+          "examples": "一袋苹果 [yí dài píngguǒ - một túi táo]"
+        },
+        {
+          "front": "滴",
+          "front_phonetic": "dī",
+          "back": "giọt (chất lỏng rơi xuống)",
+          "examples": "一滴水 [yì dī shuǐ - một giọt nước]"
+        },
+        {
+          "front": "排",
+          "front_phonetic": "pái",
+          "back": "hàng, dãy (xếp thành hàng ngang như ghế, răng)",
+          "examples": "一排座位 [yì pái zuòwèi - một dãy ghế]"
+        },
+        {
+          "front": "串",
+          "front_phonetic": "chuàn",
+          "back": "chuỗi, chùm, xiên (kết lại thành chuỗi như chìa khóa, nho, thịt xiên)",
+          "examples": "一串葡萄 [yí chuàn pútao - một chùm nho]"
+        },
+        {
+          "front": "种",
+          "front_phonetic": "zhǒng",
+          "back": "loại, thứ, kiểu (phân loại sự vật, ngôn ngữ, cảm xúc)",
+          "examples": "一种感觉 [yì zhǒng gǎnjué - một loại cảm giác]"
+        },
+        {
+          "front": "项",
+          "front_phonetic": "xiàng",
+          "back": "hạng mục, điều (công việc, chính sách, kỷ lục, nhiệm vụ)",
+          "examples": "一项任务 [yí xiàng rènwu - một nhiệm vụ]"
+        }
+      ]
+    }
+  ]
+}

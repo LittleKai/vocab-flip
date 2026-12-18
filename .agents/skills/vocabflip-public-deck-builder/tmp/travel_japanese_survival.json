@@ -1,0 +1,504 @@
+{
+  "name": "Tiếng Nhật Giao Tiếp Du Lịch Thần Tốc",
+  "description": "Tổng hợp 80 mẫu câu và từ vựng sinh tồn cực kỳ hữu ích khi đi du lịch, ăn uống, mua sắm tại Nhật Bản.",
+  "source_language": "ja",
+  "target_language": "vi",
+  "category": "travel",
+  "tags": [
+    "travel",
+    "conversation",
+    "japanese",
+    "survival"
+  ],
+  "is_public": true,
+  "front_fields": [
+    "word",
+    "phonetic"
+  ],
+  "back_fields": [
+    "meaning",
+    "example"
+  ],
+  "cards": [
+    {
+      "front": "おはようございます",
+      "front_phonetic": "おはようございます",
+      "back": "Chào buổi sáng [ohayou gozaimasu]",
+      "examples": "A: おはようございます。 B: おはようございます。"
+    },
+    {
+      "front": "こんにちは",
+      "front_phonetic": "こんにちは",
+      "back": "Xin chào / Chào buổi chiều [konnichiwa]",
+      "examples": "A: こんにちは。 B: こんにちは、いらっしゃいませ。"
+    },
+    {
+      "front": "こんばんは",
+      "front_phonetic": "こんばんは",
+      "back": "Chào buổi tối [konbanwa]",
+      "examples": "A: こんばんは。 B: こんばんは。"
+    },
+    {
+      "front": "ありがとうございます",
+      "front_phonetic": "ありがとうございます",
+      "back": "Cảm ơn rất nhiều [arigatou gozaimasu]",
+      "examples": "A: どうぞ。 B: ありがとうございます。"
+    },
+    {
+      "front": "すみません",
+      "front_phonetic": "すみません",
+      "back": "Xin lỗi / Cho tôi hỏi [sumimasen]",
+      "examples": "A: すみません、メニューをお願いします。"
+    },
+    {
+      "front": "ごめんなさい",
+      "front_phonetic": "ごめんなさい",
+      "back": "Tôi xin lỗi [gomennasai]",
+      "examples": "A: ごめんなさい。 B: いいえ、大丈夫ですよ。"
+    },
+    {
+      "front": "はい",
+      "front_phonetic": "はい",
+      "back": "Vâng / Có [hai]",
+      "examples": "A: ご注文はお決まりですか？ B: はい。"
+    },
+    {
+      "front": "いいえ",
+      "front_phonetic": "いいえ",
+      "back": "Không [iie]",
+      "examples": "A: 袋はご利用ですか？ B: いいえ、結構です。"
+    },
+    {
+      "front": "お願いします",
+      "front_phonetic": "おねがいします",
+      "back": "Làm phiền bạn / Vui lòng [onegaishimasu]",
+      "examples": "A: これをお願いします。 B: かしこまりました。"
+    },
+    {
+      "front": "わかりません",
+      "front_phonetic": "わかりません",
+      "back": "Tôi không hiểu [wakarimasen]",
+      "examples": "A: 日本語がわかりますか？ B: すみません、わかりません。"
+    },
+    {
+      "front": "英語が話せますか",
+      "front_phonetic": "えいごがはなせますか",
+      "back": "Bạn có nói được tiếng Anh không? [eigo ga hanasemasu ka]",
+      "examples": "A: すみません、英語が話せますか？ B: はい、少し話せます。"
+    },
+    {
+      "front": "もう一度言ってください",
+      "front_phonetic": "もういちどいってください",
+      "back": "Xin hãy nói lại một lần nữa [mou ichido itte kudasai]",
+      "examples": "A: もう一度言ってください。 B: はい、わかりました。"
+    },
+    {
+      "front": "ゆっくり話してください",
+      "front_phonetic": "ゆっくりはなしてください",
+      "back": "Xin hãy nói chậm lại [yukkuri hanashite kudasai]",
+      "examples": "A: すみません、ゆっくり話してください。"
+    },
+    {
+      "front": "大丈夫です",
+      "front_phonetic": "だいじょうぶです",
+      "back": "Tôi ổn / Không sao đâu [daijoubu desu]",
+      "examples": "A: お手伝いしましょうか？ B: 大丈夫です、ありがとうございます。"
+    },
+    {
+      "front": "結構です",
+      "front_phonetic": "けっこうです",
+      "back": "Tôi đủ rồi / Không cần đâu [kekkou desu]",
+      "examples": "A: お水のおかわりはいかがですか？ B: 結構です。"
+    },
+    {
+      "front": "道に迷いました",
+      "front_phonetic": "みちにまよいました",
+      "back": "Tôi bị lạc đường rồi [michi ni mayoimashita]",
+      "examples": "A: すみません、道に迷いました。"
+    },
+    {
+      "front": "〜はどこですか",
+      "front_phonetic": "〜はどこですか",
+      "back": "〜 ở đâu vậy? [~wa doko desu ka]",
+      "examples": "A: トイレはどこですか？ B: あちらです。"
+    },
+    {
+      "front": "駅はどこですか",
+      "front_phonetic": "えきはどこですか",
+      "back": "Nhà ga ở đâu vậy? [eki wa doko desu ka]",
+      "examples": "A: すみません、一番近い駅はどこですか？"
+    },
+    {
+      "front": "トイレはどこですか",
+      "front_phonetic": "トイレはどこですか",
+      "back": "Nhà vệ sinh ở đâu? [toire wa doko desu ka]",
+      "examples": "A: トイレはどこですか？ B: まっすぐ行って、右です。"
+    },
+    {
+      "front": "ここから遠いですか",
+      "front_phonetic": "ここからとおいですか",
+      "back": "Từ đây đến đó có xa không? [koko kara tooi desu ka]",
+      "examples": "A: 歩いて行けますか？ここから遠いですか？"
+    },
+    {
+      "front": "まっすぐ",
+      "front_phonetic": "まっすぐ",
+      "back": "Đi thẳng [massugu]",
+      "examples": "A: この道をまっすぐ行ってください。"
+    },
+    {
+      "front": "右",
+      "front_phonetic": "みぎ",
+      "back": "Bên phải [migi]",
+      "examples": "A: 次の角を右に曲がってください。"
+    },
+    {
+      "front": "左",
+      "front_phonetic": "ひだり",
+      "back": "Bên trái [hidari]",
+      "examples": "A: 左側にあります。"
+    },
+    {
+      "front": "近い",
+      "front_phonetic": "ちかい",
+      "back": "Gần [chikai]",
+      "examples": "A: 駅はここから近いです。"
+    },
+    {
+      "front": "遠い",
+      "front_phonetic": "とおい",
+      "back": "Xa [tooi]",
+      "examples": "A: 歩くには遠すぎます。"
+    },
+    {
+      "front": "切符売り場",
+      "front_phonetic": "きっぷうりば",
+      "back": "Nơi bán vé [kippu uriba]",
+      "examples": "A: 切符売り場はどこですか？"
+    },
+    {
+      "front": "この電車は〜に行きますか",
+      "front_phonetic": "このでんしゃは〜にいきますか",
+      "back": "Chuyến tàu này có đi đến 〜 không? [kono densha wa ~ni ikimasu ka]",
+      "examples": "A: この電車は新宿に行きますか？ B: はい、行きます。"
+    },
+    {
+      "front": "降ります",
+      "front_phonetic": "おります",
+      "back": "Tôi muốn xuống [orimasu]",
+      "examples": "A: 次の駅で降ります。"
+    },
+    {
+      "front": "タクシー乗り場",
+      "front_phonetic": "タクシーのりば",
+      "back": "Điểm đón taxi [takushii noriba]",
+      "examples": "A: タクシー乗り場はあそこです。"
+    },
+    {
+      "front": "地図を書いてくれますか",
+      "front_phonetic": "ちずをかいてくれますか",
+      "back": "Bạn có thể vẽ bản đồ giúp tôi được không? [chizu o kaite kuremasu ka]",
+      "examples": "A: すみません、地図を書いてくれますか？"
+    },
+    {
+      "front": "いくらですか",
+      "front_phonetic": "いくらですか",
+      "back": "Cái này bao nhiêu tiền? [ikura desu ka]",
+      "examples": "A: これはいくらですか？ B: 千円です。"
+    },
+    {
+      "front": "これをお願いします",
+      "front_phonetic": "これをおねがいします",
+      "back": "Tôi lấy cái này [kore o onegaishimasu]",
+      "examples": "A: これをお願いします。 B: ありがとうございます。"
+    },
+    {
+      "front": "カードは使えますか",
+      "front_phonetic": "カードはつかえますか",
+      "back": "Có thể thanh toán bằng thẻ không? [kaado wa tsukaemasu ka]",
+      "examples": "A: クレジットカードは使えますか？ B: はい、使えます。"
+    },
+    {
+      "front": "現金",
+      "front_phonetic": "げんきん",
+      "back": "Tiền mặt [genkin]",
+      "examples": "A: 現金のみになります。"
+    },
+    {
+      "front": "もっと安いのはありますか",
+      "front_phonetic": "もっとやすいのはありますか",
+      "back": "Có cái nào rẻ hơn không? [motto yasui no wa arimasu ka]",
+      "examples": "A: もっと安いのはありますか？ B: こちらはいかがですか？"
+    },
+    {
+      "front": "試着してもいいですか",
+      "front_phonetic": "しちゃくしてもいいですか",
+      "back": "Tôi có thể mặc thử được không? [shichaku shite mo ii desu ka]",
+      "examples": "A: 試着してもいいですか？ B: はい、どうぞ。あちらです。"
+    },
+    {
+      "front": "大きいサイズ",
+      "front_phonetic": "おおきいサイズ",
+      "back": "Kích cỡ lớn hơn [ookii saizu]",
+      "examples": "A: もう少し大きいサイズはありますか？"
+    },
+    {
+      "front": "小さいサイズ",
+      "front_phonetic": "ちいさいサイズ",
+      "back": "Kích cỡ nhỏ hơn [chiisai saizu]",
+      "examples": "A: 小さいサイズをお願いします。"
+    },
+    {
+      "front": "違う色",
+      "front_phonetic": "ちがういろ",
+      "back": "Màu khác [chigau iro]",
+      "examples": "A: 違う色はありますか？ B: はい、赤と青があります。"
+    },
+    {
+      "front": "これを見せてください",
+      "front_phonetic": "これをみせてください",
+      "back": "Cho tôi xem cái này [kore o misete kudasai]",
+      "examples": "A: その時計を見せてください。"
+    },
+    {
+      "front": "免税できますか",
+      "front_phonetic": "めんぜいできますか",
+      "back": "Có được miễn thuế không? [menzei dekimasu ka]",
+      "examples": "A: 免税できますか？ B: はい、パスポートをお願いします。"
+    },
+    {
+      "front": "パスポート",
+      "front_phonetic": "パスポート",
+      "back": "Hộ chiếu [pasupooto]",
+      "examples": "A: パスポートを見せてください。"
+    },
+    {
+      "front": "袋はいりません",
+      "front_phonetic": "ふくろはいりません",
+      "back": "Tôi không cần túi [fukuro wa irimasen]",
+      "examples": "A: 袋はお付けしますか？ B: いいえ、袋はいりません。"
+    },
+    {
+      "front": "お土産",
+      "front_phonetic": "おみやげ",
+      "back": "Quà lưu niệm [omiyage]",
+      "examples": "A: 日本のお土産を探しています。"
+    },
+    {
+      "front": "見てるだけです",
+      "front_phonetic": "みてるだけです",
+      "back": "Tôi chỉ xem thôi [miteru dake desu]",
+      "examples": "A: いらっしゃいませ。 B: ありがとう、見てるだけです。"
+    },
+    {
+      "front": "メニューをお願いします",
+      "front_phonetic": "メニューをおねがいします",
+      "back": "Cho tôi xem thực đơn [menyuu o onegaishimasu]",
+      "examples": "A: すみません、メニューをお願いします。"
+    },
+    {
+      "front": "英語のメニューはありますか",
+      "front_phonetic": "えいごのメニューはありますか",
+      "back": "Có thực đơn tiếng Anh không? [eigo no menyuu wa arimasu ka]",
+      "examples": "A: 英語のメニューはありますか？ B: はい、こちらです。"
+    },
+    {
+      "front": "注文をお願いします",
+      "front_phonetic": "ちゅうもんをおねがいします",
+      "back": "Tôi muốn gọi món [chuumon o onegaishimasu]",
+      "examples": "A: すみません、注文をお願いします。"
+    },
+    {
+      "front": "おすすめは何ですか",
+      "front_phonetic": "おすすめはなんですか",
+      "back": "Bạn có gợi ý món nào không? [osusume wa nan desu ka]",
+      "examples": "A: おすすめは何ですか？ B: ラーメンがおすすめです。"
+    },
+    {
+      "front": "これをください",
+      "front_phonetic": "これをください",
+      "back": "Cho tôi món này [kore o kudasai]",
+      "examples": "A: これとこれをください。"
+    },
+    {
+      "front": "水をお願いします",
+      "front_phonetic": "みずをおねがいします",
+      "back": "Cho tôi xin nước uống [mizu o onegaishimasu]",
+      "examples": "A: お水をお願いします。 B: かしこまりました。"
+    },
+    {
+      "front": "アレルギーがあります",
+      "front_phonetic": "アレルギーがあります",
+      "back": "Tôi bị dị ứng [arergii ga arimasu]",
+      "examples": "A: ピーナッツのアレルギーがあります。"
+    },
+    {
+      "front": "肉抜きでお願いします",
+      "front_phonetic": "にくぬきでおねがいします",
+      "back": "Làm ơn không cho thịt [nikunuki de onegaishimasu]",
+      "examples": "A: 豚肉抜きでお願いします。"
+    },
+    {
+      "front": "辛くしないでください",
+      "front_phonetic": "からくしないでください",
+      "back": "Xin đừng làm cay [karaku shinaide kudasai]",
+      "examples": "A: 辛くしないでください。"
+    },
+    {
+      "front": "いただきます",
+      "front_phonetic": "いただきます",
+      "back": "Mời mọi người dùng bữa / Cảm ơn vì bữa ăn [itadakimasu]",
+      "examples": "A: いただきます。"
+    },
+    {
+      "front": "ごちそうさまでした",
+      "front_phonetic": "ごちそうさまでした",
+      "back": "Cảm ơn vì bữa ăn ngon [gochisousama deshita]",
+      "examples": "A: ごちそうさまでした。とても美味しかったです。"
+    },
+    {
+      "front": "お会計をお願いします",
+      "front_phonetic": "おかいけいをおねがいします",
+      "back": "Làm ơn cho tôi thanh toán [okaikei o onegaishimasu]",
+      "examples": "A: お会計をお願いします。 B: レジでお願いします。"
+    },
+    {
+      "front": "別々に払えますか",
+      "front_phonetic": "べつべつにはらえますか",
+      "back": "Chúng tôi có thể trả riêng được không? [betsubetsu ni haraemasu ka]",
+      "examples": "A: 別々に払えますか？ B: はい、大丈夫です。"
+    },
+    {
+      "front": "美味しいです",
+      "front_phonetic": "おいしいです",
+      "back": "Ngon lắm [oishii desu]",
+      "examples": "A: 美味しいですか？ B: はい、とても美味しいです。"
+    },
+    {
+      "front": "持ち帰りで",
+      "front_phonetic": "もちかえりで",
+      "back": "Mua mang về [mochikaeri de]",
+      "examples": "A: 持ち帰りでお願いします。"
+    },
+    {
+      "front": "チェックインをお願いします",
+      "front_phonetic": "チェックインをおねがいします",
+      "back": "Tôi muốn nhận phòng [chekkuin o onegaishimasu]",
+      "examples": "A: チェックインをお願いします。予約したジョンです。"
+    },
+    {
+      "front": "チェックアウトをお願いします",
+      "front_phonetic": "チェックアウトをおねがいします",
+      "back": "Tôi muốn trả phòng [chekkuauto o onegaishimasu]",
+      "examples": "A: チェックアウトをお願いします。"
+    },
+    {
+      "front": "予約しています",
+      "front_phonetic": "よやくしています",
+      "back": "Tôi đã đặt phòng trước [yoyaku shite imasu]",
+      "examples": "A: インターネットで予約しています。"
+    },
+    {
+      "front": "荷物を預かってもらえますか",
+      "front_phonetic": "にもつをあずかってもらえますか",
+      "back": "Có thể giữ hành lý giúp tôi không? [nimotsu o azukatte moraemasu ka]",
+      "examples": "A: チェックインまで荷物を預かってもらえますか？"
+    },
+    {
+      "front": "Wi-Fiのパスワードは何ですか",
+      "front_phonetic": "ワイファイのパスワードはなんですか",
+      "back": "Mật khẩu Wi-Fi là gì? [waifai no pasuwaado wa nan desu ka]",
+      "examples": "A: Wi-Fiのパスワードは何ですか？ B: 部屋の鍵に書いてあります。"
+    },
+    {
+      "front": "部屋の鍵",
+      "front_phonetic": "へやのかぎ",
+      "back": "Chìa khóa phòng [heya no kagi]",
+      "examples": "A: 部屋の鍵を忘れました。"
+    },
+    {
+      "front": "朝食は何時からですか",
+      "front_phonetic": "ちょうしょくはなんじからですか",
+      "back": "Bữa sáng bắt đầu từ mấy giờ? [choushoku wa nanji kara desu ka]",
+      "examples": "A: 朝食は何時からですか？ B: 7時からです。"
+    },
+    {
+      "front": "部屋を掃除してください",
+      "front_phonetic": "へやをそうじしてください",
+      "back": "Xin hãy dọn phòng giúp tôi [heya o souji shite kudasai]",
+      "examples": "A: 部屋を掃除してください。"
+    },
+    {
+      "front": "タオルをもう一枚ください",
+      "front_phonetic": "タオルをもういちまいくてください",
+      "back": "Cho tôi thêm một cái khăn tắm [taoru o mou ichimai kudasai]",
+      "examples": "A: すみません、タオルをもう一枚ください。"
+    },
+    {
+      "front": "禁煙室",
+      "front_phonetic": "きんえんしつ",
+      "back": "Phòng không hút thuốc [kin'enshitsu]",
+      "examples": "A: 禁煙室をお願いします。"
+    },
+    {
+      "front": "助けて！",
+      "front_phonetic": "たすけて！",
+      "back": "Cứu tôi với! / Giúp tôi với! [tasukete!]",
+      "examples": "A: 助けて！誰か来てください！"
+    },
+    {
+      "front": "警察を呼んでください",
+      "front_phonetic": "けいさつをよんでください",
+      "back": "Hãy gọi cảnh sát giúp tôi [keisatsu o yonde kudasai]",
+      "examples": "A: 泥棒です！警察を呼んでください。"
+    },
+    {
+      "front": "救急車を呼んでください",
+      "front_phonetic": "きゅうきゅうしゃをよんでください",
+      "back": "Hãy gọi xe cứu thương giúp tôi [kyuukyuusha o yonde kudasai]",
+      "examples": "A: けがをしました。救急車を呼んでください。"
+    },
+    {
+      "front": "病院はどこですか",
+      "front_phonetic": "びょういんはどこですか",
+      "back": "Bệnh viện ở đâu? [byouin wa doko desu ka]",
+      "examples": "A: 具合が悪いです。病院はどこですか？"
+    },
+    {
+      "front": "具合が悪いです",
+      "front_phonetic": "ぐあいがわるいです",
+      "back": "Tôi cảm thấy không khỏe [guai ga warui desu]",
+      "examples": "A: 具合が悪いです。少し休ませてください。"
+    },
+    {
+      "front": "パスポートをなくしました",
+      "front_phonetic": "パスポートをなくしました",
+      "back": "Tôi đã làm mất hộ chiếu [pasupooto o nakushimashita]",
+      "examples": "A: パスポートをなくしました。大使館はどこですか？"
+    },
+    {
+      "front": "財布を盗まれました",
+      "front_phonetic": "さいふをぬすまれました",
+      "back": "Tôi bị trộm mất ví [saifu o nusumaremashita]",
+      "examples": "A: 電車で財布を盗まれました。"
+    },
+    {
+      "front": "痛いです",
+      "front_phonetic": "いたいです",
+      "back": "Đau quá [itai desu]",
+      "examples": "A: どこが痛いですか？ B: お腹が痛いです。"
+    },
+    {
+      "front": "薬局はどこですか",
+      "front_phonetic": "やっきょくはどこですか",
+      "back": "Hiệu thuốc ở đâu? [yakkyoku wa doko desu ka]",
+      "examples": "A: 頭痛薬が欲しいです。薬局はどこですか？"
+    },
+    {
+      "front": "大使館",
+      "front_phonetic": "たいしかん",
+      "back": "Đại sứ quán [taishikan]",
+      "examples": "A: ベトナム大使館に連絡したいです。"
+    }
+  ]
+}

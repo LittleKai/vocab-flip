@@ -118,16 +118,14 @@ class UpdateInstallService {
   ///   hex digest and match the downloaded ZIP's computed SHA-256 (case-insensitive),
   ///   failing closed before extraction on any mismatch or malformed digest.
   /// - When [expectedSha256] is omitted/empty:
-  ///   - If [requireDigest] is `true`, fails closed immediately.
-  ///   - If [requireDigest] is `false` (default for backward-compatibility with
-  ///     legacy v1.2.7 manifests that predate `assets[].sha256`), proceeds with
-  ///     a warning log.
+  ///   - If [requireDigest] is `true` (default), fails closed immediately.
+  ///   - If [requireDigest] is `false`, proceeds with a warning log.
   ///
   /// Returns the extraction path, or null if verification or extraction fails.
   Future<String?> extractUpdate(
     String zipPath, {
     String? expectedSha256,
-    bool requireDigest = false,
+    bool requireDigest = true,
   }) async {
     if (!isSupported) return null;
 
@@ -319,11 +317,11 @@ echo.
 
 REM Validate staging source and destination directories
 if not exist "%SOURCE_DIR%" (
-    echo [%DATE% %TIME%] ERROR: Staging source directory not found: %SOURCE_DIR% >> "%LOG_FILE%"
+    echo [%DATE% %TIME%] ERROR: Staging source directory not found: "%SOURCE_DIR%" >> "%LOG_FILE%"
     goto :relaunch_old
 )
 if not exist "%APP_DIR%" (
-    echo [%DATE% %TIME%] ERROR: Application directory not found: %APP_DIR% >> "%LOG_FILE%"
+    echo [%DATE% %TIME%] ERROR: Application directory not found: "%APP_DIR%" >> "%LOG_FILE%"
     goto :relaunch_old
 )
 
@@ -348,7 +346,7 @@ REM Step 1: Create timestamped sibling backup of existing installation
 echo Backing up current installation...
 mkdir "%BACKUP_DIR%" >NUL 2>&1
 if %ERRORLEVEL% NEQ 0 (
-    echo [%DATE% %TIME%] ERROR: Failed to create backup directory %BACKUP_DIR% >> "%LOG_FILE%"
+    echo [%DATE% %TIME%] ERROR: Failed to create backup directory "%BACKUP_DIR%" >> "%LOG_FILE%"
     goto :relaunch_old
 )
 xcopy /E /Y /I /H "%APP_DIR%\\*" "%BACKUP_DIR%\\" >NUL 2>&1
@@ -383,9 +381,9 @@ goto :cleanup
 echo Update failed! Restoring previous installation from backup...
 xcopy /E /Y /I /H "%BACKUP_DIR%\\*" "%APP_DIR%\\" >NUL 2>&1
 if %ERRORLEVEL% NEQ 0 (
-    echo [%DATE% %TIME%] CRITICAL: Rollback restore failed (exit %ERRORLEVEL%). Backup kept at %BACKUP_DIR% >> "%LOG_FILE%"
+    echo [%DATE% %TIME%] CRITICAL: Rollback restore failed (exit %ERRORLEVEL%). Backup kept at "%BACKUP_DIR%" >> "%LOG_FILE%"
 ) else (
-    echo [%DATE% %TIME%] Rollback restored successfully from %BACKUP_DIR% >> "%LOG_FILE%"
+    echo [%DATE% %TIME%] Rollback restored successfully from "%BACKUP_DIR%" >> "%LOG_FILE%"
     rmdir /S /Q "%BACKUP_DIR%" >NUL 2>&1
 )
 

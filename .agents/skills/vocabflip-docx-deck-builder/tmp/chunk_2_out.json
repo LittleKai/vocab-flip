@@ -1,0 +1,758 @@
+[
+  {
+    "front": "Phía Nam",
+    "front_phonetic": "南",
+    "back": "みなみ",
+    "examples": [
+      "これは南です。(Đây là phía nam.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Phía Đông",
+    "front_phonetic": "東",
+    "back": "ひがし",
+    "examples": [
+      "これは東です。(Đây là phía đông.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Phía Tây",
+    "front_phonetic": "西",
+    "back": "にし",
+    "examples": [
+      "これは西です。(Đây là phía tây.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Phía Đông Bắc",
+    "front_phonetic": "北東",
+    "back": "ほくとう",
+    "examples": [
+      "これは北東です。(Đây là phía đông bắc.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Phía Tây Bắc",
+    "front_phonetic": "北西",
+    "back": "ほくせい",
+    "examples": [
+      "これは北西です。(Đây là phía tây bắc.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Phía Đông Nam",
+    "front_phonetic": "南東",
+    "back": "なんとう",
+    "examples": [
+      "これは南東です。(Đây là phía đông nam.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Phía Tây Nam",
+    "front_phonetic": "南西",
+    "back": "なんせい",
+    "examples": [
+      "これは南西です。(Đây là phía tây nam.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Thế giới",
+    "front_phonetic": "世界",
+    "back": "せかい",
+    "examples": [
+      "これは世界です。(Đây là thế giới.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Châu Á",
+    "front_phonetic": "アジア",
+    "back": "アジア",
+    "examples": [
+      "これはアジアです。(Đây là châu á.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Châu Âu",
+    "front_phonetic": "ヨーロッパ",
+    "back": "ヨーロッパ",
+    "examples": [
+      "これはヨーロッパです。(Đây là châu âu.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Bắc Mỹ",
+    "front_phonetic": "北アメリカ",
+    "back": "きたアメリカ",
+    "examples": [
+      "これは北アメリカです。(Đây là bắc mỹ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Nam Mỹ",
+    "front_phonetic": "南アメリカ",
+    "back": "みなみアメリカ",
+    "examples": [
+      "これは南アメリカです。(Đây là nam mỹ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Màu sắc",
+    "front_phonetic": "色",
+    "back": "いろ",
+    "examples": [
+      "これは色です。(Đây là màu sắc.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Màu xanh dương",
+    "front_phonetic": "青色",
+    "back": "あおいろ",
+    "examples": [
+      "これは青色です。(Đây là màu xanh dương.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Màu đỏ",
+    "front_phonetic": "赤色",
+    "back": "あかいろ",
+    "examples": [
+      "これは赤色です。(Đây là màu đỏ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Màu đen",
+    "front_phonetic": "黒色",
+    "back": "くろいろ",
+    "examples": [
+      "これは黒色です。(Đây là màu đen.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Màu trắng",
+    "front_phonetic": "白色",
+    "back": "しろいろ",
+    "examples": [
+      "これは白色です。(Đây là màu trắng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Màu vàng",
+    "front_phonetic": "黄色",
+    "back": "きいろ",
+    "examples": [
+      "これは黄色です。(Đây là màu vàng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Màu nâu ( màu trà)",
+    "front_phonetic": "茶色",
+    "back": "ちゃいろ",
+    "examples": [
+      "これは茶色です。(Đây là màu nâu ( màu trà).)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Màu bạc",
+    "front_phonetic": "銀色",
+    "back": "ぎんいろ",
+    "examples": [
+      "これは銀色です。(Đây là màu bạc.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Ốm, bệnh",
+    "front_phonetic": "病気",
+    "back": "びょうき",
+    "examples": [
+      "病気になりました。(Tôi bị ốm, bệnh.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Cảm, cúm",
+    "front_phonetic": "風邪",
+    "back": "かぜ",
+    "examples": [
+      "風邪になりました。(Tôi bị cảm, cúm.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Sốt",
+    "front_phonetic": "熱",
+    "back": "ねつ",
+    "examples": [
+      "熱になりました。(Tôi bị sốt.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Ho",
+    "front_phonetic": "咳",
+    "back": "せき",
+    "examples": [
+      "咳になりました。(Tôi bị ho.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Phong cảnh",
+    "front_phonetic": "景色",
+    "back": "けしき",
+    "examples": [
+      "景色があります。(Có phong cảnh.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Không khí",
+    "front_phonetic": "空気",
+    "back": "くうき",
+    "examples": [
+      "空気があります。(Có không khí.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Hồ",
+    "front_phonetic": "湖",
+    "back": "みずうみ",
+    "examples": [
+      "湖があります。(Có hồ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Gió",
+    "front_phonetic": "風",
+    "back": "かぜ",
+    "examples": [
+      "風があります。(Có gió.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Biển",
+    "front_phonetic": "海",
+    "back": "うみ",
+    "examples": [
+      "海があります。(Có biển.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Rừng ( thưa)",
+    "front_phonetic": "林",
+    "back": "はやし",
+    "examples": [
+      "林があります。(Có rừng ( thưa).)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Rừng (rậm)",
+    "front_phonetic": "森",
+    "back": "もり",
+    "examples": [
+      "森があります。(Có rừng (rậm).)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Cái ao",
+    "front_phonetic": "池",
+    "back": "いけ",
+    "examples": [
+      "池があります。(Có cái ao.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Ánh sáng",
+    "front_phonetic": "光",
+    "back": "ひかり",
+    "examples": [
+      "光があります。(Có ánh sáng.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Âm thanh",
+    "front_phonetic": "音",
+    "back": "おと",
+    "examples": [
+      "音があります。(Có âm thanh.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Mặt trời",
+    "front_phonetic": "太陽",
+    "back": "たいよう",
+    "examples": [
+      "太陽があります。(Có mặt trời.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Mây",
+    "front_phonetic": "雲",
+    "back": "くも",
+    "examples": [
+      "雲があります。(Có mây.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Mùa",
+    "front_phonetic": "季節",
+    "back": "きせつ",
+    "examples": [
+      "季節があります。(Có mùa.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Thời tiết",
+    "front_phonetic": "天気",
+    "back": "てんき",
+    "examples": [
+      "天気があります。(Có thời tiết.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Dự báo thời tiết",
+    "front_phonetic": "天気予報",
+    "back": "てんきよほう",
+    "examples": [
+      "天気予報があります。(Có dự báo thời tiết.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Mùa mưa",
+    "front_phonetic": "梅雨",
+    "back": "つゆ",
+    "examples": [
+      "梅雨があります。(Có mùa mưa.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Sở thích",
+    "front_phonetic": "趣味",
+    "back": "しゅみ",
+    "examples": [
+      "趣味があります。(Có sở thích.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Mua sắm",
+    "front_phonetic": "買い物",
+    "back": "かいもの",
+    "examples": [
+      "明日、買い物に行きます。(Ngày mai, tôi đi mua sắm.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Ảnh",
+    "front_phonetic": "写真",
+    "back": "しゃしん",
+    "examples": [
+      "写真を撮ります。(Tôi chụp ảnh.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Phim ( điện ảnh)",
+    "front_phonetic": "映画",
+    "back": "えいが",
+    "examples": [
+      "映画を見ます。(Tôi xem phim ( điện ảnh).)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Du lich",
+    "front_phonetic": "旅行",
+    "back": "りょこう",
+    "examples": [
+      "明日、旅行に行きます。(Ngày mai, tôi đi du lich.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Game",
+    "front_phonetic": "ゲーム",
+    "back": "ゲーム",
+    "examples": [
+      "ゲームをします。(Tôi chơi game.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Anime",
+    "front_phonetic": "アニメ",
+    "back": "アニメ",
+    "examples": [
+      "アニメを見ます。(Tôi xem anime.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Truyện tranh(Nhật bản)",
+    "front_phonetic": "漫画",
+    "back": "まんが",
+    "examples": [
+      "漫画を見ます。(Tôi xem truyện tranh(nhật bản).)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Tennis",
+    "front_phonetic": "テニス",
+    "back": "テニス",
+    "examples": [
+      "テニスをします。(Tôi chơi tennis.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Bóng đá",
+    "front_phonetic": "サッカー",
+    "back": "サッカー",
+    "examples": [
+      "サッカーをします。(Tôi chơi bóng đá.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Bóng rổ",
+    "front_phonetic": "バスケットボール",
+    "back": "バスケットボール",
+    "examples": [
+      "バスケットボールをします。(Tôi chơi bóng rổ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Gôn",
+    "front_phonetic": "ゴルフ",
+    "back": "ゴルフ",
+    "examples": [
+      "ゴルフをします。(Tôi chơi gôn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Bóng chày",
+    "front_phonetic": "野球",
+    "back": "やきゅう",
+    "examples": [
+      "野球をします。(Tôi chơi bóng chày.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Bóng bàn",
+    "front_phonetic": "卓球",
+    "back": "たっきゅう",
+    "examples": [
+      "卓球をします。(Tôi chơi bóng bàn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Động vật",
+    "front_phonetic": "動物",
+    "back": "どうぶつ",
+    "examples": [
+      "動物が好きです。(Tôi thích động vật.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Chó con",
+    "front_phonetic": "子犬",
+    "back": "こいぬ",
+    "examples": [
+      "子犬が好きです。(Tôi thích chó con.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Mèo con",
+    "front_phonetic": "子猫",
+    "back": "こねこ",
+    "examples": [
+      "子猫が好きです。(Tôi thích mèo con.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Chim",
+    "front_phonetic": "鳥",
+    "back": "とり",
+    "examples": [
+      "鳥が好きです。(Tôi thích chim.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Chim nhỏ",
+    "front_phonetic": "小鳥",
+    "back": "ことり",
+    "examples": [
+      "小鳥が好きです。(Tôi thích chim nhỏ.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Cuộc triển lãm",
+    "front_phonetic": "展覧会",
+    "back": "てんらんかい",
+    "examples": [
+      "展覧会があります。(Có cuộc triển lãm.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Buổi hòa nhạc",
+    "front_phonetic": "コンサート",
+    "back": "コンサート",
+    "examples": [
+      "コンサートがあります。(Có buổi hòa nhạc.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Lễ kết hôn",
+    "front_phonetic": "結婚式",
+    "back": "けっこんしき",
+    "examples": [
+      "結婚式があります。(Có lễ kết hôn.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  },
+  {
+    "front": "Hội thao",
+    "front_phonetic": "運動会",
+    "back": "うんどうかい",
+    "examples": [
+      "運動会があります。(Có hội thao.)"
+    ],
+    "tags": [
+      "jlpt-n4",
+      "noun"
+    ]
+  }
+]

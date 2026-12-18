@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:archive/archive.dart';
+import 'package:crypto/crypto.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as path;
@@ -114,9 +115,13 @@ void main() {
     final zipPath = path.join(tempDir.path, 'sub', 'update.zip');
     await File(zipPath).create(recursive: true);
     await File(zipPath).writeAsBytes(zipBytes);
+    final digest = sha256.convert(zipBytes).toString();
 
     final service = UpdateInstallService();
-    final extractedPath = await service.extractUpdate(zipPath);
+    final extractedPath = await service.extractUpdate(
+      zipPath,
+      expectedSha256: digest,
+    );
 
     expect(extractedPath, isNull);
     expect(await File(path.join(tempDir.path, 'escaped.txt')).exists(), isFalse);
