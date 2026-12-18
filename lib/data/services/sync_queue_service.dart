@@ -186,10 +186,9 @@ class SyncQueueService {
               await _syncQueueDao.markQuarantined(item.id, message);
               quarantinedCount++;
               madeProgress = true;
+              // Causal blocking only flows parent->child (deck->flashcard) and
+              // same-entity; never block a deck or sibling cards when one card fails.
               blockedEntityIds.add(item.entityId);
-              if (parentDeckId != null && parentDeckId.isNotEmpty) {
-                blockedEntityIds.add(parentDeckId);
-              }
               continue;
             }
 

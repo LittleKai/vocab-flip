@@ -496,6 +496,134 @@ void main() {
     expect(provider.pendingQueueCount, 0);
     provider.dispose();
   });
+
+  test(
+      'permanent 404 on flashcard-1 in deck-A does not block sibling flashcard-2, while permanent 400 on deck-A CREATE skips child flashcard CREATE',
+      () async {
+    AlphaAuthSession().setUser(userId: 'A');
+
+    // (1) Permanent 404 on flashcard-1 in deck-A must quarantine flashcard-1,
+    // skip a later op on flashcard-1, and STILL sync sibling flashcard-2 in deck-A.
+    final siblingQueue = _Queue([
+      SyncQueueItem(
+        id: 'card-1-update',
+        entityType: 'flashcard',
+        entityId: 'flashcard-1',
+        operation: 'UPDATE',
+        payload: jsonEncode({
+          'id': 'flashcard-1',
+          'deck_id': 'deck-A',
+          'front': 'deleted remotely',
+          SyncQueueDao.ownerKey: 'A',
+        }),
+      ),
+      SyncQueueItem(
+        id: 'card-1-delete',
+        entityType: 'flashcard',
+        entityId: 'flashcard-1',
+        operation: 'DELETE',
+        payload: jsonEncode({
+          'id': 'flashcard-1',
+          'deck_id': 'deck-A',
+          SyncQueueDao.ownerKey: 'A',
+        }),
+      ),
+      SyncQueueItem(
+        id: 'card-2-update',
+        entityType: 'flashcard',
+        entityId: 'flashcard-2',
+        operation: 'UPDATE',
+        payload: jsonEncode({
+          'id': 'flashcard-2',
+          'deck_id': 'deck-A',
+          'front': 'healthy sibling',
+          SyncQueueDao.ownerKey: 'A',
+        }),
+      ),
+    ]);
+    final siblingAdapter = _ConditionalAdapter((options) {
+      if (options.path.contains('flashcard-1')) {
+        return ResponseBody.fromString('{"message":"Card not found"}', 404,
+            headers: {
+              Headers.contentTypeHeader: ['application/json']
+            });
+      }
+      return ResponseBody.fromString('{}', 200);
+    });
+    final siblingSummary = await SyncQueueService(
+      syncQueueDao: siblingQueue,
+      dio: Dio()..httpClientAdapter = siblingAdapter,
+    ).syncPendingItems();
+
+    expect(siblingSummary.pushedCount, 1);
+    expect(siblingSummary.quarantinedCount, 1);
+    expect(siblingSummary.remainingPendingCount, 1); // card-1-delete skipped
+    expect(siblingSummary.stoppedByTransientError, isFalse);
+    expect(siblingQueue.deleted, ['card-2-update']);
+    expect((await siblingQueue.getQuarantinedItems()).map((e) => e.id),
+        ['card-1-update']);
+    expect(
+      siblingAdapter.requests.map((r) => r.path),
+      [
+        '/vocab/my-decks/deck-A/cards/flashcard-1',
+        '/vocab/my-decks/deck-A/cards/flashcard-2',
+      ],
+    );
+
+    // (2) Permanent 400 on deck-A CREATE must quarantine deck-A CREATE and
+    // skip a subsequent flashcard CREATE in deck-A.
+    final parentQueue = _Queue([
+      SyncQueueItem(
+        id: 'deck-a-create',
+        entityType: 'deck',
+        entityId: 'deck-A',
+        operation: 'CREATE',
+        payload: jsonEncode({
+          'id': 'deck-A',
+          'name': 'Invalid Deck A',
+          SyncQueueDao.ownerKey: 'A',
+        }),
+      ),
+      SyncQueueItem(
+        id: 'card-in-deck-a-create',
+        entityType: 'flashcard',
+        entityId: 'flashcard-child',
+        operation: 'CREATE',
+        payload: jsonEncode({
+          'id': 'flashcard-child',
+          'deck_id': 'deck-A',
+          'front': 'child card',
+          SyncQueueDao.ownerKey: 'A',
+        }),
+      ),
+      _item('unrelated-deck', owner: 'A'),
+    ]);
+    final parentAdapter = _ConditionalAdapter((options) {
+      if (options.data is Map && options.data['id'] == 'deck-A') {
+        return ResponseBody.fromString('{"message":"Invalid deck"}', 400,
+            headers: {
+              Headers.contentTypeHeader: ['application/json']
+            });
+      }
+      return ResponseBody.fromString('{}', 200);
+    });
+    final parentSummary = await SyncQueueService(
+      syncQueueDao: parentQueue,
+      dio: Dio()..httpClientAdapter = parentAdapter,
+    ).syncPendingItems();
+
+    expect(parentSummary.pushedCount, 1);
+    expect(parentSummary.quarantinedCount, 1);
+    expect(parentSummary.remainingPendingCount, 1); // card-in-deck-a-create skipped
+    expect(parentSummary.stoppedByTransientError, isFalse);
+    expect(parentQueue.deleted, ['unrelated-deck']);
+    expect((await parentQueue.getQuarantinedItems()).map((e) => e.id),
+        ['deck-a-create']);
+    expect(
+      parentAdapter.requests.map((r) => (r.data as Map)['id']),
+      ['deck-A', 'unrelated-deck'],
+    );
+  });
 }
 
 SyncQueueItem _item(String id, {String? owner}) => SyncQueueItem(
