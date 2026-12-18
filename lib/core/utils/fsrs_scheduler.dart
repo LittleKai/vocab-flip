@@ -3,11 +3,22 @@ import 'spaced_repetition.dart';
 import '../../data/models/card_srs_state.dart';
 
 class FSRSScheduler implements SchedulerEngine {
+  static const double defaultDesiredRetention = 0.90;
+  static const double minDesiredRetention = 0.80;
+  static const double maxDesiredRetention = 0.95;
+
+  static double clampDesiredRetention(double value) {
+    if (value.isNaN) return defaultDesiredRetention;
+    return value.clamp(minDesiredRetention, maxDesiredRetention).toDouble();
+  }
+
+  final double desiredRetention;
   final fsrs.Scheduler _scheduler;
 
-  FSRSScheduler()
-      : _scheduler = fsrs.Scheduler(
-          desiredRetention: 0.9,
+  FSRSScheduler({double desiredRetention = defaultDesiredRetention})
+      : desiredRetention = clampDesiredRetention(desiredRetention),
+        _scheduler = fsrs.Scheduler(
+          desiredRetention: clampDesiredRetention(desiredRetention),
         );
 
   @override

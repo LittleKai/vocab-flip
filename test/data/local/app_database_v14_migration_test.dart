@@ -79,6 +79,21 @@ void main() {
     ''');
 
     await db.execute('''
+      CREATE TABLE ${AppConstants.tableReviewLogs} (
+        id TEXT PRIMARY KEY,
+        flashcard_id TEXT NOT NULL,
+        session_id TEXT NOT NULL,
+        reviewed_at TEXT NOT NULL,
+        quality INTEGER NOT NULL,
+        response_time_ms INTEGER NOT NULL DEFAULT 0,
+        easiness_factor_before REAL NOT NULL,
+        easiness_factor_after REAL NOT NULL,
+        interval_before INTEGER NOT NULL,
+        interval_after INTEGER NOT NULL
+      )
+    ''');
+
+    await db.execute('''
       CREATE TABLE sync_queue (
         id TEXT PRIMARY KEY,
         entity_type TEXT NOT NULL,
@@ -119,7 +134,7 @@ void main() {
 
   test('upgrades v12 SM-2 cards directly to v14 with review state and null step',
       () async {
-    expect(AppConstants.databaseVersion, 14);
+    expect(AppConstants.databaseVersion, greaterThanOrEqualTo(14));
     final dbPath = p.join(tempDir.path, 'v12_upgrade.db');
     final now = DateTime.utc(2026, 10, 23, 12);
     final lastReview = now.subtract(const Duration(days: 14));

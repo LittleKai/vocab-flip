@@ -160,20 +160,42 @@ class StudyAnalyticsRepository {
     DateTime? reviewedAt,
     DatabaseExecutor? executor,
   }) {
+    final effectiveReviewedAt = reviewedAt ?? DateTime.now();
+    final rawElapsedDays = before.lastReviewDate == null
+        ? 0
+        : effectiveReviewedAt.difference(before.lastReviewDate!).inDays;
+    final elapsedDays = rawElapsedDays < 0 ? 0 : rawElapsedDays;
+
     return _dao.insertReviewLog(
       ReviewLog(
         flashcardId: before.id,
         sessionId: sessionId,
-        reviewedAt: reviewedAt,
+        reviewedAt: effectiveReviewedAt,
         quality: SM2Scheduler.buttonToQuality(rating),
         responseTimeMs: responseTimeMs,
         easinessFactorBefore: before.easinessFactor,
         easinessFactorAfter: after.easinessFactor,
         intervalBefore: before.interval,
         intervalAfter: after.interval,
+        rating: _ratingToInt(rating),
+        elapsedDays: elapsedDays,
+        stateBefore: before.fsrsState,
       ),
       executor: executor,
     );
+  }
+
+  static int _ratingToInt(ReviewRating rating) {
+    switch (rating) {
+      case ReviewRating.again:
+        return 1;
+      case ReviewRating.hard:
+        return 2;
+      case ReviewRating.good:
+        return 3;
+      case ReviewRating.easy:
+        return 4;
+    }
   }
 
   Future<List<DailyStudyActivity>> getWeeklyActivity({DateTime? now}) async {

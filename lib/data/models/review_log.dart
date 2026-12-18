@@ -11,6 +11,9 @@ class ReviewLog {
   final double easinessFactorAfter;
   final int intervalBefore;
   final int intervalAfter;
+  final int? rating;
+  final int? elapsedDays;
+  final int? stateBefore;
 
   ReviewLog({
     String? id,
@@ -23,6 +26,9 @@ class ReviewLog {
     required this.easinessFactorAfter,
     required this.intervalBefore,
     required this.intervalAfter,
+    this.rating,
+    this.elapsedDays,
+    this.stateBefore,
   })  : id = id ?? const Uuid().v4(),
         reviewedAt = reviewedAt ?? DateTime.now();
 
@@ -43,6 +49,9 @@ class ReviewLog {
     double? easinessFactorAfter,
     int? intervalBefore,
     int? intervalAfter,
+    int? rating,
+    int? elapsedDays,
+    int? stateBefore,
   }) {
     return ReviewLog(
       id: id ?? this.id,
@@ -55,6 +64,9 @@ class ReviewLog {
       easinessFactorAfter: easinessFactorAfter ?? this.easinessFactorAfter,
       intervalBefore: intervalBefore ?? this.intervalBefore,
       intervalAfter: intervalAfter ?? this.intervalAfter,
+      rating: rating ?? this.rating,
+      elapsedDays: elapsedDays ?? this.elapsedDays,
+      stateBefore: stateBefore ?? this.stateBefore,
     );
   }
 
@@ -70,6 +82,9 @@ class ReviewLog {
       'easiness_factor_after': easinessFactorAfter,
       'interval_before': intervalBefore,
       'interval_after': intervalAfter,
+      'rating': rating,
+      'elapsed_days': elapsedDays,
+      'state_before': stateBefore,
     };
   }
 
@@ -85,6 +100,9 @@ class ReviewLog {
       easinessFactorAfter: (map['easiness_factor_after'] as num).toDouble(),
       intervalBefore: map['interval_before'] as int,
       intervalAfter: map['interval_after'] as int,
+      rating: map['rating'] as int?,
+      elapsedDays: map['elapsed_days'] as int?,
+      stateBefore: map['state_before'] as int?,
     );
   }
 

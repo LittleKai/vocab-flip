@@ -12,6 +12,7 @@ import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:vocabflip/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/fsrs_scheduler.dart';
 import '../../providers/settings_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/update_provider.dart';
@@ -249,6 +250,16 @@ class SettingsScreen extends StatelessWidget {
                       settings.reviewCardsPerDay,
                       (value) => settings.setReviewCardsPerDay(value),
                     ),
+                  ),
+                  const Divider(height: 1, indent: 70),
+                  _DesiredRetentionTile(
+                    value: settings.desiredRetention,
+                    title: l10n.desiredRetention,
+                    subtitle: l10n.desiredRetentionDesc,
+                    valueLabel: l10n.desiredRetentionValue(
+                      (settings.desiredRetention * 100).round(),
+                    ),
+                    onChanged: settings.setDesiredRetention,
                   ),
                   const Divider(height: 1, indent: 70),
                   _SettingsSwitchTile(
@@ -1344,6 +1355,100 @@ class _SettingsHero extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _DesiredRetentionTile extends StatelessWidget {
+  final double value;
+  final String title;
+  final String subtitle;
+  final String valueLabel;
+  final ValueChanged<double> onChanged;
+
+  const _DesiredRetentionTile({
+    required this.value,
+    required this.title,
+    required this.subtitle,
+    required this.valueLabel,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final clamped = FSRSScheduler.clampDesiredRetention(value);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withOpacity(0.08),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Center(
+                  child: Icon(
+                    Icons.track_changes,
+                    color: Colors.indigo,
+                    size: 22,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textPrimary(context),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textSecondary(context),
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                valueLabel,
+                style: const TextStyle(
+                  color: AppColors.primary,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 15,
+                ),
+              ),
+            ],
+          ),
+          Slider(
+            value: clamped,
+            min: FSRSScheduler.minDesiredRetention,
+            max: FSRSScheduler.maxDesiredRetention,
+            divisions: 15,
+            label: valueLabel,
+            activeColor: AppColors.primary,
+            onChanged: (newValue) {
+              final aligned = (newValue * 100).round() / 100.0;
+              onChanged(aligned);
+            },
+          ),
+        ],
       ),
     );
   }

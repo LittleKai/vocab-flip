@@ -100,6 +100,7 @@ class AppDatabase {
       CREATE TABLE ${AppConstants.tableFlashcards} (
         id TEXT PRIMARY KEY,
         deck_id TEXT NOT NULL,
+        source_card_id TEXT,
         front TEXT NOT NULL,
         front_phonetic TEXT,
         back TEXT NOT NULL,
@@ -154,6 +155,9 @@ class AppDatabase {
         easiness_factor_after REAL NOT NULL,
         interval_before INTEGER NOT NULL,
         interval_after INTEGER NOT NULL,
+        rating INTEGER,
+        elapsed_days INTEGER,
+        state_before INTEGER,
         FOREIGN KEY (flashcard_id) REFERENCES ${AppConstants.tableFlashcards}(id) ON DELETE CASCADE,
         FOREIGN KEY (session_id) REFERENCES ${AppConstants.tableStudySessions}(id) ON DELETE CASCADE
       )
@@ -363,6 +367,14 @@ class AppDatabase {
         SET fsrs_state = 1, fsrs_step = NULL
         WHERE fsrs_state = 2 AND fsrs_step = 0 AND stability = CAST(interval AS REAL)
       ''');
+    }
+
+    if (oldVersion < 15) {
+      debugPrint('AppDatabase: Applying migration v14 -> v15 (adding source_card_id and review_logs telemetry columns)');
+      await _safeAddColumn(db, AppConstants.tableFlashcards, 'source_card_id TEXT');
+      await _safeAddColumn(db, AppConstants.tableReviewLogs, 'rating INTEGER');
+      await _safeAddColumn(db, AppConstants.tableReviewLogs, 'elapsed_days INTEGER');
+      await _safeAddColumn(db, AppConstants.tableReviewLogs, 'state_before INTEGER');
     }
   }
 

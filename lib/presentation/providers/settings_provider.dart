@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../../core/utils/fsrs_scheduler.dart';
 import '../../data/local/preferences/app_preferences.dart';
 
 class SettingsProvider extends ChangeNotifier {
@@ -12,6 +13,7 @@ class SettingsProvider extends ChangeNotifier {
   bool _showPhonetic = true;
   bool _autoPlayAudio = false;
   bool _advancedLearningScience = false;
+  double _desiredRetention = FSRSScheduler.defaultDesiredRetention;
   int _streak = 0;
   int _totalStudyTime = 0;
   int _flashcardImageMaxWidth = AppPreferences.defaultFlashcardImageMaxWidth;
@@ -37,6 +39,7 @@ class SettingsProvider extends ChangeNotifier {
   bool get showPhonetic => _showPhonetic;
   bool get autoPlayAudio => _autoPlayAudio;
   bool get advancedLearningScience => _advancedLearningScience;
+  double get desiredRetention => _desiredRetention;
   int get streak => _streak;
   int get totalStudyTime => _totalStudyTime;
   int get flashcardImageMaxWidth => _flashcardImageMaxWidth;
@@ -108,6 +111,7 @@ class SettingsProvider extends ChangeNotifier {
     _showPhonetic = _preferences.showPhonetic;
     _autoPlayAudio = _preferences.autoPlayAudio;
     _advancedLearningScience = _preferences.advancedLearningScience;
+    _desiredRetention = _preferences.desiredRetention;
     _streak = _preferences.streak;
     _totalStudyTime = _preferences.totalStudyTime;
     _flashcardImageMaxWidth = _preferences.flashcardImageMaxWidth;
@@ -176,6 +180,13 @@ class SettingsProvider extends ChangeNotifier {
   Future<void> setAdvancedLearningScience(bool value) async {
     _advancedLearningScience = value;
     await _preferences.setAdvancedLearningScience(value);
+    notifyListeners();
+  }
+
+  Future<void> setDesiredRetention(double value) async {
+    final clamped = FSRSScheduler.clampDesiredRetention(value);
+    _desiredRetention = clamped;
+    await _preferences.setDesiredRetention(clamped);
     notifyListeners();
   }
 

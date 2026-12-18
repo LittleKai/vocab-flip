@@ -299,6 +299,7 @@ class StudyProvider extends ChangeNotifier {
       final updatedCard = await _flashcardRepository.reviewFlashcard(
         card,
         rating,
+        desiredRetention: _preferences.desiredRetention,
         onBeforeCommit: kIsWeb
             ? null
             : (txn, updated) async {
@@ -396,7 +397,9 @@ class StudyProvider extends ChangeNotifier {
 
   Map<ReviewRating, int> getIntervalPreviews() {
     if (currentCard == null) return {};
-    return FSRSScheduler().getIntervalPreviews(
+    return FSRSScheduler(
+      desiredRetention: _preferences.desiredRetention,
+    ).getIntervalPreviews(
       currentCard!.srsState,
       DateTime.now(),
     );

@@ -1,6 +1,7 @@
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/utils/fsrs_scheduler.dart';
 
 class AppPreferences {
   static final AppPreferences _instance = AppPreferences._internal();
@@ -32,6 +33,7 @@ class AppPreferences {
   static const String _keySkippedVersion = 'skipped_version';
   static const String _keyAutoCheckUpdates = 'auto_check_updates';
   static const String _keyAdvancedLearningScience = 'advanced_learning_science';
+  static const String _keyDesiredRetention = 'fsrs_desired_retention';
   static const String _keyLastSyncCursor = 'last_sync_cursor';
 
   // Deck list filter
@@ -252,6 +254,16 @@ class AppPreferences {
   bool get advancedLearningScience => _prefs.getBool(_keyAdvancedLearningScience) ?? false;
   Future<bool> setAdvancedLearningScience(bool value) =>
       _prefs.setBool(_keyAdvancedLearningScience, value);
+
+  // FSRS desired retention (0.80 - 0.95, default 0.90)
+  double get desiredRetention {
+    final stored = _prefs.getDouble(_keyDesiredRetention);
+    if (stored == null) return FSRSScheduler.defaultDesiredRetention;
+    return FSRSScheduler.clampDesiredRetention(stored);
+  }
+
+  Future<bool> setDesiredRetention(double value) =>
+      _prefs.setDouble(_keyDesiredRetention, FSRSScheduler.clampDesiredRetention(value));
 
   // Last sync cursor
   DateTime? get lastSyncCursor {

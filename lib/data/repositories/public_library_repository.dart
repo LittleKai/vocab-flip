@@ -211,6 +211,7 @@ class PublicLibraryRepository {
       localFlashcards.add(Flashcard(
         id: const Uuid().v4(),
         deckId: localDeck.id,
+        sourceCardId: pf.id,
         front: pf.front,
         frontPhonetic: pf.frontPhonetic,
         back: pf.back,
@@ -224,7 +225,7 @@ class PublicLibraryRepository {
     }
 
     checkSession();
-    await DeckRepository()
+    await _deckRepository
         .saveImportedDeck(localDeck, localFlashcards, ownerUserId: owner);
     checkSession();
 
@@ -291,20 +292,59 @@ class PublicLibraryRepository {
     // Get existing local flashcards (to preserve learning progress)
     final localFlashcards = await _flashcardDao.getByDeckId(localDeckId);
     checkSession();
-    final localCardMap = <String, Flashcard>{};
+
+    String normalizeFront(String value) => value.trim().toLowerCase();
+
+    // Pass 1: Match by exact sourceCardId == publicCard.id
+    final localBySourceId = <String, Flashcard>{};
     for (final card in localFlashcards) {
-      // Map by front text for matching
-      localCardMap[card.front.toLowerCase()] = card;
+      final sourceId = card.sourceCardId;
+      if (sourceId != null && sourceId.isNotEmpty) {
+        localBySourceId.putIfAbsent(sourceId, () => card);
+      }
+    }
+
+    final matchedLocalIds = <String>{};
+    final matchedLocalByPublicIndex = <int, Flashcard>{};
+    final unmatchedPublicIndices = <int>[];
+
+    for (var i = 0; i < publicFlashcards.length; i++) {
+      final publicCard = publicFlashcards[i];
+      final bySourceId =
+          publicCard.id.isNotEmpty ? localBySourceId[publicCard.id] : null;
+      if (bySourceId != null && matchedLocalIds.add(bySourceId.id)) {
+        matchedLocalByPublicIndex[i] = bySourceId;
+      } else {
+        unmatchedPublicIndices.add(i);
+      }
+    }
+
+    // Pass 2: Unambiguous legacy fallback (sourceCardId == null) by normalized front
+    final localFrontCounts = <String, int>{};
+    final legacyLocalByFront = <String, Flashcard>{};
+    for (final card in localFlashcards) {
+      if (matchedLocalIds.contains(card.id)) continue;
+      if (card.sourceCardId != null && card.sourceCardId!.isNotEmpty) continue;
+      final key = normalizeFront(card.front);
+      localFrontCounts[key] = (localFrontCounts[key] ?? 0) + 1;
+      legacyLocalByFront[key] = card;
+    }
+
+    final publicFrontCounts = <String, int>{};
+    for (final index in unmatchedPublicIndices) {
+      final key = normalizeFront(publicFlashcards[index].front);
+      publicFrontCounts[key] = (publicFrontCounts[key] ?? 0) + 1;
     }
 
     // Process each public flashcard
-    for (final publicCard in publicFlashcards) {
-      final frontKey = publicCard.front.toLowerCase();
-      final existingCard = localCardMap[frontKey];
+    for (var i = 0; i < publicFlashcards.length; i++) {
+      final publicCard = publicFlashcards[i];
+      final matchedBySource = matchedLocalByPublicIndex[i];
 
-      if (existingCard != null) {
-        // Update content, keep learning progress
-        final updatedCard = existingCard.copyWith(
+      if (matchedBySource != null) {
+        // Update content, keep learning progress and sourceCardId
+        final updatedCard = matchedBySource.copyWith(
+          sourceCardId: publicCard.id,
           front: publicCard.front,
           frontPhonetic: publicCard.frontPhonetic,
           back: publicCard.back,
@@ -314,12 +354,33 @@ class PublicLibraryRepository {
         );
         await _flashcardRepository.updateFlashcard(updatedCard);
         checkSession();
-        localCardMap.remove(frontKey);
-      } else {
+        continue;
+      }
+
+      final frontKey = normalizeFront(publicCard.front);
+      final localCount = localFrontCounts[frontKey] ?? 0;
+      final publicCount = publicFrontCounts[frontKey] ?? 0;
+
+      if (localCount == 1 && publicCount == 1) {
+        // Unambiguous legacy match: update content, keep learning progress, backfill sourceCardId
+        final existingCard = legacyLocalByFront[frontKey]!;
+        final updatedCard = existingCard.copyWith(
+          sourceCardId: publicCard.id,
+          front: publicCard.front,
+          frontPhonetic: publicCard.frontPhonetic,
+          back: publicCard.back,
+          example: publicCard.example,
+          notes: publicCard.notes,
+          tags: publicCard.tags,
+        );
+        await _flashcardRepository.updateFlashcard(updatedCard);
+        checkSession();
+      } else if (localCount == 0) {
         // Add new card
         final newCard = Flashcard(
           id: const Uuid().v4(),
           deckId: localDeckId,
+          sourceCardId: publicCard.id,
           front: publicCard.front,
           frontPhonetic: publicCard.frontPhonetic,
           back: publicCard.back,
@@ -330,10 +391,11 @@ class PublicLibraryRepository {
         await _flashcardRepository.createFlashcard(newCard);
         checkSession();
       }
+      // Ambiguous homographs (localCount >= 1 and not 1-to-1) are left untouched
+      // so existing FSRS progress is never attached to the wrong sense.
     }
 
-    // Cards remaining in localCardMap were removed by author
-    // Keep them for now (user might have their own notes/progress)
+    // Unmatched local cards (removed by author or ambiguous legacy cards) are kept as-is.
 
     // Update local deck metadata
     final localDeck = await _deckDao.getById(localDeckId);

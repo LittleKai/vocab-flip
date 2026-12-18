@@ -44,6 +44,7 @@ class MemoryCards extends FlashcardRepository {
   Future<Flashcard> reviewFlashcard(
     Flashcard card,
     ReviewRating rating, {
+    double? desiredRetention,
     Future<void> Function(Transaction txn, Flashcard updatedFlashcard)?
         onBeforeCommit,
   }) async {

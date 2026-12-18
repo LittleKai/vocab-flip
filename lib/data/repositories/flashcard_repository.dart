@@ -196,11 +196,15 @@ class FlashcardRepository {
   Future<Flashcard> reviewFlashcard(
     Flashcard flashcard,
     ReviewRating rating, {
+    double? desiredRetention,
     Future<void> Function(Transaction txn, Flashcard updatedFlashcard)?
         onBeforeCommit,
   }) async {
     // Note: FSRSScheduler implements SchedulerEngine
-    final SchedulerEngine scheduler = FSRSScheduler();
+    final SchedulerEngine scheduler = FSRSScheduler(
+      desiredRetention:
+          desiredRetention ?? FSRSScheduler.defaultDesiredRetention,
+    );
     final reviewedAt = DateTime.now();
     final result = scheduler.review(flashcard.srsState, rating, reviewedAt);
 

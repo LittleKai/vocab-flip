@@ -7,6 +7,7 @@ const _unchangedStep = Object();
 class Flashcard {
   final String id;
   final String deckId;
+  final String? sourceCardId;
   final String front;
   final String? frontPhonetic;
   final String back;
@@ -38,6 +39,7 @@ class Flashcard {
   Flashcard({
     String? id,
     required this.deckId,
+    this.sourceCardId,
     required this.front,
     this.frontPhonetic,
     required this.back,
@@ -136,6 +138,7 @@ class Flashcard {
   Flashcard copyWith({
     String? id,
     String? deckId,
+    String? sourceCardId,
     String? front,
     String? frontPhonetic,
     String? back,
@@ -182,6 +185,7 @@ class Flashcard {
     return Flashcard(
       id: id ?? this.id,
       deckId: deckId ?? this.deckId,
+      sourceCardId: sourceCardId ?? this.sourceCardId,
       front: front ?? this.front,
       frontPhonetic: frontPhonetic ?? this.frontPhonetic,
       back: back ?? this.back,
@@ -203,6 +207,7 @@ class Flashcard {
     return {
       'id': id,
       'deck_id': deckId,
+      'source_card_id': sourceCardId,
       'front': front,
       'front_phonetic': frontPhonetic,
       'back': back,
@@ -232,6 +237,7 @@ class Flashcard {
     return Flashcard(
       id: map['id'] as String,
       deckId: map['deck_id'] as String,
+      sourceCardId: map['source_card_id'] as String?,
       front: map['front'] as String,
       frontPhonetic: map['front_phonetic'] as String?,
       back: map['back'] as String,
@@ -282,6 +288,7 @@ class Flashcard {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
+      'source_card_id': sourceCardId,
       'front': front,
       'front_phonetic': frontPhonetic,
       'back': back,
@@ -315,6 +322,7 @@ class Flashcard {
     return Flashcard(
       id: json['id'] as String?,
       deckId: deckId,
+      sourceCardId: json['source_card_id'] as String?,
       front: json['front'] as String,
       frontPhonetic: json['front_phonetic'] as String?,
       back: json['back'] as String,
