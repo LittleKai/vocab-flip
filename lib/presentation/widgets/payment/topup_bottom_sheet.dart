@@ -177,7 +177,7 @@ class _TopupBottomSheetState extends State<TopupBottomSheet> {
         ElevatedButton(
           onPressed: () async {
             await payment.confirmTransaction();
-            if (mounted) {
+            if (context.mounted) {
               Navigator.pop(context);
               // Nạp profile lại
               context.read<AuthProvider>().refreshProfile();

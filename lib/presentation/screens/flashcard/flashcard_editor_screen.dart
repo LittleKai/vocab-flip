@@ -690,9 +690,10 @@ class _FlashcardEditorScreenState extends State<FlashcardEditorScreen> {
 
   Future<void> _generateMnemonic(AiProvider provider, BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
     final word = _frontController.text.trim();
     if (word.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
+      messenger.showSnackBar(
         SnackBar(content: Text(l10n.pleaseEnterWordFirst)),
       );
       return;
@@ -701,7 +702,8 @@ class _FlashcardEditorScreenState extends State<FlashcardEditorScreen> {
     final lang = deck?.sourceLanguage ?? 'en';
     
     final result = await provider.generateMnemonic(word, lang);
-    if (result != null && mounted) {
+    if (!mounted) return;
+    if (result != null) {
       // Append mnemonic to notes
       final currentNotes = _notesController.text.trim();
       if (currentNotes.isNotEmpty) {
@@ -709,11 +711,11 @@ class _FlashcardEditorScreenState extends State<FlashcardEditorScreen> {
       } else {
         _notesController.text = 'Mnemonic: $result';
       }
-      ScaffoldMessenger.of(context).showSnackBar(
+      messenger.showSnackBar(
         SnackBar(content: Text(l10n.success), backgroundColor: AppColors.success),
       );
-    } else if (provider.errorMessage != null && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
+    } else if (provider.errorMessage != null) {
+      messenger.showSnackBar(
         SnackBar(content: Text(provider.errorMessage!), backgroundColor: AppColors.error),
       );
     }

@@ -76,7 +76,7 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
       await _ttsService.init();
     }
 
-    if (context.mounted) {
+    if (mounted) {
       await TtsHelpDialog.checkAndShowWarningForLanguage(
         context,
         _ttsService,
@@ -521,7 +521,7 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
       ),
     );
 
-    if (result == true && mounted) {
+    if (result == true && context.mounted) {
       // AI generation succeeded, navigate to draft review
       Navigator.push(
         context,
@@ -629,7 +629,7 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
     final result = await excelService.pickAndImportExcel(
         deck, flashcardProvider.flashcards);
 
-    if (!mounted) return;
+    if (!context.mounted) return;
 
     if (result == null) {
       // User cancelled or error occurred
@@ -658,7 +658,7 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
           ],
         ),
       );
-      if (continueImport != true) return;
+      if (continueImport != true || !context.mounted) return;
     }
 
     if (result.totalCards == 0 && result.errors.isEmpty) {
@@ -733,7 +733,7 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
       ),
     );
 
-    if (confirmed != true || result.totalCards == 0) return;
+    if (confirmed != true || result.totalCards == 0 || !context.mounted) return;
 
     // Import/Update cards
     showDialog(
@@ -773,7 +773,7 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
       }
       await _refreshDeck();
 
-      if (!mounted) return;
+      if (!context.mounted) return;
       Navigator.pop(context); // Close loading
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -785,7 +785,7 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
     } catch (e) {
       // Earlier rows may already be committed when a later row fails.
       await _refreshDeck();
-      if (!mounted) return;
+      if (!context.mounted) return;
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -813,7 +813,7 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
       final filePath = await excelService.exportDeckToExcel(
           deck, flashcardProvider.flashcards,
           locale: locale);
-      if (!mounted) return;
+      if (!context.mounted) return;
       Navigator.pop(context); // Close loading
 
       if (filePath != null) {
@@ -829,7 +829,7 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
         );
       }
     } on ExcelFileInUseException {
-      if (!mounted) return;
+      if (!context.mounted) return;
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -838,7 +838,7 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
         ),
       );
     } catch (e) {
-      if (!mounted) return;
+      if (!context.mounted) return;
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('${l10n.error}: $e')),

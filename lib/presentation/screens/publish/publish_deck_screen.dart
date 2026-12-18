@@ -389,7 +389,7 @@ class _PublishDeckScreenState extends State<PublishDeckScreen> {
 
     final success = await provider.publishDeck(widget.deckId, authorName: displayName);
 
-    if (success && mounted) {
+    if (success && context.mounted) {
       // Refresh local deck to update isPublished status
       context.read<DeckProvider>().loadDecks();
 
