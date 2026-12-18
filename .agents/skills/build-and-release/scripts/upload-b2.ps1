@@ -278,13 +278,15 @@ if ($HasApk) {
     }
 
     $ApkUrl = "$CdnBase/$ApkKey"
-    Write-Success "APK -> $ApkUrl"
+    $ApkSha256 = (Get-FileHash -Path $ApkItem.FullName -Algorithm SHA256).Hash.ToLower()
+    Write-Success "APK -> $ApkUrl (sha256: $ApkSha256)"
 
     $AssetsList += [ordered]@{
         name                 = $ApkName
         browser_download_url = $ApkUrl
         size                 = $ApkItem.Length
         content_type         = "application/vnd.android.package-archive"
+        sha256               = $ApkSha256
     }
 }
 
@@ -311,13 +313,15 @@ if ($HasZip) {
     }
 
     $ZipUrl = "$CdnBase/$ZipKey"
-    Write-Success "ZIP -> $ZipUrl"
+    $ZipSha256 = (Get-FileHash -Path $ZipItem.FullName -Algorithm SHA256).Hash.ToLower()
+    Write-Success "ZIP -> $ZipUrl (sha256: $ZipSha256)"
 
     $AssetsList += [ordered]@{
         name                 = $ZipName
         browser_download_url = $ZipUrl
         size                 = $ZipItem.Length
         content_type         = "application/zip"
+        sha256               = $ZipSha256
     }
 }
 

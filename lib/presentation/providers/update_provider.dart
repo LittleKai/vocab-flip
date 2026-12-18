@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../data/models/app_version.dart';
 import '../../data/repositories/update_repository.dart';
 import '../../data/services/update_download_service.dart';
+import '../../data/services/update_install_service.dart';
 import '../../data/local/preferences/app_preferences.dart';
 
 const _vocabReleaseMetadataUrl =
@@ -25,7 +26,18 @@ enum UpdateState {
 class UpdateProvider extends ChangeNotifier {
   late UpdateRepository _repository;
   late AppPreferences _preferences;
+  final UpdateInstallService _installService;
+  final UpdateRepository? _injectedRepository;
+  final void Function(int code) _exitProcess;
   bool _initialized = false;
+
+  UpdateProvider({
+    UpdateInstallService? installService,
+    UpdateRepository? repository,
+    void Function(int code)? exitProcess,
+  })  : _installService = installService ?? UpdateInstallService(),
+        _injectedRepository = repository,
+        _exitProcess = exitProcess ?? exit;
 
   UpdateState _state = UpdateState.idle;
   AppVersion? _availableUpdate;
@@ -76,10 +88,12 @@ class UpdateProvider extends ChangeNotifier {
     if (_initialized) return; // Already initialized
 
     _preferences = preferences;
-    _repository = UpdateRepository(
-      metadataUrl: _vocabReleaseMetadataUrl,
-      preferences: preferences,
-    );
+    _repository = _injectedRepository ??
+        UpdateRepository(
+          metadataUrl: _vocabReleaseMetadataUrl,
+          preferences: preferences,
+          installService: _installService,
+        );
 
     // Load current version from package info
     _currentVersion = await UpdateRepository.getCurrentVersion();
@@ -134,6 +148,13 @@ class UpdateProvider extends ChangeNotifier {
     if (_availableUpdate == null) return false;
     if (_state == UpdateState.downloading) return false;
 
+    if (_availableUpdate!.downloadUrl.isEmpty) {
+      _state = UpdateState.error;
+      _error = 'No trusted update download URL available';
+      notifyListeners();
+      return false;
+    }
+
     _state = UpdateState.downloading;
     _downloadProgress = null;
     _error = null;
@@ -168,7 +189,7 @@ class UpdateProvider extends ChangeNotifier {
     }
   }
 
-  /// Extract the downloaded update
+  /// Extract and verify the downloaded update (pre-extraction SHA-256 + Zip-Slip + runtime check)
   Future<bool> _extractUpdate() async {
     if (_downloadedFilePath == null) return false;
 
@@ -176,16 +197,20 @@ class UpdateProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      _extractedPath = await _repository.extractUpdate(_downloadedFilePath!);
+      _extractedPath = await _installService.extractUpdate(
+        _downloadedFilePath!,
+        expectedSha256: _availableUpdate?.sha256,
+      );
 
       if (_extractedPath == null) {
         _state = UpdateState.error;
-        _error = 'Failed to extract update';
+        _error = 'Failed to verify or extract update package';
+        await _repository.cleanup();
         notifyListeners();
         return false;
       }
 
-      // Verify the update
+      // Verify the extracted staging payload
       final isValid = await _repository.verifyUpdate(_extractedPath!);
       if (!isValid) {
         _state = UpdateState.error;
@@ -214,11 +239,22 @@ class UpdateProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
+      // Pre-exit write permission check: abort cleanly without exiting if unwritable
+      final isWritable = await _installService.canWriteToAppDirectory();
+      if (!isWritable) {
+        _state = UpdateState.error;
+        _error =
+            'Cannot write to application directory. Please run as administrator or reinstall in a writable folder.';
+        notifyListeners();
+        return false;
+      }
+
       final success = await _repository.installAndRestart(_extractedPath!);
 
       if (success) {
         // Exit the app - the update script will restart it
-        exit(0);
+        _exitProcess(0);
+        return true;
       } else {
         _state = UpdateState.error;
         _error = 'Failed to install update';

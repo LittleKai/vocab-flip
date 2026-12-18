@@ -4,6 +4,33 @@ import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as path;
 
+/// Trusted HTTPS hosts allowed for VocabFlip update downloads and redirects.
+const Set<String> kTrustedUpdateHosts = {
+  'cdn.giaiphapsangtao.com',
+  'github.com',
+  'objects.githubusercontent.com',
+  'release-assets.githubusercontent.com',
+};
+
+/// Returns true only if [uri] uses HTTPS on the standard port, contains no
+/// userinfo, and targets an explicitly allowlisted VocabFlip update host.
+bool isTrustedUpdateUri(Uri uri) {
+  if (uri.scheme.toLowerCase() != 'https') return false;
+  if (!uri.hasAuthority || uri.host.isEmpty) return false;
+  if (uri.userInfo.isNotEmpty) return false;
+  if (uri.hasPort && uri.port != 443) return false;
+  return kTrustedUpdateHosts.contains(uri.host.toLowerCase());
+}
+
+/// Convenience helper for validating a raw update URL string.
+bool isTrustedUpdateUrl(String rawUrl) {
+  final trimmed = rawUrl.trim();
+  if (trimmed.isEmpty) return false;
+  final uri = Uri.tryParse(trimmed);
+  if (uri == null) return false;
+  return isTrustedUpdateUri(uri);
+}
+
 /// Download progress information
 class DownloadProgress {
   final int downloadedBytes;
@@ -30,25 +57,111 @@ class DownloadProgress {
   }
 }
 
-/// Service to download update files with progress tracking
+/// Service to download update files with progress tracking and strict
+/// HTTPS + host allowlist enforcement across redirects.
 class UpdateDownloadService {
-  final http.Client? _client;
+  static const int maxRedirects = 5;
+  static const Set<int> _redirectStatusCodes = {301, 302, 303, 307, 308};
 
-  UpdateDownloadService({http.Client? client}) : _client = client;
+  final http.Client? _client;
+  final Future<Directory> Function()? _tempDirProvider;
+
+  UpdateDownloadService({
+    http.Client? client,
+    Future<Directory> Function()? tempDirProvider,
+  })  : _client = client,
+        _tempDirProvider = tempDirProvider;
 
   http.Client get client => _client ?? http.Client();
 
-  /// Download a file from URL to temp directory with progress callback
-  /// Returns the path to the downloaded file, or null if failed
+  /// Download a file from URL to temp directory with progress callback.
+  /// Validates the initial URL and every redirect target against
+  /// [isTrustedUpdateUri]. Returns the path to the downloaded file, or null.
   Future<String?> downloadUpdate(
     String url, {
     required void Function(DownloadProgress progress) onProgress,
     void Function(String error)? onError,
   }) async {
+    final ownedClient = _client == null ? http.Client() : null;
+    final activeClient = _client ?? ownedClient!;
+
     try {
-      // Get temp directory
-      final tempDir = await getTemporaryDirectory();
-      final fileName = path.basename(Uri.parse(url).path);
+      final initialUri = Uri.tryParse(url.trim());
+      if (initialUri == null || !isTrustedUpdateUri(initialUri)) {
+        final error = 'Untrusted update URL: $url';
+        debugPrint('UpdateDownloadService: $error');
+        onError?.call(error);
+        return null;
+      }
+
+      // Manually follow redirects (max 5 hops) so every hop is allowlist-checked.
+      Uri currentUri = initialUri;
+      http.StreamedResponse? finalResponse;
+
+      for (int hop = 0; hop <= maxRedirects; hop++) {
+        final request = http.Request('GET', currentUri)
+          ..followRedirects = false
+          ..maxRedirects = 0;
+        request.headers['User-Agent'] = 'VocabFlip-App';
+
+        final response = await activeClient.send(request);
+
+        if (_redirectStatusCodes.contains(response.statusCode)) {
+          await response.stream.drain<void>();
+
+          if (hop >= maxRedirects) {
+            const error = 'Too many redirects while downloading update';
+            debugPrint('UpdateDownloadService: $error');
+            onError?.call(error);
+            return null;
+          }
+
+          final location = response.headers['location']?.trim();
+          if (location == null || location.isEmpty) {
+            const error = 'Redirect response missing Location header';
+            debugPrint('UpdateDownloadService: $error');
+            onError?.call(error);
+            return null;
+          }
+
+          final nextUri = currentUri.resolve(location);
+          if (!isTrustedUpdateUri(nextUri)) {
+            final error = 'Untrusted redirect target: $nextUri';
+            debugPrint('UpdateDownloadService: $error');
+            onError?.call(error);
+            return null;
+          }
+
+          currentUri = nextUri;
+          continue;
+        }
+
+        finalResponse = response;
+        break;
+      }
+
+      if (finalResponse == null) {
+        const error = 'Download failed: no final response';
+        debugPrint('UpdateDownloadService: $error');
+        onError?.call(error);
+        return null;
+      }
+
+      if (finalResponse.statusCode != 200) {
+        await finalResponse.stream.drain<void>();
+        final error = 'Download failed: HTTP ${finalResponse.statusCode}';
+        debugPrint('UpdateDownloadService: $error');
+        onError?.call(error);
+        return null;
+      }
+
+      // Get temp directory and sanitize file name from the initial URL.
+      final tempDir = await (_tempDirProvider ?? getTemporaryDirectory)();
+      final rawFileName = path.basename(initialUri.path);
+      final fileName =
+          (rawFileName.isEmpty || rawFileName == '.' || rawFileName == '..')
+              ? 'vocabflip_update.zip'
+              : rawFileName;
       final filePath = path.join(tempDir.path, 'vocabflip_update', fileName);
 
       // Create directory if needed
@@ -57,20 +170,7 @@ class UpdateDownloadService {
         await dir.create(recursive: true);
       }
 
-      // Start download with streaming
-      final request = http.Request('GET', Uri.parse(url));
-      request.headers['User-Agent'] = 'VocabFlip-App';
-
-      final response = await client.send(request);
-
-      if (response.statusCode != 200) {
-        final error = 'Download failed: HTTP ${response.statusCode}';
-        debugPrint('UpdateDownloadService: $error');
-        onError?.call(error);
-        return null;
-      }
-
-      final totalBytes = response.contentLength ?? 0;
+      final totalBytes = finalResponse.contentLength ?? 0;
       int downloadedBytes = 0;
       DateTime lastSpeedUpdate = DateTime.now();
       int lastBytes = 0;
@@ -81,7 +181,7 @@ class UpdateDownloadService {
       final sink = file.openWrite();
 
       try {
-        await for (final chunk in response.stream) {
+        await for (final chunk in finalResponse.stream) {
           sink.add(chunk);
           downloadedBytes += chunk.length;
 
@@ -120,13 +220,15 @@ class UpdateDownloadService {
       debugPrint('UpdateDownloadService: $error');
       onError?.call(error);
       return null;
+    } finally {
+      ownedClient?.close();
     }
   }
 
   /// Clean up old update files
   Future<void> cleanupOldUpdates() async {
     try {
-      final tempDir = await getTemporaryDirectory();
+      final tempDir = await (_tempDirProvider ?? getTemporaryDirectory)();
       final updateDir = Directory(path.join(tempDir.path, 'vocabflip_update'));
 
       if (await updateDir.exists()) {

@@ -1,9 +1,18 @@
+import '../services/update_download_service.dart';
+
+final RegExp _sha256HexPattern = RegExp(r'^[a-fA-F0-9]{64}$');
+
+/// Returns true if [value] is a valid 64-character hexadecimal SHA-256 digest.
+bool isValidSha256Hex(String value) => _sha256HexPattern.hasMatch(value.trim());
+
 /// Model representing an app version from release metadata.
 class AppVersion {
   final String version;
   final int buildNumber;
   final String downloadUrl;
   final String apkDownloadUrl;
+  final String? sha256;
+  final String? apkSha256;
   final Map<String, String> releaseNotes;
   final DateTime publishedAt;
   final bool isMandatory;
@@ -13,6 +22,8 @@ class AppVersion {
     required this.buildNumber,
     required this.downloadUrl,
     this.apkDownloadUrl = '',
+    this.sha256,
+    this.apkSha256,
     required this.releaseNotes,
     required this.publishedAt,
     this.isMandatory = false,
@@ -60,6 +71,32 @@ class AppVersion {
     return releaseNotes[locale] ?? releaseNotes['en'] ?? '';
   }
 
+  static String? _parseOptionalSha256(Object? raw, String fieldName) {
+    if (raw == null) return null;
+    if (raw is! String) {
+      throw FormatException('$fieldName must be a 64-char hex string');
+    }
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) return null;
+    if (!isValidSha256Hex(trimmed)) {
+      throw FormatException('Invalid SHA-256 hex digest in $fieldName');
+    }
+    return trimmed.toLowerCase();
+  }
+
+  static String? _mergeSha256(
+    String? assetDigest,
+    String? topLevelDigest,
+    String label,
+  ) {
+    if (assetDigest != null &&
+        topLevelDigest != null &&
+        assetDigest != topLevelDigest) {
+      throw FormatException('Conflicting SHA-256 digests for $label');
+    }
+    return assetDigest ?? topLevelDigest;
+  }
+
   factory AppVersion.fromJson(Map<String, dynamic> json) {
     final tagName = json['tag_name'] as String? ?? 'v0.0.0';
     final body = json['body'] as String? ?? '';
@@ -78,41 +115,76 @@ class AppVersion {
     // Check if mandatory update (body contains [MANDATORY])
     final isMandatory = body.contains('[MANDATORY]');
 
-    // Find platform-specific assets
+    // Parse optional top-level SHA-256 fields (strict hex validation when present)
+    final topLevelWindowsSha256 =
+        _parseOptionalSha256(json['windows_sha256'], 'windows_sha256');
+    final topLevelAndroidSha256 =
+        _parseOptionalSha256(json['android_sha256'], 'android_sha256');
+
+    // Find platform-specific assets (only accepting allowlisted HTTPS URLs)
     String downloadUrl = '';
     String apkDownloadUrl = '';
+    String? windowsAssetSha256;
+    String? androidAssetSha256;
     final assets = json['assets'] as List<dynamic>? ?? [];
 
     for (final asset in assets) {
+      if (asset is! Map) continue;
       final name = asset['name'] as String? ?? '';
-      final url = asset['browser_download_url'] as String? ?? '';
+      final url = (asset['browser_download_url'] as String? ?? '').trim();
+      final assetSha = _parseOptionalSha256(asset['sha256'], 'assets[].sha256');
+
+      if (!isTrustedUpdateUrl(url)) {
+        continue;
+      }
 
       // Windows ZIP
-      if (name.toLowerCase().contains('windows') && name.endsWith('.zip')) {
+      if (name.toLowerCase().contains('windows') &&
+          name.toLowerCase().endsWith('.zip')) {
         downloadUrl = url;
+        windowsAssetSha256 = assetSha;
       }
       // Android APK
-      if (name.endsWith('.apk')) {
+      if (name.toLowerCase().endsWith('.apk')) {
         apkDownloadUrl = url;
+        androidAssetSha256 = assetSha;
       }
     }
 
-    // Fallback: try to find any ZIP for Windows
+    // Fallback: try to find any trusted ZIP for Windows
     if (downloadUrl.isEmpty) {
       for (final asset in assets) {
+        if (asset is! Map) continue;
         final name = asset['name'] as String? ?? '';
-        if (name.endsWith('.zip')) {
-          downloadUrl = asset['browser_download_url'] as String? ?? '';
+        final url = (asset['browser_download_url'] as String? ?? '').trim();
+        final assetSha =
+            _parseOptionalSha256(asset['sha256'], 'assets[].sha256');
+        if (name.toLowerCase().endsWith('.zip') && isTrustedUpdateUrl(url)) {
+          downloadUrl = url;
+          windowsAssetSha256 = assetSha;
           break;
         }
       }
     }
+
+    final resolvedWindowsSha256 = _mergeSha256(
+      windowsAssetSha256,
+      topLevelWindowsSha256,
+      'windows',
+    );
+    final resolvedAndroidSha256 = _mergeSha256(
+      androidAssetSha256,
+      topLevelAndroidSha256,
+      'android',
+    );
 
     return AppVersion(
       version: tagName,
       buildNumber: _parseBuildNumber(tagName),
       downloadUrl: downloadUrl,
       apkDownloadUrl: apkDownloadUrl,
+      sha256: resolvedWindowsSha256,
+      apkSha256: resolvedAndroidSha256,
       releaseNotes: releaseNotes,
       publishedAt: DateTime.tryParse(json['published_at'] as String? ?? '') ??
           DateTime.now(),
@@ -183,6 +255,8 @@ class AppVersion {
         'buildNumber': buildNumber,
         'downloadUrl': downloadUrl,
         'apkDownloadUrl': apkDownloadUrl,
+        'sha256': sha256,
+        'apkSha256': apkSha256,
         'releaseNotes': releaseNotes,
         'publishedAt': publishedAt.toIso8601String(),
         'isMandatory': isMandatory,

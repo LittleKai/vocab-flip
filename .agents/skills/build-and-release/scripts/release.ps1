@@ -32,6 +32,9 @@
 
 .PARAMETER SkipB2
     Skip the Backblaze B2 upload step (GitHub Release only).
+
+.PARAMETER SkipVerify
+    Skip the pre-publish artifact verification gate (verify-release-artifacts.ps1).
 #>
 
 param(
@@ -50,7 +53,9 @@ param(
 
     [switch]$SkipBuild,
 
-    [switch]$SkipB2
+    [switch]$SkipB2,
+
+    [switch]$SkipVerify
 )
 
 $ErrorActionPreference = "Stop"
@@ -196,6 +201,18 @@ Write-Host "Artifacts to upload:" -ForegroundColor Yellow
 foreach ($f in $Artifacts) {
     $Size = [math]::Round($f.Length / 1MB, 2)
     Write-Host "  - $($f.Name)  ($Size MB)"
+}
+
+if (-not $SkipVerify) {
+    $VerifyScript = Join-Path $PSScriptRoot "verify-release-artifacts.ps1"
+    if (Test-Path $VerifyScript -PathType Leaf) {
+        Write-Step "Running pre-publish artifact verification gate"
+        & $VerifyScript -Version $SemVer -Targets $Targets
+        if ($LASTEXITCODE -ne 0) {
+            Write-Err "Pre-publish artifact verification failed! Fix issues or pass -SkipVerify to override."
+            exit 1
+        }
+    }
 }
 
 # --- Push current branch to origin ---
