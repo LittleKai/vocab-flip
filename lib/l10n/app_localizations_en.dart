@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2117,4 +2118,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playStrokeOrder => 'Stroke Order';
+
+  @override
+  String get syncQueueTitle => 'Offline Sync';
+
+  @override
+  String get syncingChanges => 'Syncing...';
+
+  @override
+  String syncPendingCount(int count) {
+    return '$count pending';
+  }
+
+  @override
+  String syncFailedCount(int count) {
+    return '$count sync failed';
+  }
+
+  @override
+  String get syncPaused => 'Sync paused';
+
+  @override
+  String syncPendingSummary(int count) {
+    return '$count offline changes waiting to sync';
+  }
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String syncFailedItemsTitle(int count) {
+    return 'Failed sync items ($count)';
+  }
+
+  @override
+  String get syncFailedItemsSubtitle =>
+      'These changes could not be synced automatically. Retry or discard them to clear the queue.';
+
+  @override
+  String get syncEntityDeck => 'Deck';
+
+  @override
+  String get syncEntityFlashcard => 'Flashcard';
+
+  @override
+  String get syncOpCreate => 'Create';
+
+  @override
+  String get syncOpUpdate => 'Update';
+
+  @override
+  String get syncOpDelete => 'Delete';
+
+  @override
+  String get syncUnknownError => 'Sync failed with an unknown error';
+
+  @override
+  String syncRetryAttempts(int count) {
+    return 'Attempts: $count';
+  }
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String syncLastErrorLabel(String error) {
+    return 'Last sync error: $error';
+  }
 }

@@ -63,7 +63,7 @@ import 'app_localizations_vi.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -78,24 +78,21 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('vi')
+    Locale('vi'),
   ];
 
   /// No description provided for @appTitle.
@@ -4051,6 +4048,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stroke Order'**
   String get playStrokeOrder;
+
+  /// No description provided for @syncQueueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline Sync'**
+  String get syncQueueTitle;
+
+  /// No description provided for @syncingChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing...'**
+  String get syncingChanges;
+
+  /// No description provided for @syncPendingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pending'**
+  String syncPendingCount(int count);
+
+  /// No description provided for @syncFailedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sync failed'**
+  String syncFailedCount(int count);
+
+  /// No description provided for @syncPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync paused'**
+  String get syncPaused;
+
+  /// No description provided for @syncPendingSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} offline changes waiting to sync'**
+  String syncPendingSummary(int count);
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @syncFailedItemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed sync items ({count})'**
+  String syncFailedItemsTitle(int count);
+
+  /// No description provided for @syncFailedItemsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'These changes could not be synced automatically. Retry or discard them to clear the queue.'**
+  String get syncFailedItemsSubtitle;
+
+  /// No description provided for @syncEntityDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Deck'**
+  String get syncEntityDeck;
+
+  /// No description provided for @syncEntityFlashcard.
+  ///
+  /// In en, this message translates to:
+  /// **'Flashcard'**
+  String get syncEntityFlashcard;
+
+  /// No description provided for @syncOpCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get syncOpCreate;
+
+  /// No description provided for @syncOpUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get syncOpUpdate;
+
+  /// No description provided for @syncOpDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get syncOpDelete;
+
+  /// No description provided for @syncUnknownError.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed with an unknown error'**
+  String get syncUnknownError;
+
+  /// No description provided for @syncRetryAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempts: {count}'**
+  String syncRetryAttempts(int count);
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @syncLastErrorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sync error: {error}'**
+  String syncLastErrorLabel(String error);
 }
 
 class _AppLocalizationsDelegate
@@ -4080,8 +4185,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

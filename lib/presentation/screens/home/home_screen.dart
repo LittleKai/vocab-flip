@@ -6,12 +6,15 @@ import 'package:provider/provider.dart';
 import 'package:vocabflip/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/deck_navigation.dart';
+import '../../../data/auth/alpha_auth_session.dart';
 import '../../../data/models/deck.dart';
 import '../../providers/deck_provider.dart';
 import '../../providers/settings_provider.dart';
+import '../../providers/sync_provider.dart';
 import '../../providers/update_provider.dart';
 import '../../widgets/dialogs/update_dialog.dart';
 import '../../widgets/common/responsive_grid.dart';
+import '../../widgets/sync/sync_badge.dart';
 import 'package:curved_labeled_navigation_bar/curved_navigation_bar.dart';
 import 'package:curved_labeled_navigation_bar/curved_navigation_bar_item.dart';
 import '../../widgets/stats/study_heatmap.dart';
@@ -30,22 +33,58 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   int _currentIndex = 0;
   bool _checkedForUpdates = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    AlphaAuthSession().addListener(_onAuthSessionChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initializeAndCheckUpdates();
     });
+  }
+
+  @override
+  void dispose() {
+    AlphaAuthSession().removeListener(_onAuthSessionChanged);
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _triggerSyncDrain();
+    }
+  }
+
+  void _onAuthSessionChanged() {
+    if (kIsWeb || !mounted) return;
+    if (AlphaAuthSession().isAuthenticated) {
+      _triggerSyncDrain();
+    } else {
+      context.read<SyncProvider>().refreshQueueHealth();
+    }
+  }
+
+  void _triggerSyncDrain() {
+    if (kIsWeb || !mounted) return;
+    if (!AlphaAuthSession().isAuthenticated) return;
+    final syncProvider = context.read<SyncProvider>();
+    syncProvider.refreshQueueHealth();
+    syncProvider.drainPendingQueue();
   }
 
   Future<void> _initializeAndCheckUpdates() async {
     if (!mounted) return;
     // Load decks
     context.read<DeckProvider>().loadDecks();
+
+    // Drain any queued offline changes on startup when authenticated
+    _triggerSyncDrain();
 
     // Load settings first (required for update check)
     await context.read<SettingsProvider>().loadSettings();
@@ -385,6 +424,19 @@ class _HomeTab extends StatelessWidget {
             ],
           ),
         ),
+        if (!kIsWeb)
+          Consumer<SyncProvider>(
+            builder: (context, syncProvider, _) {
+              return SyncHealthBadge(
+                pendingCount: syncProvider.pendingQueueCount,
+                quarantinedCount: syncProvider.quarantinedCount,
+                isSyncing: syncProvider.isDrainingQueue,
+                hasError: syncProvider.lastSyncError != null,
+                onTap: () =>
+                    Navigator.pushNamed(context, '/sync-notifications'),
+              );
+            },
+          ),
         _HeroMetricChip(
           icon: Icons.local_fire_department_rounded,
           label: l10n.dayStreak(settings.streak),

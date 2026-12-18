@@ -278,6 +278,224 @@ void main() {
     expect(queue.deleted, isEmpty);
     provider.dispose();
   });
+
+  test('drains >100 items across multiple batches and advances cursor once done',
+      () async {
+    AlphaAuthSession().setUser(userId: 'A');
+    final items = List.generate(235, (i) => _item('deck-$i', owner: 'A'));
+    final queue = _Queue(items);
+    final adapter = _Adapter(status: 200);
+    final service = SyncQueueService(
+      syncQueueDao: queue,
+      dio: Dio()..httpClientAdapter = adapter,
+    );
+
+    final summary = await service.syncPendingItems();
+
+    expect(summary.pushedCount, 235);
+    expect(summary.remainingPendingCount, 0);
+    expect(summary.quarantinedCount, 0);
+    expect(summary.stoppedByTransientError, isFalse);
+    expect(queue.deleted.length, 235);
+    expect(adapter.requests.length, 235);
+    expect(queue.getPendingCalls, greaterThanOrEqualTo(3));
+    expect(AppPreferences().lastSyncCursor, isNotNull);
+  });
+
+  test('batch safety cap stops cleanly without advancing cursor when items remain',
+      () async {
+    AlphaAuthSession().setUser(userId: 'A');
+    final items = List.generate(25, (i) => _item('deck-$i', owner: 'A'));
+    final queue = _Queue(items);
+    final adapter = _Adapter(status: 200);
+    final service = SyncQueueService(
+      syncQueueDao: queue,
+      dio: Dio()..httpClientAdapter = adapter,
+      batchSize: 10,
+      maxBatchesPerDrain: 2,
+    );
+
+    final summary = await service.syncPendingItems();
+
+    expect(summary.pushedCount, 20);
+    expect(summary.remainingPendingCount, 5);
+    expect(summary.stoppedByTransientError, isFalse);
+    expect(AppPreferences().lastSyncCursor, isNull);
+  });
+
+  test(
+      'poison-pill 404/400 item is quarantined, blocks same entity ops, and unrelated entities continue',
+      () async {
+    AlphaAuthSession().setUser(userId: 'A');
+    final queue = _Queue([
+      SyncQueueItem(
+        id: 'bad-deck-create',
+        entityType: 'deck',
+        entityId: 'bad-deck',
+        operation: 'CREATE',
+        payload: jsonEncode({
+          'id': 'bad-deck',
+          'name': 'Bad Deck',
+          SyncQueueDao.ownerKey: 'A',
+          SyncQueueDao.retryCountKey: 0,
+        }),
+      ),
+      SyncQueueItem(
+        id: 'bad-deck-update',
+        entityType: 'deck',
+        entityId: 'bad-deck',
+        operation: 'UPDATE',
+        payload: jsonEncode({
+          'id': 'bad-deck',
+          'name': 'Bad Deck Updated',
+          SyncQueueDao.ownerKey: 'A',
+        }),
+      ),
+      SyncQueueItem(
+        id: 'bad-deck-card-create',
+        entityType: 'flashcard',
+        entityId: 'card-in-bad-deck',
+        operation: 'CREATE',
+        payload: jsonEncode({
+          'id': 'card-in-bad-deck',
+          'deck_id': 'bad-deck',
+          'front': 'blocked',
+          SyncQueueDao.ownerKey: 'A',
+        }),
+      ),
+      _item('good-deck-1', owner: 'A'),
+      _item('good-deck-2', owner: 'A'),
+    ]);
+    final adapter = _ConditionalAdapter((options) {
+      if (options.data is Map && options.data['id'] == 'bad-deck') {
+        return ResponseBody.fromString(
+          jsonEncode({'message': 'Invalid deck payload'}),
+          400,
+          headers: {
+            Headers.contentTypeHeader: ['application/json']
+          },
+        );
+      }
+      return ResponseBody.fromString('{}', 200);
+    });
+    final service = SyncQueueService(
+      syncQueueDao: queue,
+      dio: Dio()..httpClientAdapter = adapter,
+    );
+
+    final summary = await service.syncPendingItems();
+
+    expect(summary.pushedCount, 2);
+    expect(summary.quarantinedCount, 1);
+    expect(summary.remainingPendingCount, 2); // bad-deck-update + bad-deck-card-create
+    expect(summary.stoppedByTransientError, isFalse);
+    expect(queue.deleted, ['good-deck-1', 'good-deck-2']);
+    expect((await queue.getQuarantinedItems()).map((e) => e.id),
+        ['bad-deck-create']);
+    // Blocked follow-up ops were NOT dispatched to backend
+    expect(
+      adapter.requests.map((r) => (r.data as Map)['id']),
+      ['bad-deck', 'good-deck-1', 'good-deck-2'],
+    );
+    // All internal _sync_* metadata keys are stripped from outgoing payloads
+    expect(
+      adapter.requests.every((r) =>
+          !(r.data as Map).keys.any((k) => k.toString().startsWith('_sync_'))),
+      isTrue,
+    );
+    // Cursor must not advance while dependent pending items remain
+    expect(AppPreferences().lastSyncCursor, isNull);
+  });
+
+  test('transient 500/timeout stops drain without quarantining items', () async {
+    AlphaAuthSession().setUser(userId: 'A');
+    final queue = _Queue([_item('one', owner: 'A'), _item('two', owner: 'A')]);
+    final adapter = _ConditionalAdapter((options) {
+      throw DioException(
+        requestOptions: options,
+        type: DioExceptionType.connectionTimeout,
+      );
+    });
+    final service = SyncQueueService(
+      syncQueueDao: queue,
+      dio: Dio()..httpClientAdapter = adapter,
+    );
+
+    final summary = await service.syncPendingItems();
+
+    expect(summary.pushedCount, 0);
+    expect(summary.quarantinedCount, 0);
+    expect(summary.remainingPendingCount, 2);
+    expect(summary.stoppedByTransientError, isTrue);
+    expect(await queue.getQuarantinedItems(), isEmpty);
+    expect(adapter.requests.length, 1);
+    expect(AppPreferences().lastSyncCursor, isNull);
+  });
+
+  test('SyncProvider retries and discards quarantined items cleanly', () async {
+    AlphaAuthSession().setUser(userId: 'A');
+    var failBadDeck = true;
+    final queue = _Queue([
+      SyncQueueItem(
+        id: 'q-1',
+        entityType: 'deck',
+        entityId: 'deck-retry',
+        operation: 'CREATE',
+        payload: jsonEncode({
+          'id': 'deck-retry',
+          'name': 'Retry Deck',
+          SyncQueueDao.ownerKey: 'A',
+        }),
+      ),
+      SyncQueueItem(
+        id: 'q-2',
+        entityType: 'deck',
+        entityId: 'deck-discard',
+        operation: 'UPDATE',
+        payload: jsonEncode({
+          'id': 'deck-discard',
+          'name': 'Discard Deck',
+          SyncQueueDao.ownerKey: 'A',
+        }),
+      ),
+    ]);
+    final adapter = _ConditionalAdapter((options) {
+      final id = options.data is Map ? options.data['id'] : null;
+      if (id == 'deck-retry' && failBadDeck) {
+        return ResponseBody.fromString('{"message":"Not found"}', 404, headers: {
+          Headers.contentTypeHeader: ['application/json']
+        });
+      }
+      if (id == 'deck-discard') {
+        return ResponseBody.fromString('{"message":"Gone"}', 404, headers: {
+          Headers.contentTypeHeader: ['application/json']
+        });
+      }
+      return ResponseBody.fromString('{}', 200);
+    });
+    final provider = SyncProvider(
+      syncQueueService: SyncQueueService(
+        syncQueueDao: queue,
+        dio: Dio()..httpClientAdapter = adapter,
+      ),
+    );
+
+    await provider.drainPendingQueue(force: true);
+    expect(provider.quarantinedCount, 2);
+    expect(provider.pendingQueueCount, 0);
+
+    // Retry q-1 after backend issue is fixed
+    failBadDeck = false;
+    await provider.retryQuarantinedItem('q-1');
+    expect(queue.deleted, ['q-1']);
+    expect(provider.quarantinedItems.map((e) => e.id), ['q-2']);
+
+    // Discard q-2 permanently
+    await provider.discardQuarantinedItem('q-2');
+    expect(provider.quarantinedItems, isEmpty);
+    expect(provider.pendingQueueCount, 0);
+    provider.dispose();
+  });
 }
 
 SyncQueueItem _item(String id, {String? owner}) => SyncQueueItem(
@@ -388,15 +606,107 @@ class _LostResponseAdapter implements HttpClientAdapter {
 class _Queue extends SyncQueueDao {
   final List<SyncQueueItem> items;
   final deleted = <String>[];
+  int getPendingCalls = 0;
   _Queue(this.items);
+
   @override
-  Future<List<SyncQueueItem>> getPendingItems({int limit = 100}) async =>
-      items.where((item) => !deleted.contains(item.id)).toList();
+  Future<List<SyncQueueItem>> getPendingItems({int limit = 100}) async {
+    getPendingCalls++;
+    return items
+        .where((item) =>
+            !deleted.contains(item.id) && !SyncQueueDao.isQuarantined(item))
+        .take(limit)
+        .toList();
+  }
+
+  @override
+  Future<List<SyncQueueItem>> getQuarantinedItems() async {
+    final owner = AlphaAuthSession().userId;
+    if (owner == null || owner.isEmpty) return [];
+    return items.where((item) {
+      if (deleted.contains(item.id)) return false;
+      final payload = SyncQueueDao.decodePayload(item.payload);
+      return payload[SyncQueueDao.ownerKey] == owner &&
+          payload[SyncQueueDao.quarantinedKey] == true;
+    }).toList();
+  }
+
+  @override
+  Future<int> getPendingCount() async {
+    final owner = AlphaAuthSession().userId;
+    if (owner == null || owner.isEmpty) return 0;
+    return items.where((item) {
+      if (deleted.contains(item.id)) return false;
+      final payload = SyncQueueDao.decodePayload(item.payload);
+      return payload[SyncQueueDao.ownerKey] == owner &&
+          payload[SyncQueueDao.quarantinedKey] != true;
+    }).length;
+  }
+
+  @override
+  Future<void> markQuarantined(String id, String errorMessage) async {
+    final idx = items.indexWhere((item) => item.id == id);
+    if (idx < 0) return;
+    final current = items[idx];
+    final data = SyncQueueDao.decodePayload(current.payload);
+    data[SyncQueueDao.quarantinedKey] = true;
+    data[SyncQueueDao.errorKey] = errorMessage;
+    data[SyncQueueDao.failedAtKey] = DateTime.now().toIso8601String();
+    data[SyncQueueDao.retryCountKey] =
+        ((data[SyncQueueDao.retryCountKey] as num?)?.toInt() ?? 0) + 1;
+    items[idx] = SyncQueueItem(
+      id: current.id,
+      entityType: current.entityType,
+      entityId: current.entityId,
+      operation: current.operation,
+      payload: jsonEncode(data),
+      createdAt: current.createdAt,
+    );
+  }
+
+  @override
+  Future<void> retryQuarantinedItem(String id) async {
+    final idx = items.indexWhere((item) => item.id == id);
+    if (idx < 0) return;
+    final current = items[idx];
+    final data = SyncQueueDao.decodePayload(current.payload);
+    data.remove(SyncQueueDao.quarantinedKey);
+    data.remove(SyncQueueDao.errorKey);
+    data.remove(SyncQueueDao.failedAtKey);
+    items[idx] = SyncQueueItem(
+      id: current.id,
+      entityType: current.entityType,
+      entityId: current.entityId,
+      operation: current.operation,
+      payload: jsonEncode(data),
+      createdAt: current.createdAt,
+    );
+  }
+
+  @override
+  Future<int> discardQuarantinedItem(String id) => delete(id);
+
   @override
   Future<int> delete(String id) async {
     deleted.add(id);
     return 1;
   }
+}
+
+class _ConditionalAdapter implements HttpClientAdapter {
+  final ResponseBody Function(RequestOptions options) handler;
+  final requests = <RequestOptions>[];
+  _ConditionalAdapter(this.handler);
+
+  @override
+  Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? stream,
+      Future<void>? cancel) async {
+    requests.add(options);
+    return handler(options);
+  }
+
+  @override
+  void close({bool force = false}) {}
 }
 
 class _Adapter implements HttpClientAdapter {

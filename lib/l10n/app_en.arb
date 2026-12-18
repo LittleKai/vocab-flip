@@ -1013,5 +1013,65 @@
   "noteInstructionsDesc": "e.g., Add synonyms, grammar points, or politeness levels",
   "unpublishLocalMissingWarning": "This deck does not exist on your local device. If you unpublish it, you will lose it permanently. We recommend importing it back to your device first. Do you still want to unpublish?",
   "localCopyMissing": "Local Copy Missing",
-  "playStrokeOrder": "Stroke Order"
+  "playStrokeOrder": "Stroke Order",
+  "syncQueueTitle": "Offline Sync",
+  "syncingChanges": "Syncing...",
+  "syncPendingCount": "{count} pending",
+  "@syncPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncFailedCount": "{count} sync failed",
+  "@syncFailedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncPaused": "Sync paused",
+  "syncPendingSummary": "{count} offline changes waiting to sync",
+  "@syncPendingSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncNow": "Sync now",
+  "syncFailedItemsTitle": "Failed sync items ({count})",
+  "@syncFailedItemsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncFailedItemsSubtitle": "These changes could not be synced automatically. Retry or discard them to clear the queue.",
+  "syncEntityDeck": "Deck",
+  "syncEntityFlashcard": "Flashcard",
+  "syncOpCreate": "Create",
+  "syncOpUpdate": "Update",
+  "syncOpDelete": "Delete",
+  "syncUnknownError": "Sync failed with an unknown error",
+  "syncRetryAttempts": "Attempts: {count}",
+  "@syncRetryAttempts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discard": "Discard",
+  "syncLastErrorLabel": "Last sync error: {error}",
+  "@syncLastErrorLabel": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

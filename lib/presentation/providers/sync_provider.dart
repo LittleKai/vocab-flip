@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
+import '../../data/auth/alpha_auth_session.dart';
 import '../../data/models/imported_deck_link.dart';
 import '../../data/models/sync_notification.dart';
+import '../../data/models/sync_queue_item.dart';
 import '../../data/models/public_deck.dart';
 import '../../data/repositories/public_library_repository.dart';
 import '../../data/services/sync_queue_service.dart';
@@ -38,6 +40,8 @@ class SyncProvider extends ChangeNotifier {
       : _repository = repository ?? PublicLibraryRepository(),
         _syncQueueService = syncQueueService ?? SyncQueueService();
 
+  static const Duration drainDebounceDuration = Duration(seconds: 5);
+
   // State
   SyncState _state = SyncState.idle;
   List<DeckUpdate> _availableUpdates = [];
@@ -45,6 +49,11 @@ class SyncProvider extends ChangeNotifier {
   int _unreadCount = 0;
   String? _error;
   String? _syncingDeckId;
+  int _pendingQueueCount = 0;
+  List<SyncQueueItem> _quarantinedItems = [];
+  String? _lastSyncError;
+  bool _isDrainingQueue = false;
+  DateTime? _lastDrainAttemptAt;
 
   // Getters
   SyncState get state => _state;
@@ -56,6 +65,100 @@ class SyncProvider extends ChangeNotifier {
   String? get syncingDeckId => _syncingDeckId;
   bool get isChecking => _state == SyncState.checking;
   bool get isSyncing => _state == SyncState.syncing;
+  int get pendingQueueCount => _pendingQueueCount;
+  List<SyncQueueItem> get quarantinedItems =>
+      List.unmodifiable(_quarantinedItems);
+  int get quarantinedCount => _quarantinedItems.length;
+  String? get lastSyncError => _lastSyncError;
+  bool get isDrainingQueue => _isDrainingQueue;
+
+  /// Refresh local offline queue pending and quarantined counts for current owner.
+  Future<void> refreshQueueHealth() async {
+    if (kIsWeb || !AlphaAuthSession().isAuthenticated) {
+      if (_pendingQueueCount != 0 ||
+          _quarantinedItems.isNotEmpty ||
+          _lastSyncError != null) {
+        _pendingQueueCount = 0;
+        _quarantinedItems = [];
+        _lastSyncError = null;
+        notifyListeners();
+      }
+      return;
+    }
+
+    try {
+      _pendingQueueCount = await _syncQueueService.getPendingCount();
+      _quarantinedItems = await _syncQueueService.getQuarantinedItems();
+      notifyListeners();
+    } catch (e) {
+      debugPrint('Error refreshing sync queue health: $e');
+    }
+  }
+
+  /// Drain pending offline queue items (debounced unless [force] is true).
+  Future<SyncDrainSummary?> drainPendingQueue({bool force = false}) async {
+    if (kIsWeb || !AlphaAuthSession().isAuthenticated) {
+      await refreshQueueHealth();
+      return null;
+    }
+    if (_isDrainingQueue) return null;
+
+    final now = DateTime.now();
+    if (!force &&
+        _lastDrainAttemptAt != null &&
+        now.difference(_lastDrainAttemptAt!) < drainDebounceDuration) {
+      return null;
+    }
+    _lastDrainAttemptAt = now;
+    _isDrainingQueue = true;
+    notifyListeners();
+
+    try {
+      final summary = await _syncQueueService.syncPendingItems();
+      _applyDrainSummary(summary);
+      await _reloadQuarantinedItemsQuietly();
+      return summary;
+    } catch (e) {
+      _lastSyncError = e.toString();
+      debugPrint('SyncQueue drain failed: $e');
+      return null;
+    } finally {
+      _isDrainingQueue = false;
+      notifyListeners();
+    }
+  }
+
+  /// Retry a previously quarantined item and immediately trigger a forced drain.
+  Future<void> retryQuarantinedItem(String id) async {
+    if (kIsWeb) return;
+    await _syncQueueService.retryQuarantinedItem(id);
+    await refreshQueueHealth();
+    await drainPendingQueue(force: true);
+  }
+
+  /// Permanently discard a quarantined item from the local queue.
+  Future<void> discardQuarantinedItem(String id) async {
+    if (kIsWeb) return;
+    await _syncQueueService.discardQuarantinedItem(id);
+    await refreshQueueHealth();
+  }
+
+  void _applyDrainSummary(SyncDrainSummary summary) {
+    _pendingQueueCount = summary.remainingPendingCount;
+    _lastSyncError = summary.lastError;
+  }
+
+  Future<void> _reloadQuarantinedItemsQuietly() async {
+    if (kIsWeb || !AlphaAuthSession().isAuthenticated) {
+      _quarantinedItems = [];
+      return;
+    }
+    try {
+      _quarantinedItems = await _syncQueueService.getQuarantinedItems();
+    } catch (e) {
+      debugPrint('Error loading quarantined sync items: $e');
+    }
+  }
 
   /// Check for updates on all imported decks
   Future<void> checkForUpdates() async {
@@ -66,7 +169,9 @@ class SyncProvider extends ChangeNotifier {
     try {
       // Opportunistically push offline changes when checking for updates
       try {
-        await _syncQueueService.syncPendingItems();
+        final summary = await _syncQueueService.syncPendingItems();
+        _applyDrainSummary(summary);
+        await _reloadQuarantinedItemsQuietly();
       } catch (e) {
         debugPrint('SyncQueue push failed during check: $e');
       }
@@ -148,7 +253,9 @@ class SyncProvider extends ChangeNotifier {
 
     // Push local offline changes first
     try {
-      await _syncQueueService.syncPendingItems();
+      final summary = await _syncQueueService.syncPendingItems();
+      _applyDrainSummary(summary);
+      await _reloadQuarantinedItemsQuietly();
     } catch (e) {
       debugPrint('SyncQueue push failed: $e');
       // We might still want to continue to pull down updates

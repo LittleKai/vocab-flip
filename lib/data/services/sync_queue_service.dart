@@ -8,13 +8,58 @@ import '../local/preferences/app_preferences.dart';
 import '../auth/alpha_auth_session.dart';
 import '../remote/mongo/vocab_api_helpers.dart';
 
+class SyncDrainSummary {
+  final int pushedCount;
+  final int remainingPendingCount;
+  final int quarantinedCount;
+  final bool stoppedByTransientError;
+  final String? lastError;
+
+  const SyncDrainSummary({
+    this.pushedCount = 0,
+    this.remainingPendingCount = 0,
+    this.quarantinedCount = 0,
+    this.stoppedByTransientError = false,
+    this.lastError,
+  });
+}
+
+class _PermanentSyncItemException implements Exception {
+  final String message;
+  const _PermanentSyncItemException(this.message);
+
+  @override
+  String toString() => message;
+}
+
+class _SyncReconciliationException implements Exception {
+  final String message;
+  const _SyncReconciliationException(this.message);
+
+  @override
+  String toString() => message;
+}
+
+class _SyncAccountChangedException implements Exception {
+  const _SyncAccountChangedException();
+
+  @override
+  String toString() => 'Sync account changed';
+}
+
 class SyncQueueService {
+  static const int defaultBatchSize = 100;
+  static const int defaultMaxBatchesPerDrain = 50;
+
   final SyncQueueDao _syncQueueDao;
   final ApiClient? _apiClient;
   final AppPreferences _prefs;
   final bool _disableLocalQueue;
   final Dio? _dio;
+  final int _batchSize;
+  final int _maxBatchesPerDrain;
   bool _isSyncing = false;
+  SyncDrainSummary? _lastSummary;
 
   SyncQueueService({
     SyncQueueDao? syncQueueDao,
@@ -22,59 +67,218 @@ class SyncQueueService {
     AppPreferences? prefs,
     bool disableLocalQueue = kIsWeb,
     Dio? dio,
+    int batchSize = defaultBatchSize,
+    int maxBatchesPerDrain = defaultMaxBatchesPerDrain,
   })  : _syncQueueDao = syncQueueDao ?? SyncQueueDao(),
         _apiClient = disableLocalQueue || dio != null
             ? apiClient
             : (apiClient ?? ApiClient()),
         _dio = dio,
         _prefs = prefs ?? AppPreferences(),
-        _disableLocalQueue = disableLocalQueue;
+        _disableLocalQueue = disableLocalQueue,
+        _batchSize = batchSize,
+        _maxBatchesPerDrain = maxBatchesPerDrain;
 
-  /// Drain the sync queue and push changes to the backend
-  Future<void> syncPendingItems() async {
+  SyncDrainSummary? get lastSummary => _lastSummary;
+
+  Future<int> getPendingCount() async {
+    if (_disableLocalQueue) return 0;
+    return _syncQueueDao.getPendingCount();
+  }
+
+  Future<List<SyncQueueItem>> getQuarantinedItems() async {
+    if (_disableLocalQueue) return const [];
+    return _syncQueueDao.getQuarantinedItems();
+  }
+
+  Future<void> retryQuarantinedItem(String id) async {
     if (_disableLocalQueue) return;
-    if (_isSyncing) return;
+    await _syncQueueDao.retryQuarantinedItem(id);
+  }
+
+  Future<void> discardQuarantinedItem(String id) async {
+    if (_disableLocalQueue) return;
+    await _syncQueueDao.discardQuarantinedItem(id);
+  }
+
+  /// Drain the sync queue across bounded batches and push changes to the backend.
+  Future<SyncDrainSummary> syncPendingItems() async {
+    if (_disableLocalQueue) return const SyncDrainSummary();
+    if (_isSyncing) return _lastSummary ?? const SyncDrainSummary();
     final owner = AlphaAuthSession().userId;
-    if (owner == null || owner.isEmpty) return;
+    if (owner == null || owner.isEmpty) return const SyncDrainSummary();
     _isSyncing = true;
 
+    int pushedCount = 0;
+    int quarantinedCount = 0;
+    bool stoppedByTransientError = false;
+    bool stoppedByAccountSwitch = false;
+    String? lastError;
+
+    final blockedEntityIds = <String>{};
+    final skippedItemIds = <String>{};
+    final blockedSkippedItemIds = <String>{};
+    int batchCount = 0;
+
     try {
-      final pendingItems = await _syncQueueDao.getPendingItems();
-      if (AlphaAuthSession().userId != owner) return;
-      if (pendingItems.isEmpty) {
-        _isSyncing = false;
-        return;
-      }
+      while (batchCount < _maxBatchesPerDrain) {
+        final pendingItems =
+            await _syncQueueDao.getPendingItems(limit: _batchSize);
+        if (AlphaAuthSession().userId != owner) {
+          stoppedByAccountSwitch = true;
+          break;
+        }
+        if (pendingItems.isEmpty) break;
 
-      debugPrint(
-          'SyncQueueService: Draining ${pendingItems.length} items from sync queue');
+        batchCount++;
+        bool madeProgress = false;
 
-      for (final item in pendingItems) {
-        if (AlphaAuthSession().userId != owner) return;
-        try {
-          final payload = jsonDecode(item.payload ?? '{}');
-          if (payload is! Map || payload[SyncQueueDao.ownerKey] != owner) {
+        debugPrint(
+            'SyncQueueService: Draining batch $batchCount (${pendingItems.length} items)');
+
+        for (final item in pendingItems) {
+          if (AlphaAuthSession().userId != owner) {
+            stoppedByAccountSwitch = true;
+            break;
+          }
+          if (skippedItemIds.contains(item.id)) continue;
+
+          final payload = SyncQueueDao.decodePayload(item.payload);
+          if (payload[SyncQueueDao.ownerKey] != owner ||
+              payload[SyncQueueDao.quarantinedKey] == true) {
+            skippedItemIds.add(item.id);
             continue;
           }
-          await _processItem(item, owner);
-          // A known success acknowledges only this UUID, even after an account switch.
-          await _syncQueueDao.delete(item.id);
-          if (AlphaAuthSession().userId != owner) return;
-        } catch (e) {
-          debugPrint('SyncQueueService: Failed to process item ${item.id}: $e');
-          // Break immediately to preserve strict queue ordering.
-          // We cannot process subsequent items if a prerequisite (like a parent deck creation) fails.
-          return;
+
+          final parentDeckId = payload['deck_id']?.toString();
+          if (blockedEntityIds.contains(item.entityId) ||
+              (parentDeckId != null &&
+                  parentDeckId.isNotEmpty &&
+                  blockedEntityIds.contains(parentDeckId))) {
+            skippedItemIds.add(item.id);
+            blockedSkippedItemIds.add(item.id);
+            continue;
+          }
+
+          try {
+            await _processItem(item, owner);
+            // A known success acknowledges only this UUID, even after an account switch.
+            await _syncQueueDao.delete(item.id);
+            pushedCount++;
+            madeProgress = true;
+            if (AlphaAuthSession().userId != owner) {
+              stoppedByAccountSwitch = true;
+              break;
+            }
+          } catch (e) {
+            debugPrint(
+                'SyncQueueService: Failed to process item ${item.id}: $e');
+            if (AlphaAuthSession().userId != owner ||
+                e is _SyncAccountChangedException) {
+              stoppedByAccountSwitch = true;
+              break;
+            }
+
+            final message = _formatErrorMessage(e);
+            lastError = message;
+
+            if (_isPermanentClientError(e)) {
+              await _syncQueueDao.markQuarantined(item.id, message);
+              quarantinedCount++;
+              madeProgress = true;
+              blockedEntityIds.add(item.entityId);
+              if (parentDeckId != null && parentDeckId.isNotEmpty) {
+                blockedEntityIds.add(parentDeckId);
+              }
+              continue;
+            }
+
+            // Transient error or conflict reconciliation failure:
+            // break immediately to preserve queue ordering and retry later.
+            stoppedByTransientError = true;
+            break;
+          }
+        }
+
+        if (stoppedByTransientError || stoppedByAccountSwitch || !madeProgress) {
+          break;
         }
       }
 
-      // Update cursor after successful sync
-      if (AlphaAuthSession().userId == owner) {
+      int remainingPendingCount = 0;
+      if (!stoppedByAccountSwitch && AlphaAuthSession().userId == owner) {
+        final remaining = await _syncQueueDao.getPendingItems(limit: 1000000);
+        remainingPendingCount = remaining.where((item) {
+          final payload = SyncQueueDao.decodePayload(item.payload);
+          return payload[SyncQueueDao.ownerKey] == owner &&
+              payload[SyncQueueDao.quarantinedKey] != true;
+        }).length;
+      }
+
+      // Advance cursor ONLY when the active owner's pending queue is completely
+      // drained and no transient abort or account switch occurred.
+      if (!stoppedByTransientError &&
+          !stoppedByAccountSwitch &&
+          blockedSkippedItemIds.isEmpty &&
+          remainingPendingCount == 0 &&
+          pushedCount > 0 &&
+          AlphaAuthSession().userId == owner) {
         await _prefs.setLastSyncCursor(DateTime.now());
       }
+
+      final summary = SyncDrainSummary(
+        pushedCount: pushedCount,
+        remainingPendingCount: remainingPendingCount,
+        quarantinedCount: quarantinedCount,
+        stoppedByTransientError: stoppedByTransientError,
+        lastError: lastError,
+      );
+      _lastSummary = summary;
+      return summary;
     } finally {
       _isSyncing = false;
     }
+  }
+
+  bool _isPermanentClientError(Object error) {
+    if (error is _PermanentSyncItemException) return true;
+    if (error is _SyncReconciliationException) return false;
+    if (error is _SyncAccountChangedException) return false;
+    if (error is DioException) {
+      final status = error.response?.statusCode;
+      if (status == null) return false;
+      if (status >= 500) return false;
+      if (status == 401 ||
+          status == 403 ||
+          status == 408 ||
+          status == 409 ||
+          status == 429) {
+        return false;
+      }
+      return status >= 400 && status < 500;
+    }
+    return false;
+  }
+
+  String _formatErrorMessage(Object error) {
+    if (error is _PermanentSyncItemException) return error.message;
+    if (error is _SyncReconciliationException) return error.message;
+    if (error is DioException) {
+      final status = error.response?.statusCode;
+      final data = error.response?.data;
+      String? detail;
+      if (data is Map) {
+        final raw = data['message'] ?? data['error'];
+        if (raw != null && raw.toString().trim().isNotEmpty) {
+          detail = raw.toString().trim();
+        }
+      }
+      if (status != null) {
+        return detail != null ? 'HTTP $status: $detail' : 'HTTP $status';
+      }
+      return error.message ?? error.type.name;
+    }
+    return error.toString();
   }
 
   Future<void> _processItem(SyncQueueItem item, String owner) async {
@@ -87,9 +291,12 @@ class SyncQueueService {
       } catch (e) {
         debugPrint(
             'SyncQueueService: Failed to decode payload for item ${item.id}: $e');
+        throw _PermanentSyncItemException('Invalid JSON payload: $e');
       }
     }
-    if (dataMap is Map) dataMap.remove(SyncQueueDao.ownerKey);
+    if (dataMap is Map) {
+      SyncQueueDao.stripInternalMetadata(dataMap);
+    }
 
     if (item.entityType == 'deck') {
       if (item.operation == 'CREATE') {
@@ -101,14 +308,14 @@ class SyncQueueService {
       if (item.operation == 'CREATE') {
         final deckId = dataMap != null ? dataMap['deck_id'] : null;
         if (deckId == null) {
-          throw Exception(
+          throw const _PermanentSyncItemException(
               'Cannot create flashcard: deck_id is missing from payload');
         }
         path = '/vocab/my-decks/$deckId/cards';
       } else if (item.operation == 'UPDATE') {
         final deckId = dataMap != null ? dataMap['deck_id'] : null;
         if (deckId == null) {
-          throw Exception(
+          throw const _PermanentSyncItemException(
               'Cannot update flashcard: deck_id is missing from payload');
         }
         path = '/vocab/my-decks/$deckId/cards/${item.entityId}';
@@ -116,11 +323,12 @@ class SyncQueueService {
         path = '/vocab/my-decks/any/cards/${item.entityId}';
       }
     } else {
-      throw Exception('Unknown entityType: ${item.entityType}');
+      throw _PermanentSyncItemException(
+          'Unknown entityType: ${item.entityType}');
     }
 
     if (AlphaAuthSession().userId != owner) {
-      throw StateError('Sync account changed');
+      throw const _SyncAccountChangedException();
     }
     final version = ApiClient().sessionVersion;
     final options = Options(extra: {
@@ -142,12 +350,19 @@ class SyncQueueService {
           if (e.response?.statusCode != 409) rethrow;
           if (AlphaAuthSession().userId != owner ||
               ApiClient().sessionVersion != version) {
-            rethrow;
+            throw const _SyncReconciliationException(
+                'Session changed during CREATE 409 reconciliation');
           }
           final lookup = item.entityType == 'deck'
               ? '/vocab/my-decks/${item.entityId}'
               : '/vocab/my-decks/cards/${item.entityId}';
-          final response = await dio.get(lookup, options: options);
+          final Response<dynamic> response;
+          try {
+            response = await dio.get(lookup, options: options);
+          } on DioException catch (lookupError) {
+            throw _SyncReconciliationException(
+                'CREATE 409 reconciliation lookup failed (${lookupError.response?.statusCode ?? lookupError.type.name})');
+          }
           final remote = unwrapApiMap(response.data);
           // ponytail: only identical persisted creates are acknowledged; actual
           // conflicts stay queued until a server idempotency contract exists.
@@ -155,7 +370,8 @@ class SyncQueueService {
               ApiClient().sessionVersion != version ||
               remote == null ||
               !_matchesCreate(item, dataMap as Map, remote)) {
-            rethrow;
+            throw const _SyncReconciliationException(
+                'CREATE 409 remote entity mismatch');
           }
         }
         break;
@@ -166,7 +382,8 @@ class SyncQueueService {
         await dio.delete(path, options: options);
         break;
       default:
-        throw Exception('Unknown operation: ${item.operation}');
+        throw _PermanentSyncItemException(
+            'Unknown operation: ${item.operation}');
     }
   }
 

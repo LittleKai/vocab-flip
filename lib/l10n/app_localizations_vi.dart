@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2109,4 +2110,71 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get playStrokeOrder => 'Cách vẽ nét';
+
+  @override
+  String get syncQueueTitle => 'Đồng bộ ngoại tuyến';
+
+  @override
+  String get syncingChanges => 'Đang đồng bộ...';
+
+  @override
+  String syncPendingCount(int count) {
+    return '$count đang chờ';
+  }
+
+  @override
+  String syncFailedCount(int count) {
+    return '$count lỗi đồng bộ';
+  }
+
+  @override
+  String get syncPaused => 'Tạm dừng đồng bộ';
+
+  @override
+  String syncPendingSummary(int count) {
+    return '$count thay đổi ngoại tuyến đang chờ đồng bộ';
+  }
+
+  @override
+  String get syncNow => 'Đồng bộ ngay';
+
+  @override
+  String syncFailedItemsTitle(int count) {
+    return 'Mục đồng bộ thất bại ($count)';
+  }
+
+  @override
+  String get syncFailedItemsSubtitle =>
+      'Các thay đổi này không thể tự đồng bộ. Hãy thử lại hoặc bỏ qua để dọn hàng đợi.';
+
+  @override
+  String get syncEntityDeck => 'Bộ thẻ';
+
+  @override
+  String get syncEntityFlashcard => 'Thẻ';
+
+  @override
+  String get syncOpCreate => 'Tạo mới';
+
+  @override
+  String get syncOpUpdate => 'Cập nhật';
+
+  @override
+  String get syncOpDelete => 'Xóa';
+
+  @override
+  String get syncUnknownError => 'Đồng bộ thất bại do lỗi không xác định';
+
+  @override
+  String syncRetryAttempts(int count) {
+    return 'Số lần thử: $count';
+  }
+
+  @override
+  String get discard => 'Bỏ qua';
+
+  @override
+  String syncLastErrorLabel(String error) {
+    return 'Lỗi đồng bộ gần nhất: $error';
+  }
 }
