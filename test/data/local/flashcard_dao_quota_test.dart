@@ -51,6 +51,7 @@ void main() {
       CREATE TABLE ${AppConstants.tableFlashcards} (
         id TEXT PRIMARY KEY,
         deck_id TEXT NOT NULL,
+        source_card_id TEXT,
         front TEXT NOT NULL,
         front_phonetic TEXT,
         back TEXT NOT NULL,
@@ -100,7 +101,10 @@ void main() {
         easiness_factor_before REAL NOT NULL,
         easiness_factor_after REAL NOT NULL,
         interval_before INTEGER NOT NULL,
-        interval_after INTEGER NOT NULL
+        interval_after INTEGER NOT NULL,
+        rating INTEGER,
+        elapsed_days INTEGER,
+        state_before INTEGER
       )
     ''');
 
