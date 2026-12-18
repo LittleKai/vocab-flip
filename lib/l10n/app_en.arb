@@ -1119,5 +1119,16 @@
       }
     }
   },
-  "leechBadge": "Difficult"
+  "leechBadge": "Difficult",
+  "desiredRetention": "Target Retention",
+  "desiredRetentionDesc": "Higher retention schedules more frequent reviews; lower retention gives longer intervals (default 90%).",
+  "desiredRetentionValue": "{percent}%",
+  "@desiredRetentionValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "webStatsSyncFallbackNotice": "Sign in to record and view cloud-synced study analytics on Web."
 }

@@ -2243,4 +2243,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get leechBadge => 'Hay quên';
+
+  @override
+  String get desiredRetention => 'Tỷ lệ ghi nhớ mục tiêu';
+
+  @override
+  String get desiredRetentionDesc =>
+      'Tỷ lệ cao hơn sẽ ôn thường xuyên hơn; thấp hơn sẽ giãn cách lâu hơn (mặc định 90%).';
+
+  @override
+  String desiredRetentionValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get webStatsSyncFallbackNotice =>
+      'Hãy đăng nhập để ghi nhận và xem thống kê học tập đồng bộ trên bản Web.';
 }

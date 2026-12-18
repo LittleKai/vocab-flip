@@ -4264,6 +4264,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Difficult'**
   String get leechBadge;
+
+  /// No description provided for @desiredRetention.
+  ///
+  /// In en, this message translates to:
+  /// **'Target Retention'**
+  String get desiredRetention;
+
+  /// No description provided for @desiredRetentionDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher retention schedules more frequent reviews; lower retention gives longer intervals (default 90%).'**
+  String get desiredRetentionDesc;
+
+  /// No description provided for @desiredRetentionValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String desiredRetentionValue(int percent);
+
+  /// No description provided for @webStatsSyncFallbackNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to record and view cloud-synced study analytics on Web.'**
+  String get webStatsSyncFallbackNotice;
 }
 
 class _AppLocalizationsDelegate

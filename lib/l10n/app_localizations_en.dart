@@ -2251,4 +2251,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leechBadge => 'Difficult';
+
+  @override
+  String get desiredRetention => 'Target Retention';
+
+  @override
+  String get desiredRetentionDesc =>
+      'Higher retention schedules more frequent reviews; lower retention gives longer intervals (default 90%).';
+
+  @override
+  String desiredRetentionValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get webStatsSyncFallbackNotice =>
+      'Sign in to record and view cloud-synced study analytics on Web.';
 }

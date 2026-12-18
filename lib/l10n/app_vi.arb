@@ -709,5 +709,9 @@
   "chooseDeckToSave": "Chọn bộ thẻ để lưu",
   "noDecksAvailable": "Hãy tạo bộ thẻ trước để lưu từ vựng",
   "leechesFilter": "Thẻ hay quên ({count})",
-  "leechBadge": "Hay quên"
+  "leechBadge": "Hay quên",
+  "desiredRetention": "Tỷ lệ ghi nhớ mục tiêu",
+  "desiredRetentionDesc": "Tỷ lệ cao hơn sẽ ôn thường xuyên hơn; thấp hơn sẽ giãn cách lâu hơn (mặc định 90%).",
+  "desiredRetentionValue": "{percent}%",
+  "webStatsSyncFallbackNotice": "Hãy đăng nhập để ghi nhận và xem thống kê học tập đồng bộ trên bản Web."
 }
